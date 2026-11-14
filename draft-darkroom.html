@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aidil Azani | Frontend developer in Shah Alam</title>
+    <meta name="description"
+        content="Aidil Azani, frontend developer and computer science student at UiTM Shah Alam. A portfolio you search by meaning: describe a place, a mood or a skill and the matching work develops out of the dark.">
+
+    <!-- Draft page: not for search engines (GitHub Pages deploys every file in the repo). -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0807">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Honour the site-wide motion preference before first paint. -->
+    <script>
+        (function () {
+            var m; try { m = localStorage.getItem('motion'); } catch (e) { }
+            if (m === 'reduced') document.documentElement.setAttribute('data-motion', 'reduced');
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <link rel="icon" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/darkroom.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Aidil Azani">
+    <meta property="og:title" content="Aidil Azani | Frontend developer in Shah Alam">
+    <meta property="og:description" content="A portfolio you search by meaning. Describe it and the work develops out of the dark.">
+    <meta property="og:image" content="https://haidilazani.github.io/Portfolio/images/optimized/about-800.jpg">
+</head>
+
+<body>
+    <a class="skip" href="#sheet">Skip to the contact sheet</a>
+
+    <header class="bar">
+        <a class="bar-name" href="draft-darkroom.html" aria-label="Aidil Azani, home">
+            <strong>Aidil Azani</strong>
+            <span>Frontend developer, Shah Alam</span>
+        </a>
+        <nav class="bar-nav" aria-label="Pages">
+            <a href="work.html">Work</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Writing</a>
+            <a href="photography.html">Photography</a>
+            <a class="bar-cta" href="mailto:haidilazani@gmail.com">Email me</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="room" aria-label="Search the portfolio">
+
+            <!-- Left: the console. Sticky, so the search stays under your hand while the sheet reacts. -->
+            <div class="console">
+                <h1 class="console-title">Describe what you want to see.</h1>
+                <p class="console-lede">Search my work by meaning. Type a place, a mood or a skill and the matching frames develop.</p>
+
+                <form class="finder" role="search" id="finder" autocomplete="off">
+                    <label class="sr-only" for="q">Describe what you want to see</label>
+                    <span class="finder-prompt" aria-hidden="true">&gt;</span>
+                    <input id="q" name="q" type="text" inputmode="search" enterkeyhint="search" spellcheck="false"
+                        autocapitalize="off" placeholder="quiet mountain ruins" maxlength="80">
+                    <button class="finder-clear" type="button" id="clear" hidden>Clear</button>
+                </form>
+
+                <div class="chips" id="chips" role="group" aria-label="Example searches"></div>
+
+                <div class="readout" id="readout" aria-live="polite" aria-atomic="false">
+                    <p class="readout-idle">20 frames on the sheet. Move the light across them, or click one to enlarge it.</p>
+                </div>
+            </div>
+
+            <!-- Right: the light table. -->
+            <div class="table" id="sheet">
+                <div class="table-head">
+                    <p class="table-count" id="count">20 frames, underexposed</p>
+                    <div class="view" role="group" aria-label="View">
+                        <button type="button" data-view="sheet" aria-pressed="true">Contact sheet</button>
+                        <button type="button" data-view="graph" aria-pressed="false">Concept graph</button>
+                    </div>
+                </div>
+
+                <div class="sheet" id="strips">
+                    <div class="lamp" aria-hidden="true"></div>
+                    <noscript>
+                        <ul class="plain">
+                            <li><a href="work.html">GeoTour, This portfolio and Buttermax</a></li>
+                            <li><a href="about.html">About Aidil</a></li>
+                            <li><a href="photography.html">Photography</a></li>
+                            <li><a href="mailto:haidilazani@gmail.com">Email me</a></li>
+                        </ul>
+                    </noscript>
+                </div>
+
+                <div class="graph" id="graph" hidden>
+                    <canvas id="graph-canvas" aria-hidden="true"></canvas>
+                    <p class="graph-tip" id="graph-tip" role="status"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="short" id="about" aria-labelledby="short-title">
+            <h2 id="short-title" class="short-lead">A computer science student who builds by hand and photographs whatever the light is doing.</h2>
+            <div class="short-body">
+                <p>I'm Aidil. In 2022 I took small freelance jobs as a junior developer and learned the difference between classroom code and code someone is waiting on. In 2023 I joined JustSimple Sdn. Bhd. as a frontend developer, writing the custom CSS that Elementor couldn't.</p>
+                <p>Now I'm finishing my degree. My final-year project searches UNESCO World Heritage sites by meaning rather than keywords, which is also how this page works.</p>
+                <dl class="facts">
+                    <div><dt>Now</dt><dd>Finishing a CS degree at UiTM Shah Alam and building GeoTour.</dd></div>
+                    <div><dt>Reach for</dt><dd>JavaScript, HTML, CSS, Python, SQL, GLSL. Canvas 2D, WebGL, Flask, NetworkX, Git.</dd></div>
+                    <div><dt>Care about</dt><dd>Calm interfaces, honest spacing, and motion that earns its place.</dd></div>
+                    <div><dt>Open to</dt><dd>Internships and freelance. Malaysia or remote.</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="how" id="how" aria-labelledby="how-title">
+            <div class="how-copy">
+                <h2 id="how-title">It is a graph, not a model.</h2>
+                <p>Your words are matched to <b data-stat="concepts">45</b> hand-written concepts. Each concept passes half its strength to its neighbours, up to three hops. That is spreading activation, the same idea GeoTour uses on its category ontology. A frame's exposure is how much of that strength reaches it.</p>
+                <p>Nothing leaves your browser. There is no API and no embedding model, only a small graph I wrote by hand, so you can read every reason a frame lit up.</p>
+                <button class="text-btn" type="button" id="how-run">Run the example again</button>
+            </div>
+            <div class="how-trace" id="how-trace" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="foot" id="contact">
+        <p class="foot-lead">Open to internships and freelance.</p>
+        <a class="foot-mail" href="mailto:haidilazani@gmail.com">haidilazani@gmail.com</a>
+        <ul class="foot-links">
+            <li><a href="https://github.com/haidilazani" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/azuhaidilazani" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://instagram.com/aidilazani" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+        <p class="foot-fine">© 2026 Aidil Azani. Written by hand in HTML, CSS and JavaScript. No dependencies, no build step.</p>
+    </footer>
+
+    <dialog class="enlarger" id="enlarger" aria-labelledby="en-title">
+        <div class="en-grid">
+            <div class="en-media" id="en-media"></div>
+            <div class="en-info">
+                <div class="en-top">
+                    <p class="en-kicker" id="en-kicker"></p>
+                    <button class="en-close" type="button" id="en-close">Close</button>
+                </div>
+                <h2 class="en-title" id="en-title"></h2>
+                <div class="en-body" id="en-body"></div>
+                <p class="en-why" id="en-why" hidden></p>
+                <div class="en-tags" id="en-tags" role="group" aria-label="Search for something related"></div>
+                <div class="en-links" id="en-links"></div>
+                <div class="en-nav">
+                    <button type="button" id="en-prev">Previous frame</button>
+                    <button type="button" id="en-next">Next frame</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="js/photos.js" defer></script>
+    <script src="js/darkroom-data.js" defer></script>
+    <script src="js/darkroom.js" defer></script>
+</body>
+
+</html>

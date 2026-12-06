@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Start a project | Studio Name</title>
+    <meta name="description" content="Tell Studio Name about your website or redesign. Replies within two working days with next steps and a fixed quote.">
+    <link rel="canonical" href="https://haidilazani.github.io/Portfolio/contact.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Start a project | Studio Name">
+    <meta property="og:description" content="Tell me about your website or redesign. Replies within two working days.">
+    <meta property="og:url" content="https://haidilazani.github.io/Portfolio/contact.html">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Studio Name, home">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>Studio Name</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#pricing">Pricing</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+                <a class="btn btn--primary btn--small" href="contact.html" aria-current="page">Start a project</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="container contact">
+            <div class="contact-intro">
+                <h1 data-reveal>Let's build your website.</h1>
+                <p class="lede" data-reveal style="--i: 1">Tell me a little about your business and what you need. I'll reply within two working days with next steps.</p>
+
+                <dl class="contact-details" data-reveal style="--i: 2">
+                    <div>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:haidilazani@gmail.com">haidilazani@gmail.com</a></dd>
+                    </div>
+                    <div>
+                        <dt>Based in</dt>
+                        <dd>Shah Alam, Selangor. Working with businesses across Malaysia.</dd>
+                    </div>
+                    <div>
+                        <dt>Elsewhere</dt>
+                        <dd>
+                            <a href="https://linkedin.com/in/azuhaidilazani" target="_blank" rel="noopener">LinkedIn</a>,
+                            <a href="https://github.com/haidilazani" target="_blank" rel="noopener">GitHub</a>
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="next-steps" data-reveal style="--i: 3">
+                    <h2>What happens next</h2>
+                    <ol>
+                        <li>I read your message and reply within two working days.</li>
+                        <li>We book a free 30-minute call to talk it through.</li>
+                        <li>You get a fixed quote and a timeline. No obligation.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="form-card" data-reveal style="--i: 1">
+                <!-- FORM SERVICE: create a free form at formspree.io, then replace YOUR_FORM_ID below
+                     with the ID from your form's endpoint. Until then, submitting opens the
+                     visitor's email app with everything filled in, addressed to data-fallback-email. -->
+                <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate
+                      data-contact-form data-fallback-email="haidilazani@gmail.com">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="name">Your name</label>
+                            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                            <p class="error" id="name-error" aria-live="polite"></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+                            <p class="error" id="email-error" aria-live="polite"></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="business">Business name <span class="optional">(optional)</span></label>
+                            <input id="business" name="business" type="text" autocomplete="organization">
+                        </div>
+
+                        <div class="field">
+                            <label for="website">Current website <span class="optional">(optional)</span></label>
+                            <input id="website" name="website" type="url" inputmode="url" placeholder="https://" aria-describedby="website-hint">
+                            <p class="hint" id="website-hint">Useful if you're after a redesign.</p>
+                        </div>
+
+                        <fieldset class="field full" aria-describedby="service-error">
+                            <legend>What are you looking for?</legend>
+                            <div class="choice-group">
+                                <label class="choice"><input type="radio" name="service" value="design" required><span>A new website</span></label>
+                                <label class="choice"><input type="radio" name="service" value="redesign"><span>A redesign</span></label>
+                                <label class="choice"><input type="radio" name="service" value="unsure"><span>Not sure yet</span></label>
+                            </div>
+                            <p class="error" id="service-error" aria-live="polite"></p>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="package">Package</label>
+                            <select id="package" name="package">
+                                <option value="">Not sure yet</option>
+                                <option value="landing">Landing page, from RM 1,200</option>
+                                <option value="business">Business website, from RM 2,800</option>
+                                <option value="redesign">Redesign, from RM 1,800</option>
+                                <option value="custom">Something bigger</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="timeline">When do you need it?</label>
+                            <select id="timeline" name="timeline">
+                                <option value="">No fixed date</option>
+                                <option>Within a month</option>
+                                <option>In 1 to 3 months</option>
+                                <option>Later this year</option>
+                            </select>
+                        </div>
+
+                        <div class="field full">
+                            <label for="message">Tell me about the project</label>
+                            <textarea id="message" name="message" required aria-describedby="message-hint message-error"></textarea>
+                            <p class="hint" id="message-hint">What does your business do, and what should the website help with?</p>
+                            <p class="error" id="message-error" aria-live="polite"></p>
+                        </div>
+
+                        <div class="honeypot" aria-hidden="true">
+                            <label for="gotcha">Leave this empty</label>
+                            <input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-alert" role="alert" data-form-alert hidden></div>
+
+                    <div class="form-foot">
+                        <p>Your details are only used to reply to you.</p>
+                        <button class="btn btn--primary" type="submit">Send message <span class="arrow" aria-hidden="true">&rarr;</span></button>
+                    </div>
+                </form>
+
+                <div class="form-success" role="status" data-form-success hidden>
+                    <h2>Thanks, your message is in.</h2>
+                    <p data-success-note>I'll read it and reply within two working days. Keep an eye on your inbox, and check spam just in case.</p>
+                    <a class="btn btn--ghost" href="portfolio.html">See the work</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark" aria-hidden="true">S</span>
+                        <span>Studio Name</span>
+                    </a>
+                    <p>Web design and redesigns for small businesses in Malaysia.</p>
+                </div>
+                <div>
+                    <h2 class="footer-title">Pages</h2>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">Elsewhere</h2>
+                    <ul class="footer-list">
+                        <li><a href="mailto:haidilazani@gmail.com">haidilazani@gmail.com</a></li>
+                        <li><a href="https://github.com/haidilazani" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/azuhaidilazani" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-base">
+                <span>&copy; <span data-year>2026</span> Studio Name</span>
+                <span>Shah Alam, Malaysia</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/site.js" defer></script>
+</body>
+</html>

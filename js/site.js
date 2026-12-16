@@ -1,828 +1,485 @@
-/* Studio site: shared behaviour for every page.
-   Each feature looks up its own markup and quietly does nothing when a page
-   doesn't have it, and runs inside its own try so one failure can't stop the
-   rest. No dependencies.
+import { Halftone, supportsWebGL, trackPointer } from "./halftone.js";
+import { projects, FILTERS } from "./projects.js";
 
-   Features, in order: header, menu, scrollspy, reveal, ribbon, glow, year,
-   clock, filters, contact, viewer. Behaviour that moves things checks
-   prefers-reduced-motion (motionQuery below). */
-(function () {
-  "use strict";
+const ROOT = new URL("../", import.meta.url);
+const url = (p) => new URL(p, ROOT).href;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const gl = supportsWebGL();
+document.documentElement.classList.add("js");
 
-  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var reduceMotion = motionQuery.matches;
+/* ── navigation ─────────────────────────────────────────────────────────── */
+function nav() {
+  const bar = $(".nav");
+  if (!bar) return;
+  const links = $(".nav__links", bar);
+  const pill = $(".nav__pill", bar);
+  const current = $("[aria-current=page]", links);
+  const place = (a) => { if (!a) { pill.style.width = "0"; return; } pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px"; };
+  if (pill) {
+    place(current);
+    $$("a", links).forEach((a) => a.addEventListener("mouseenter", () => place(a)));
+    links.addEventListener("mouseleave", () => place(current));
+    addEventListener("resize", () => place(current));
+  }
+  // hide on the way down, return on the way up
+  let last = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    if (!document.body.classList.contains("menu-open")) bar.classList.toggle("hide", y > 240 && y > last + 4);
+    if (y < last - 4) bar.classList.remove("hide");
+    last = y;
+  }, { passive: true });
 
-  function run(name, fn) {
-    try { fn(); } catch (err) { console.error("[site] " + name + " failed:", err); }
+  // full-screen menu on small screens
+  const btn = $(".nav__menu"), menu = $(".menu");
+  if (!btn || !menu) return;
+  const close = () => {
+    document.body.classList.remove("menu-open");
+    btn.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-hidden", "true");
+    menu.inert = true;
+    btn.focus();
+  };
+  menu.inert = true;
+  btn.addEventListener("click", () => {
+    const open = !document.body.classList.contains("menu-open");
+    if (!open) return close();
+    document.body.classList.add("menu-open");
+    btn.setAttribute("aria-expanded", "true");
+    menu.setAttribute("aria-hidden", "false");
+    menu.inert = false;
+    setTimeout(() => $("a", menu)?.focus(), 350);
+  });
+  addEventListener("keydown", (e) => {
+    if (!document.body.classList.contains("menu-open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") {
+      const f = [btn, ...$$("a", menu)];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+}
+
+/* ── reveals, counters, squiggles ───────────────────────────────────────── */
+function reveals() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+    if (e.target.dataset.count) count(e.target);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal, .lines, [data-count]").forEach((el) => (reduced ? el.classList.add("in") : io.observe(el)));
+  if (reduced) $$("[data-count]").forEach((el) => (el.textContent = el.dataset.count + (el.dataset.suffix || "")));
+}
+function count(el) {
+  const to = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1400;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+    el.textContent = Math.round(from + (to - from) * e) + suf;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function squiggles() {
+  $$(".squiggle").forEach((a) => {
+    if ($("svg", a)) return;
+    a.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 5 C 9 1, 15 9, 23 5 S 37 1, 45 5 S 59 9, 67 5 S 81 1, 89 5 S 97 8, 99 5"/></svg>`);
+  });
+}
+
+/* ── cursor tag over viewers ────────────────────────────────────────────── */
+const tag = (() => {
+  if (!matchMedia("(hover: hover)").matches) return { show() {}, hide() {} };
+  const el = document.createElement("div");
+  el.className = "cursor-tag";
+  el.setAttribute("aria-hidden", "true");
+  document.body.append(el);
+  let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+  const loop = () => { x += (tx - x) * 0.25; y += (ty - y) * 0.25; el.style.transform = `translate(${x + 14}px, ${y + 14}px)`; raf = el.classList.contains("on") ? requestAnimationFrame(loop) : 0; };
+  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  return {
+    show(text) { el.textContent = text; el.classList.add("on"); if (!raf) { x = tx; y = ty; raf = requestAnimationFrame(loop); } },
+    hide() { el.classList.remove("on"); },
+  };
+})();
+
+/* ── mini viewers ───────────────────────────────────────────────────────── */
+const ICON = {
+  lock: `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+  play: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`,
+  pause: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>`,
+  expand: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>`,
+};
+
+function viewer(p, { large = false } = {}) {
+  const v = p.view, phone = v.kind === "phone", still = v.kind === "still";
+  const fig = document.createElement("figure");
+  fig.className = "viewer" + (phone ? " viewer--phone" : "");
+  fig.style.margin = "0";
+  const tabs = v.pages.length > 1
+    ? `<div class="viewer__tabs" role="tablist" aria-label="${p.title} screens"><span class="tab-pill" aria-hidden="true"></span>${v.pages.map((pg, i) => `<button role="tab" type="button" aria-selected="${i === 0}">${pg.label}</button>`).join("")}</div>` : "";
+  const screen = `<div class="viewer__screen${still ? " viewer__screen--still" : ""}" tabindex="0" role="region" aria-label="${still ? "" : "Scrollable "}preview of ${p.title}">
+      <img alt="" decoding="async" ${large ? "" : 'loading="lazy"'}>
+    </div>
+    <div class="viewer__progress" aria-hidden="true"><span></span></div>
+    ${still || large ? "" : `<span class="viewer__hint" aria-hidden="true">↕ Scroll inside</span>`}`;
+  if (phone) {
+    fig.innerHTML = `${tabs}<div class="phone">${screen}</div>`;
+  } else {
+    fig.innerHTML = `<div class="viewer__bar">
+        <span class="viewer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="viewer__url">${ICON.lock}${v.url}</span>
+        <span class="viewer__tools">
+          ${still ? "" : `<button class="icon-btn" type="button" data-tour aria-pressed="false" aria-label="Play a tour of the page">${ICON.play}</button>`}
+          ${large ? "" : `<button class="icon-btn" type="button" data-expand aria-label="Open ${p.title} in a larger viewer">${ICON.expand}</button>`}
+        </span>
+      </div>${tabs}${screen}`;
+  }
+  const sc = $(".viewer__screen", fig), img = $("img", sc), bar = $(".viewer__progress span", fig);
+  const load = (i) => {
+    const pg = v.pages[i];
+    img.src = url(pg.src);
+    img.alt = pg.alt;
+    sc.scrollTop = 0;
+    bar.style.transform = "scaleX(0)";
+  };
+  load(0);
+  sc.addEventListener("scroll", () => {
+    const max = sc.scrollHeight - sc.clientHeight;
+    bar.style.transform = `scaleX(${max > 0 ? sc.scrollTop / max : 0})`;
+    fig.classList.add("touched");
+  }, { passive: true });
+
+  // tabs with a sliding pill
+  const tablist = $(".viewer__tabs", fig);
+  if (tablist) {
+    const pill = $(".tab-pill", tablist), btns = $$("button", tablist);
+    const place = (b) => { pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; };
+    btns.forEach((b, i) => b.addEventListener("click", () => {
+      btns.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      place(b); stopTour(); load(i);
+    }));
+    tablist.addEventListener("keydown", (e) => {
+      const i = btns.indexOf(document.activeElement);
+      if (i < 0 || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+      n.focus(); n.click();
+    });
+    requestAnimationFrame(() => place(btns[0]));
+    new ResizeObserver(() => place($("[aria-selected=true]", tablist))).observe(tablist);
   }
 
-  /* Header: glass once scrolled, hides on scroll down, shows on scroll up -- */
-  run("header", function () {
-    var header = document.querySelector(".site-header");
-    if (!header) return;
-
-    var lastY = window.scrollY;
-    var ticking = false;
-
-    function update() {
-      ticking = false;
-      var y = window.scrollY;
-      header.dataset.scrolled = y > 12 ? "true" : "false";
-      if (header.dataset.open === "true") { lastY = y; return; }
-      if (Math.abs(y - lastY) < 6) return;
-      header.dataset.hidden = y > lastY && y > 160 ? "true" : "false";
-      lastY = y;
-    }
-
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
-  });
-
-  /* Mobile menu ----------------------------------------------------------- */
-  run("menu", function () {
-    var header = document.querySelector(".site-header");
-    var toggle = document.querySelector(".menu-toggle");
-    var nav = document.getElementById("site-nav");
-    if (!header || !toggle || !nav) return;
-
-    var behind = document.querySelectorAll("main, .site-footer");
-
-    function setOpen(open) {
-      header.dataset.open = open ? "true" : "false";
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "Close" : "Menu";
-      document.documentElement.classList.toggle("menu-open", open);
-      behind.forEach(function (el) { el.inert = open; });
-    }
-
-    toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setOpen(false);
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-
-    window.matchMedia("(min-width: 760px)").addEventListener("change", function (mq) {
-      if (mq.matches) setOpen(false);
-    });
-  });
-
-  /* Scroll-spy: orange dot on the nav item for the section in view -------- */
-  run("scrollspy", function () {
-    if (!("IntersectionObserver" in window)) return;
-    var links = Array.prototype.filter.call(document.querySelectorAll(".nav-links a"), function (a) {
-      var href = a.getAttribute("href") || "";
-      return href.charAt(0) === "#";
-    });
-    if (!links.length) return;
-
-    var map = {};
-    links.forEach(function (a) {
-      var target = document.getElementById(a.getAttribute("href").slice(1));
-      if (target) map[target.id] = a;
-    });
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var link = map[entry.target.id];
-        if (!link) return;
-        if (entry.isIntersecting) {
-          links.forEach(function (l) { l.classList.remove("is-active"); });
-          link.classList.add("is-active");
-        } else {
-          link.classList.remove("is-active");
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-
-    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
-  });
-
-  /* Scroll reveal --------------------------------------------------------- */
-  run("reveal", function () {
-    var items = document.querySelectorAll("[data-reveal]");
-    if (!items.length) return;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("is-in"); });
-      return;
-    }
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-
-    items.forEach(function (el) { io.observe(el); });
-  });
-
-  /* Hero ribbon: work cards flowing along an S-curve through the headline --
-     Each frame places every card at a distance along an invisible path and
-     rotates it to the curve. Only transform/opacity change. Speed is a slow
-     drift plus the scroll velocity, eased so it always feels smooth. */
-  run("ribbon", function () {
-    var root = document.querySelector("[data-ribbon]");
-    if (!root) return;
-
-    var hero = root.parentElement;
-    var path = root.querySelector("path");
-    var svg = root.querySelector("svg");
-    var cards = Array.prototype.slice.call(root.querySelectorAll(".ribbon-card"));
-    var toggle = document.querySelector("[data-ribbon-toggle]");
-    var toggleLabel = toggle ? toggle.querySelector("[data-label]") : null;
-    var line1 = hero.querySelector(".line-1");
-    var line2 = hero.querySelector(".line-2");
-    var sub = hero.querySelector(".hero-sub");
-    if (!path || !cards.length || !line1 || !line2) return;
-
-    var SAMPLES = 480;
-    var LOOP_SECONDS = 60;
-    var SCROLL_K = 0.6;
-    var EASE = 0.08;
-
-    var W = 0, H = 0, L = 1, cardW = 0, cardH = 0, spacing = 1, loop = 1;
-    var xs = new Float32Array(SAMPLES + 1);
-    var ys = new Float32Array(SAMPLES + 1);
-    var as = new Float32Array(SAMPLES + 1);
-    var shown = cards.map(function () { return true; });
-    var dims = cards.map(function () { return 1; });
-    var zones = [];
-
-    /* Box of el relative to the hero, from layout offsets. parent is el's
-       offsetParent (a positioned child of the hero). */
-    function box(el, parent) {
-      return {
-        x: parent.offsetLeft + el.offsetLeft,
-        y: parent.offsetTop + el.offsetTop,
-        w: el.offsetWidth,
-        h: el.offsetHeight
+  // tour: glide from top to bottom, any wheel or touch hands control back
+  const tourBtn = $("[data-tour]", fig);
+  let touring = 0;
+  function stopTour() {
+    if (!touring) return;
+    cancelAnimationFrame(touring); touring = 0;
+    if (tourBtn) { tourBtn.setAttribute("aria-pressed", "false"); tourBtn.innerHTML = ICON.play; tourBtn.setAttribute("aria-label", "Play a tour of the page"); }
+  }
+  if (tourBtn) {
+    tourBtn.addEventListener("click", () => {
+      if (touring) return stopTour();
+      tourBtn.setAttribute("aria-pressed", "true"); tourBtn.innerHTML = ICON.pause; tourBtn.setAttribute("aria-label", "Pause the tour");
+      if (sc.scrollTop >= sc.scrollHeight - sc.clientHeight - 2) sc.scrollTop = 0;
+      let last = performance.now(), pos = sc.scrollTop;
+      const speed = sc.clientHeight * 0.32; // px per second
+      const step = (t) => {
+        pos += (speed * (t - last)) / 1000; last = t;
+        sc.scrollTop = pos;
+        if (pos >= sc.scrollHeight - sc.clientHeight) return stopTour();
+        touring = requestAnimationFrame(step);
       };
-    }
-
-    /* One box per rendered row of el (line 1 wraps to two rows on narrow
-       screens and the rows differ in width), in hero coordinates. Client
-       rects are measured relative to el and scaled by its layout size, so a
-       transform on the line (scroll-out scale, intro rise) cancels out. */
-    function textRows(el, b) {
-      var er = el.getBoundingClientRect();
-      if (!er.width || !document.createRange) return [b];
-      var sx = b.w / er.width, sy = b.h / er.height;
-      var range = document.createRange();
-      range.selectNodeContents(el);
-      var rows = [];
-      Array.prototype.forEach.call(range.getClientRects(), function (c) {
-        if (!c.width) return;
-        var r = { x: b.x + (c.left - er.left) * sx, y: b.y + (c.top - er.top) * sy, w: c.width * sx, h: c.height * sy };
-        var last = rows[rows.length - 1];
-        if (last && Math.abs(last.y - r.y) < r.h * 0.5) {
-          var right = Math.max(last.x + last.w, r.x + r.w);
-          last.x = Math.min(last.x, r.x);
-          last.w = right - last.x;
-        } else {
-          rows.push(r);
-        }
-      });
-      return rows.length ? rows : [b];
-    }
-
-    /* 1 = full strength; lower while the card covers part of the headline,
-       eyebrow or intro text. Continuous in position, so it fades smoothly. */
-    function dimAt(x, y) {
-      var v = 1, area = cardW * cardH;
-      for (var z = 0; z < zones.length; z++) {
-        var r = zones[z].r;
-        var ox = Math.min(x + cardW / 2, r.x + r.w) - Math.max(x - cardW / 2, r.x);
-        var oy = Math.min(y + cardH / 2, r.y + r.h) - Math.max(y - cardH / 2, r.y);
-        if (ox <= 0 || oy <= 0) continue;
-        var f = Math.min(1, (ox * oy) / (area * 0.3));
-        f = f * f * (3 - 2 * f);
-        v = Math.min(v, 1 - (1 - zones[z].level) * f);
-      }
-      return v;
-    }
-
-    /* Loop state. offset: distance (px) the ribbon has travelled; vel: its
-       current speed (px/s); raf: pending frame id, 0 when stopped. */
-    var offset = 0, vel = 0, raf = 0, last = 0;
-    var lastScroll = window.scrollY, scrollVel = 0;
-    var userPaused = false, hoverPaused = false, inView = true;
-    var introStart = 0;
-    var animated = !reduceMotion;
-
-    /* Measure the hero and headline, draw the S-curve, sample it into
-       xs/ys/as (position and angle lookup tables) and work out card spacing.
-       Runs on load, on resize and once fonts are ready. */
-    function build() {
-      var r = hero.getBoundingClientRect();
-      W = r.width;
-      H = r.height;
-      if (!W || !H) return;
-
-      cardW = cards[0].offsetWidth;
-      cardH = cards[0].offsetHeight;
-
-      /* Layout offsets (relative to the hero), not getBoundingClientRect:
-         the lines carry a scroll-linked scale, which would skew the path
-         when this rebuilds on resize part-way down the page. */
-      var line1Inner = line1.querySelector(".line-inner") || line1;
-      var em = line2.querySelector("em") || line2;
-      var l1 = box(line1Inner, line1);
-      var word = box(em, line2);
-
-      /* Cross at the seam between line 1's last row and the italic word.
-         line1.offsetHeight * 0.62 used to put the crossing inside line 1's
-         only row on desktop, but inside its first row once it wraps (tablet
-         portrait, phones), and the crossing sat at the hero's centre while
-         the word "business." starts left of it, where the rising path is
-         lower: the cards ran straight over the "b". Now the path is at its
-         crossing height above the start of the word and keeps rising from there. */
-      var row = line2.offsetHeight || l1.h;
-      var gapY = line1.offsetTop + line1.offsetHeight - row * 0.18;
-      var crossX = Math.max(W * 0.28, Math.min(W * 0.5, word.x + word.w * 0.12));
-      var k = Math.min(H * 0.3, W * 0.3);
-      var low = gapY + k;
-      if (sub && W < 760) {
-        low = Math.min(low, sub.offsetTop - cardH * 0.65);
-      }
-      var high = Math.max(cardH * 0.2, gapY - k);
-      var s = 0.2; /* slope where the ribbon crosses the headline */
-      var reach = W * 0.2;
-
-      var d = [
-        "M", -0.14 * W, low,
-        "C", 0.1 * W, low, crossX - reach, gapY + reach * s, crossX, gapY,
-        "S", crossX + (1.14 * W - crossX) * 0.6, high, 1.14 * W, high
-      ].map(function (v) { return typeof v === "number" ? v.toFixed(1) : v; }).join(" ");
-
-      /* Zones where a card passing by would hurt legibility. A card that
-         overlaps one fades towards its level, so the type stays readable
-         while the work still visibly threads through it. */
-      zones = textRows(line1Inner, l1).map(function (r) { return { r: r, level: 0.45 }; });
-      zones.push({ r: word, level: 0.18 });
-      var eyebrow = hero.querySelector(".hero-eyebrow");
-      if (eyebrow) zones.push({ r: { x: eyebrow.offsetLeft, y: eyebrow.offsetTop, w: eyebrow.offsetWidth, h: eyebrow.offsetHeight }, level: 0.35 });
-      var subInner = sub && sub.firstElementChild;
-      if (subInner) zones.push({ r: box(subInner, sub), level: 0.22 });
-
-      svg.setAttribute("viewBox", "0 0 " + W.toFixed(1) + " " + H.toFixed(1));
-      path.setAttribute("d", d);
-      L = path.getTotalLength() || 1;
-
-      for (var i = 0; i <= SAMPLES; i++) {
-        var p = path.getPointAtLength((i / SAMPLES) * L);
-        xs[i] = p.x;
-        ys[i] = p.y;
-      }
-      for (var j = 0; j <= SAMPLES; j++) {
-        var a = Math.max(0, j - 1), b = Math.min(SAMPLES, j + 1);
-        as[j] = Math.atan2(ys[b] - ys[a], xs[b] - xs[a]);
-      }
-
-      spacing = cardW + Math.max(10, cardW * 0.08);
-      loop = Math.max(L + cardW, cards.length * spacing);
-    }
-
-    /* Put every card at its distance along the path (offset + extra, then
-       spaced out by index and wrapped around the loop), rotated to the curve
-       and dimmed where it crosses text. */
-    function place(extra) {
-      var base = offset + extra;
-      for (var i = 0; i < cards.length; i++) {
-        var dist = (((base + i * spacing) % loop) + loop) % loop;
-        var visible = dist <= L;
-        if (visible !== shown[i]) {
-          /* visibility, not opacity: a parked card must not stay clickable. */
-          cards[i].style.visibility = visible ? "" : "hidden";
-          shown[i] = visible;
-        }
-        if (!visible) continue;
-        var f = (dist / L) * SAMPLES;
-        var n = Math.floor(f), t = f - n;
-        var m = Math.min(SAMPLES, n + 1);
-        var x = xs[n] + (xs[m] - xs[n]) * t;
-        var y = ys[n] + (ys[m] - ys[n]) * t;
-        var ang = as[n] + (as[m] - as[n]) * t;
-        cards[i].style.transform =
-          "translate3d(" + (x - cardW / 2).toFixed(2) + "px," + (y - cardH / 2).toFixed(2) + "px,0) rotate(" + ang.toFixed(4) + "rad)";
-        var dim = dimAt(x, y);
-        if (Math.abs(dim - dims[i]) > 0.01 || (dim === 1 && dims[i] !== 1)) {
-          cards[i].style.setProperty("--dim", dim.toFixed(3));
-          dims[i] = dim;
-        }
-      }
-    }
-
-    /* Page-load entrance: start 10% of the path back and ease forward
-       over 1.4 s. Returns 0 once the intro is over. */
-    function introExtra(now) {
-      if (!introStart) return 0;
-      var p = Math.min(1, (now - introStart) / 1400);
-      var eased = 1 - Math.pow(1 - p, 4);
-      return -0.1 * L * (1 - eased);
-    }
-
-    /* One animation frame: target speed = slow drift + smoothed scroll
-       speed (0 when paused or hovered), eased towards with EASE. Keeps
-       requesting frames only while in view, visible and moving. */
-    function frame(now) {
-      raf = 0;
-      var dt = last ? Math.min(64, now - last) / 1000 : 1 / 60;
-      last = now;
-
-      var y = window.scrollY;
-      var instant = (y - lastScroll) / Math.max(dt, 0.001);
-      lastScroll = y;
-      scrollVel += (instant - scrollVel) * 0.25;
-
-      var stopped = userPaused || hoverPaused;
-      var target = stopped ? 0 : L / LOOP_SECONDS + scrollVel * SCROLL_K;
-      vel += (target - vel) * EASE;
-      offset += vel * dt;
-
-      place(introExtra(now));
-
-      var settling = Math.abs(vel) > 0.5 || (introStart && now - introStart < 1400);
-      if (inView && !document.hidden && (!stopped || settling)) {
-        raf = window.requestAnimationFrame(frame);
-      } else {
-        last = 0;
-      }
-    }
-
-    function start() {
-      if (!animated || raf) return;
-      lastScroll = window.scrollY;
-      raf = window.requestAnimationFrame(frame);
-    }
-
-    function stop() {
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-      last = 0;
-    }
-
-    function setStatic() {
-      /* Reduced motion: cards rest at fixed points on the curve. */
-      offset = spacing * 0.35;
-      place(0);
-    }
-
-    /* Follow live changes to the reduced-motion setting. */
-    function setMode() {
-      animated = !motionQuery.matches;
-      if (toggle) toggle.hidden = !animated;
-      if (animated) { start(); } else { stop(); vel = 0; setStatic(); }
-    }
-
-    function refresh() {
-      build();
-      if (animated) { place(introExtra(performance.now())); start(); }
-      else setStatic();
-    }
-
-    build();
-    if (animated) {
-      introStart = performance.now();
-      place(introExtra(introStart));
-    } else {
-      setStatic();
-    }
-    root.classList.add("is-ready");
-    if (toggle) toggle.hidden = !animated;
-    start();
-
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-    if ("ResizeObserver" in window) {
-      var pending = 0;
-      new ResizeObserver(function () {
-        if (pending) cancelAnimationFrame(pending);
-        pending = requestAnimationFrame(function () { pending = 0; refresh(); });
-      }).observe(hero);
-    } else {
-      window.addEventListener("resize", refresh);
-    }
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        inView = entries[0].isIntersecting;
-        if (inView) start(); else stop();
-      }).observe(hero);
-    }
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop(); else start();
+      touring = requestAnimationFrame(step);
     });
+    ["wheel", "touchstart", "pointerdown"].forEach((ev) => sc.addEventListener(ev, stopTour, { passive: true }));
+  }
+  if (!large) {
+    sc.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && tag.show(still ? "View ⤢" : "Scroll ↕"));
+    sc.addEventListener("pointerleave", () => tag.hide());
+    $("[data-expand]", fig)?.addEventListener("click", () => openLightbox(p));
+    if (still) sc.addEventListener("click", () => openLightbox(p));
+  }
+  return fig;
+}
 
-    cards.forEach(function (card) {
-      card.addEventListener("pointerenter", function () { hoverPaused = true; });
-      card.addEventListener("pointerleave", function () { hoverPaused = false; start(); });
+function card(p, { lazyIndex = 0 } = {}) {
+  const el = document.createElement("article");
+  el.className = "card reveal" + (p.view.kind === "phone" ? " card--phone" : "");
+  el.dataset.type = p.type;
+  el.style.setProperty("--d", `${(lazyIndex % 2) * 90}ms`);
+  el.append(viewer(p));
+  el.insertAdjacentHTML("beforeend", `
+    <div class="card__meta">
+      <h3 class="card__title"><span class="riso">${p.title}</span></h3>
+      <span class="card__year">${p.context} · ${p.year}</span>
+      <span class="card__sector">${p.sector} — ${p.role}</span>
+    </div>
+    <p class="card__summary">${p.summary}</p>
+    <div class="card__tags">${p.tags.map((t) => `<span class="chip">${t}</span>`).join("")}</div>
+    <button class="card__open squiggle" type="button">Open the viewer <span class="arrow" aria-hidden="true">→</span></button>`);
+  $(".card__open", el).addEventListener("click", () => openLightbox(p));
+  return el;
+}
+
+/* ── lightbox ───────────────────────────────────────────────────────────── */
+let lb, lbList = projects, lbOpener = null;
+function openLightbox(p, list) {
+  if (list) lbList = list;
+  if (!lb) {
+    lb = document.createElement("dialog");
+    lb.className = "lightbox";
+    lb.setAttribute("aria-labelledby", "lb-title");
+    lb.innerHTML = `<div class="lightbox__inner"><div class="lightbox__stage"></div><aside class="lightbox__side"></aside></div>`;
+    document.body.append(lb);
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener("close", () => { document.documentElement.style.overflow = ""; lbOpener?.focus?.(); });
+  }
+  if (!lb.open) lbOpener = document.activeElement;
+  const visible = lbList.filter((x) => !document.querySelector(`.card.out[data-id="${x.id}"]`));
+  const i = visible.indexOf(p);
+  const prev = visible[(i - 1 + visible.length) % visible.length], next = visible[(i + 1) % visible.length];
+  $(".lightbox__stage", lb).replaceChildren(viewer(p, { large: true }));
+  $(".lightbox__side", lb).innerHTML = `
+    <button class="icon-btn lightbox__close" type="button" aria-label="Close the viewer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="eyebrow">${p.context} · ${p.year}</span>
+    <h2 class="h3" id="lb-title">${p.title}</h2>
+    <p class="muted" style="margin:0">${p.summary}</p>
+    <dl><dt>Client</dt><dd>${p.sector}</dd><dt>Role</dt><dd>${p.role}</dd><dt>Built with</dt><dd>${p.tags.join(", ")}</dd></dl>
+    <p class="muted" style="margin:0;font-size:13px">${p.type === "web" ? "Client name, logo and address replaced with placeholders." : p.type === "lab" ? "Self-initiated work." : "Shown with permission; identifying details removed."}</p>
+    <div class="lightbox__nav">
+      <button class="btn btn--ghost" type="button" data-go="prev" aria-label="Previous: ${prev.title}"><span>← ${prev.title}</span></button>
+      <button class="btn btn--ghost" type="button" data-go="next" aria-label="Next: ${next.title}"><span>${next.title} →</span></button>
+    </div>`;
+  $(".lightbox__close", lb).addEventListener("click", () => lb.close());
+  $("[data-go=prev]", lb).addEventListener("click", () => openLightbox(prev));
+  $("[data-go=next]", lb).addEventListener("click", () => openLightbox(next));
+  if (!lb.open) { lb.showModal(); document.documentElement.style.overflow = "hidden"; }
+  $(".viewer__screen", lb)?.focus({ preventScroll: true });
+}
+
+function work() {
+  const feat = $("#featured");
+  if (feat) {
+    projects.filter((p) => p.featured).forEach((p, i) => feat.append(card(p, { lazyIndex: i })));
+  }
+  const grid = $("#work-grid");
+  if (!grid) return;
+  projects.forEach((p, i) => { const c = card(p, { lazyIndex: i }); c.dataset.id = p.id; grid.append(c); });
+  const bar = $("#filters");
+  const counts = Object.fromEntries(FILTERS.map((f) => [f.id, f.id === "all" ? projects.length : projects.filter((p) => p.type === f.id).length]));
+  bar.innerHTML = `<span class="tab-pill" aria-hidden="true"></span>` + FILTERS.map((f, i) => `<button type="button" data-f="${f.id}" aria-pressed="${i === 0}">${f.label}<sup>${counts[f.id]}</sup></button>`).join("");
+  const pill = $(".tab-pill", bar), btns = $$("button", bar);
+  const place = (b) => { pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; };
+  const apply = (id, push = true) => {
+    const b = btns.find((x) => x.dataset.f === id) || btns[0];
+    btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    place(b);
+    $$(".card", grid).forEach((c) => {
+      const show = b.dataset.f === "all" || c.dataset.type === b.dataset.f;
+      c.classList.toggle("out", !show);
+      if (show) { c.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("in"))); }
     });
+    if (push) history.replaceState(null, "", b.dataset.f === "all" ? location.pathname : `#${b.dataset.f}`);
+  };
+  btns.forEach((b) => b.addEventListener("click", () => apply(b.dataset.f)));
+  requestAnimationFrame(() => apply(location.hash.slice(1) || "all", false));
+  addEventListener("resize", () => place($("[aria-pressed=true]", bar)));
+  // deep link to a project: /work/#p-relay
+  const m = location.hash.match(/^#p-(.+)/);
+  const hit = m && projects.find((p) => p.id === m[1]);
+  if (hit) setTimeout(() => openLightbox(hit), 300);
+}
 
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        userPaused = !userPaused;
-        toggle.dataset.paused = userPaused ? "true" : "false";
-        if (toggleLabel) toggleLabel.textContent = userPaused ? "Play motion" : "Pause motion";
-        if (userPaused) {
-          /* Pausing is immediate: no easing out (WCAG 2.2.2). */
-          vel = 0;
-          stop();
-        } else {
-          start();
-        }
-      });
-    }
+/* ── shared animation loop: only runs what's on screen ──────────────────── */
+const actors = new Set();
+let rafId = 0, t0 = performance.now();
+function loop(t) {
+  for (const a of actors) if (a.visible) a.frame((t - t0) / 1000);
+  rafId = requestAnimationFrame(loop);
+}
+function addActor(el, a) {
+  a.visible = false;
+  new IntersectionObserver(([e]) => { a.visible = e.isIntersecting; }, { rootMargin: "100px" }).observe(el);
+  actors.add(a);
+  if (!rafId && !reduced) rafId = requestAnimationFrame(loop);
+}
 
-    motionQuery.addEventListener("change", setMode);
-  });
-
-  /* Services: a crimson glow that follows the pointer --------------------- */
-  run("glow", function () {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    document.querySelectorAll("[data-glow]").forEach(function (panel) {
-      panel.addEventListener("pointermove", function (e) {
-        var r = panel.getBoundingClientRect();
-        panel.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
-        panel.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
-      });
-    });
-  });
-
-  /* Footer year and local time -------------------------------------------- */
-  run("year", function () {
-    document.querySelectorAll("[data-year]").forEach(function (el) {
-      el.textContent = String(new Date().getFullYear());
-    });
-  });
-
-  /* Local time in Shah Alam (MYT) in the footer, updated every 30 s. */
-  run("clock", function () {
-    var els = document.querySelectorAll("[data-local-time]");
-    if (!els.length || !window.Intl) return;
-    var fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
-    function tick() {
-      var now = new Date();
-      els.forEach(function (el) { el.textContent = fmt.format(now) + " MYT"; });
-    }
-    tick();
-    window.setInterval(tick, 30000);
-  });
-
-  /* Portfolio filters ----------------------------------------------------- */
-  run("filters", function () {
-    var bar = document.querySelector("[data-filters]");
-    var list = document.querySelector("[data-projects]");
-    if (!bar || !list) return;
-
-    var buttons = bar.querySelectorAll("[data-filter]");
-    var projects = list.querySelectorAll("[data-category]");
-    var empty = list.querySelector("[data-empty]");
-    var status = document.querySelector("[data-filter-status]");
-
-    function apply(filter) {
-      var shown = 0;
-      projects.forEach(function (p) {
-        var match = filter === "all" || p.dataset.category.split(" ").indexOf(filter) !== -1;
-        p.hidden = !match;
-        if (match) {
-          shown++;
-          p.classList.add("is-in");
-        }
-      });
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", b.dataset.filter === filter ? "true" : "false");
-      });
-      if (empty) empty.hidden = shown !== 0;
-      if (status) status.textContent = shown + (shown === 1 ? " project shown" : " projects shown");
-    }
-
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () { apply(b.dataset.filter); });
-    });
-  });
-
-  /* Contact form ---------------------------------------------------------- */
-  run("contact", function () {
-    var form = document.querySelector("[data-contact-form]");
-    if (!form) return;
-
-    var success = document.querySelector("[data-form-success]");
-    var alertBox = form.querySelector("[data-form-alert]");
-    var submit = form.querySelector('[type="submit"]');
-    var submitLabel = submit ? submit.innerHTML : "";
-    var email = form.dataset.fallbackEmail;
-
-    /* Pre-fill from links like contact.html?package=business */
-    var params = new URLSearchParams(window.location.search);
-    var pkg = params.get("package");
-    var packageSelect = form.elements.package;
-    if (pkg && packageSelect && packageSelect.querySelector('option[value="' + CSS.escape(pkg) + '"]')) {
-      packageSelect.value = pkg;
-      var service = pkg === "redesign" ? "redesign" : "design";
-      var radio = form.querySelector('input[name="service"][value="' + service + '"]');
-      if (radio) radio.checked = true;
-    }
-
-    var rules = {
-      name: function (v) { return v.trim() ? "" : "Please tell me your name."; },
-      email: function (v) {
-        if (!v.trim()) return "I need an email address to reply to.";
-        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "That email address doesn't look right. Check for typos.";
-      },
-      service: function () {
-        return form.querySelector('input[name="service"]:checked') ? "" : "Pick the option closest to what you need.";
-      },
-      message: function (v) {
-        if (!v.trim()) return "Tell me a little about the project.";
-        return v.trim().length < 20 ? "A couple more sentences would help me give you a useful reply." : "";
-      }
+/* ── the batik press: the home hero and the corner of each inner page ──── */
+async function batikPress(canvas, cfg) {
+  const { drawBatik } = await import("./batik.js");
+  let ht;
+  const build = () => {
+    const r = canvas.getBoundingClientRect();
+    const mobile = innerWidth < 760;
+    const W = Math.round(r.width * 1.1), H = Math.round(r.height * 1.1);
+    const plates = drawBatik(W, H, cfg.at(W, H, mobile));
+    const k = cfg.cell * (mobile ? 0.85 : 1);
+    const opts = {
+      paper: "#f4eee2", inset: 0.045, grain: 0.035, breathe: 0.07,
+      fade: cfg.fade(mobile), fadeSoft: mobile ? 0.14 : 0.13,
+      plates: [
+        { source: plates.blue, ink: "#3d5a9e", angle: 15, cell: 6.5 * k },
+        { source: plates.green, ink: "#3e5a2c", angle: 75, cell: 5.5 * k },
+        { source: plates.red, ink: "#d23a2a", angle: 45, cell: 5.2 * k },
+        { source: plates.gold, ink: "#e2a93b", angle: 0, cell: 4.8 * k },
+      ],
     };
-
-    function fieldFor(name) {
-      var el = form.elements[name];
-      if (el && typeof el.length === "number" && !el.tagName) el = el[0];
-      return el ? el.closest(".field") : null;
-    }
-
-    function check(name) {
-      var el = form.elements[name];
-      var value = el && el.value !== undefined ? el.value : "";
-      var message = rules[name](value);
-      var field = fieldFor(name);
-      if (!field) return !message;
-      var error = field.querySelector(".error");
-      field.dataset.invalid = message ? "true" : "false";
-      if (error) error.textContent = message;
-      field.querySelectorAll("input, select, textarea").forEach(function (input) {
-        if (message) input.setAttribute("aria-invalid", "true");
-        else input.removeAttribute("aria-invalid");
-      });
-      return !message;
-    }
-
-    Object.keys(rules).forEach(function (name) {
-      var field = fieldFor(name);
-      if (!field) return;
-      field.addEventListener("change", function () { if (field.dataset.invalid === "true") check(name); });
-      field.addEventListener("input", function () { if (field.dataset.invalid === "true") check(name); });
-    });
-
-    function showAlert(html) {
-      if (!alertBox) return;
-      alertBox.innerHTML = html;
-      alertBox.hidden = false;
-    }
-
-    function setBusy(busy) {
-      if (!submit) return;
-      submit.setAttribute("aria-busy", busy ? "true" : "false");
-      submit.disabled = busy;
-      submit.innerHTML = busy ? "Sending..." : submitLabel;
-    }
-
-    function done(viaEmailApp) {
-      if (!success) return;
-      if (viaEmailApp) {
-        var note = success.querySelector("[data-success-note]");
-        if (note) note.textContent = "Your email app should have opened with everything filled in. Press send there and I'll reply within two working days.";
-      }
-      form.hidden = true;
-      success.hidden = false;
-      var heading = success.querySelector("h2");
-      if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
-    }
-
-    function summary() {
-      var data = new FormData(form);
-      var lines = [];
-      [["name", "Name"], ["email", "Email"], ["business", "Business"], ["website", "Current website"],
-       ["service", "Looking for"], ["package", "Package"], ["timeline", "Timeline"]].forEach(function (pair) {
-        var v = data.get(pair[0]);
-        if (v) lines.push(pair[1] + ": " + v);
-      });
-      lines.push("", String(data.get("message") || ""));
-      return lines.join("\n");
-    }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (alertBox) alertBox.hidden = true;
-
-      var firstBad = null;
-      Object.keys(rules).forEach(function (name) {
-        if (!check(name) && !firstBad) firstBad = name;
-      });
-      if (firstBad) {
-        var target = form.elements[firstBad];
-        if (target && typeof target.length === "number" && !target.tagName) target = target[0];
-        if (target) target.focus();
-        return;
-      }
-
-      if (form.elements._gotcha && form.elements._gotcha.value) return;
-
-      var mailto = "mailto:" + email +
-        "?subject=" + encodeURIComponent("New project enquiry from " + form.elements.name.value.trim()) +
-        "&body=" + encodeURIComponent(summary());
-
-      /* No form service connected yet: hand off to the visitor's email app. */
-      if (!form.action || form.action.indexOf("YOUR_FORM_ID") !== -1) {
-        window.location.href = mailto;
-        done(true);
-        return;
-      }
-
-      setBusy(true);
-      fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          form.reset();
-          done(false);
-        })
-        .catch(function () {
-          showAlert('Something went wrong sending your message. Your details are still here, so try again, or <a href="' +
-            mailto.replace(/"/g, "&quot;") + '">send it by email instead</a>.');
-        })
-        .then(function () { setBusy(false); });
-    });
+    if (!ht) { ht = new Halftone(canvas, opts); trackPointer(cfg.hover || canvas, ht.state); }
+    else { ht.opts = opts; ht.upload(); ht.resize(); }
+    if (reduced) ht.draw();
+  };
+  build();
+  cfg.fallback?.remove();
+  // print the plates in order: indigo, leaf, red, gold
+  const start = performance.now();
+  const order = [0, 350, 700, 1000];
+  let sx = 0, sy = 0;
+  addActor(canvas, {
+    frame(time) {
+      const el = performance.now() - start;
+      ht.state.reveal = order.map((d) => 1 - Math.pow(1 - Math.min(1, Math.max(0, (el - d) / 1500)), 3));
+      ht.state.time = time;
+      // depth: plates shift with the pointer at different rates; the colour plates slip a little on scroll
+      sx += ((ht.state.nx || 0) - sx) * 0.06; sy += ((ht.state.ny || 0) - sy) * 0.06;
+      const slip = Math.min(scrollY, 900) * 0.012;
+      ht.state.offX = [sx * -10, sx * 16, sx * 22 + slip, sx * 22 - slip * 0.6];
+      ht.state.offY = [sy * -8, sy * 12, sy * 16 - slip * 0.5, sy * 16 + slip];
+      ht.draw();
+    },
   });
+  let rt, lastW = innerWidth;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40 || !ht) { lastW = innerWidth; build(); } else { ht.resize(); if (reduced) ht.draw(); } }, 150); }).observe(canvas);
+}
 
-  /* Project viewer: live site in a device frame -----------------------------
-     Any <button data-preview="URL" data-title="Name"> opens it. Devices are
-     rendered at their real width and scaled down to fit the window. */
-  run("viewer", function () {
-    var triggers = document.querySelectorAll("[data-preview]");
-    if (!triggers.length || typeof HTMLDialogElement === "undefined") return;
+function presses() {
+  if (!gl) return;
+  const hero = $("#hero-print");
+  if (hero) batikPress(hero, {
+    hover: hero.closest(".hero"), fallback: $(".hero__fallback"), cell: 1,
+    at: (W, H, m) => (m ? { cx: W * 0.56, cy: H * 0.22, s: Math.min(W * 1.05, H * 0.5) } : { cx: W * 0.7, cy: H * 0.5, s: Math.min(H * 0.84, W * 0.52) }),
+    fade: (m) => (m ? [-1, 2, -1, 0.5] : [0.52, 2, -1, 2]),
+  });
+  $$(".page-head__print").forEach((c, i) => batikPress(c, {
+    hover: c.closest(".page-head"), fallback: $(".page-head__dots"), cell: 0.9,
+    at: (W, H, m) => (m ? { cx: W * 0.75, cy: H * 0.18, s: H * 0.42 } : { cx: W * (0.66 + i * 0.05), cy: H * 0.42, s: Math.min(H * 0.8, W * 0.62) }),
+    fade: (m) => (m ? [0.3, 2, -1, 0.42] : [0.32, 2, -1, 0.86]),
+  }));
+}
 
-    var DEVICES = {
-      desktop: { label: "Desktop", w: 1440, h: 900 },
-      laptop: { label: "Laptop", w: 1280, h: 800 },
-      tablet: { label: "Tablet", w: 820, h: 1180 },
-      mobile: { label: "Mobile", w: 390, h: 844 },
-      split: { label: "Side by side" }
+/* ── footer: the moving landscape ───────────────────────────────────────── */
+async function footer() {
+  const canvas = $("#footer-print");
+  if (!canvas || !gl) return;
+  const { createScene } = await import("./scene.js");
+  let ht, scene;
+  const build = () => {
+    const r = canvas.getBoundingClientRect();
+    const k = r.width < 760 ? 0.75 : 0.6; // the scene is drawn small; the dots carry the detail
+    scene = createScene(Math.max(320, Math.round(r.width * k)), Math.max(160, Math.round(r.height * k)));
+    scene.draw(0);
+    const opts = {
+      paper: "#f4eee2", grain: 0.03, breathe: 0.05, fade: [-1, 2, 0.04, 2], fadeSoft: 0.14,
+      plates: [
+        { source: scene.ink, ink: "#2e4c9c", angle: 30, cell: r.width < 760 ? 4.2 : 5 },
+        { source: scene.sun, ink: "#d9452f", angle: 60, cell: r.width < 760 ? 4.2 : 5 },
+      ],
     };
-    var PHONE_PAD = 12;
-    var KEY = "viewer-device";
-
-    var dialog = document.createElement("dialog");
-    dialog.className = "viewer";
-    dialog.setAttribute("aria-label", "Project preview");
-    dialog.innerHTML =
-      '<div class="viewer-bar">' +
-        '<p class="viewer-title"></p>' +
-        '<div class="viewer-devices" role="group" aria-label="Device size"></div>' +
-        '<div class="viewer-actions">' +
-          '<button class="chip" type="button" data-reload>Reload</button>' +
-          '<a class="chip" data-newtab target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">&nearr;</span></a>' +
-          '<button class="chip" type="button" data-close>Close</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="viewer-stage" data-stage></div>' +
-      '<p class="viewer-note">Some sites take a moment to load. If the frame stays blank, use &ldquo;Open in new tab&rdquo;.</p>';
-    document.body.appendChild(dialog);
-
-    var titleEl = dialog.querySelector(".viewer-title");
-    var devicesEl = dialog.querySelector(".viewer-devices");
-    var stage = dialog.querySelector("[data-stage]");
-    var newTab = dialog.querySelector("[data-newtab]");
-    var url = "";
-    var title = "";
-    var opener = null;
-    var device = "desktop";
-
-    try { device = localStorage.getItem(KEY) || ""; } catch (e) {}
-    if (!DEVICES[device]) device = window.innerWidth < 700 ? "mobile" : "desktop";
-
-    Object.keys(DEVICES).forEach(function (key) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.dataset.device = key;
-      b.textContent = DEVICES[key].label;
-      devicesEl.appendChild(b);
-    });
-
-    var narrow = window.matchMedia("(max-width: 899px)");
-    function keys() { return device === "split" && !narrow.matches ? ["desktop", "mobile"] : [device === "split" ? "mobile" : device]; }
-
-    function host(u) { return u.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
-
-    function build() {
-      stage.textContent = "";
-      keys().forEach(function (k) {
-        var d = DEVICES[k];
-        var phone = k === "mobile";
-        var wrap = document.createElement("div");
-        wrap.className = "viewer-item";
-        wrap.innerHTML =
-          '<div class="device' + (phone ? " device--phone" : "") + '" data-dev="' + k + '">' +
-            '<div class="device-bar"><span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
-            '<span class="device-url"></span></div>' +
-            '<div class="device-screen"><iframe></iframe></div>' +
-          '</div>' +
-          '<p class="device-label">' + d.label + ' &middot; ' + d.w + ' px</p>';
-        wrap.querySelector(".device-url").textContent = host(url);
-        var f = wrap.querySelector("iframe");
-        f.title = title + " (" + d.label.toLowerCase() + " preview)";
-        f.width = d.w;
-        f.height = d.h;
-        f.src = url;
-        stage.appendChild(wrap);
-      });
-      Array.prototype.forEach.call(devicesEl.children, function (b) {
-        var active = device === "split" && narrow.matches ? "mobile" : device;
-        b.setAttribute("aria-pressed", b.dataset.device === active ? "true" : "false");
-      });
-      layout();
-    }
-
-    /* Fit the width, and keep tall devices inside the window height. */
-    function layout() {
-      var cs = getComputedStyle(stage);
-      var avail = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      var availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 34;
-      var ks = keys();
-      var gap = 28;
-      /* The phone bezel and the gaps stay fixed; only the screens scale. */
-      var fixed = (ks.length - 1) * gap + (ks.indexOf("mobile") > -1 ? PHONE_PAD * 2 : 0);
-      var screens = ks.reduce(function (s, k) { return s + DEVICES[k].w; }, 0);
-      var widthScale = Math.min(1, (avail - fixed) / screens);
-
-      ks.forEach(function (k) {
-        var d = DEVICES[k];
-        var dev = stage.querySelector('[data-dev="' + k + '"]');
-        if (!dev) return;
-        var chrome = k === "mobile" ? PHONE_PAD * 2 : 30;
-        var tall = k === "mobile" || k === "tablet";
-        var s = tall ? Math.min(widthScale, (availH - chrome) / d.h) : widthScale;
-        s = Math.max(0.1, s);
-        var screenH = tall ? d.h : Math.min(d.h, Math.max(260, (availH - chrome) / s));
-        var scr = dev.querySelector(".device-screen");
-        var fr = dev.querySelector("iframe");
-        scr.style.width = d.w * s + "px";
-        scr.style.height = screenH * s + "px";
-        fr.height = screenH;
-        fr.style.transform = "scale(" + s + ")";
-      });
-    }
-
-    function open(btn) {
-      url = btn.dataset.preview;
-      title = btn.dataset.title || "Project";
-      opener = btn;
-      titleEl.textContent = title;
-      newTab.href = url;
-      dialog.showModal();
-      document.documentElement.classList.add("viewer-open");
-      build();
-    }
-
-    function close() { if (dialog.open) dialog.close(); }
-
-    dialog.addEventListener("close", function () {
-      stage.textContent = ""; /* stops the page (and any WebGL) running behind the scenes */
-      document.documentElement.classList.remove("viewer-open");
-      if (opener) opener.focus();
-    });
-
-    dialog.addEventListener("click", function (e) {
-      if (e.target === dialog) return close();
-      if (e.target.closest("[data-close]")) return close();
-      if (e.target.closest("[data-reload]")) {
-        Array.prototype.forEach.call(stage.querySelectorAll("iframe"), function (f) { f.src = url; });
-        return;
-      }
-      var b = e.target.closest("[data-device]");
-      if (b && b.dataset.device !== device) {
-        device = b.dataset.device;
-        try { localStorage.setItem(KEY, device); } catch (err) {}
-        build();
-      }
-    });
-
-    narrow.addEventListener("change", function () { if (dialog.open) build(); });
-
-    if ("ResizeObserver" in window) new ResizeObserver(function () { if (dialog.open) layout(); }).observe(stage);
-
-    Array.prototype.forEach.call(triggers, function (t) {
-      t.addEventListener("click", function () { open(t); });
-    });
+    if (!ht) { ht = new Halftone(canvas, opts); trackPointer(canvas.parentElement, ht.state); }
+    else { ht.opts = opts; ht.upload(); ht.resize(); }
+    ht.draw();
+  };
+  build();
+  $(".footer__fallback")?.remove();
+  let lastDraw = -1;
+  addActor(canvas, {
+    frame(time) {
+      ht.state.time = time;
+      if (time - lastDraw > 1 / 30) { scene.draw(time); ht.upload([0, 1]); lastDraw = time; }
+      ht.draw();
+    },
   });
-})();
+  let rt;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 150); }).observe(canvas);
+}
+
+/* ── portrait printed in two inks ───────────────────────────────────────── */
+async function portraits() {
+  for (const fig of $$(".portrait[data-src]")) {
+    if (!gl) continue;
+    const img = new Image();
+    img.src = url(fig.dataset.src);
+    await img.decode().catch(() => {});
+    if (!img.naturalWidth) continue;
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    fig.prepend(canvas);
+    // separate the photo into two inks by channel: the figure in indigo, the red backdrop in red
+    const S = 520, Hh = Math.round(S * 1.25);
+    const src = document.createElement("canvas"); src.width = S; src.height = Hh;
+    const sx = src.getContext("2d", { willReadFrequently: true });
+    const r0 = Math.max(S / img.naturalWidth, Hh / img.naturalHeight);
+    sx.drawImage(img, (S - img.naturalWidth * r0) / 2, (Hh - img.naturalHeight * r0) / 2, img.naturalWidth * r0, img.naturalHeight * r0);
+    const px = sx.getImageData(0, 0, S, Hh).data;
+    const mk = (fn) => {
+      const c = document.createElement("canvas"); c.width = S; c.height = Hh;
+      const x = c.getContext("2d"), out = x.createImageData(S, Hh);
+      for (let i = 0; i < px.length; i += 4) { const v = Math.round(Math.max(0, Math.min(1, fn(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255))) * 255); out.data[i] = out.data[i + 1] = out.data[i + 2] = v; out.data[i + 3] = 255; }
+      x.putImageData(out, 0, 0);
+      return c;
+    };
+    const ink = mk((r, g, b) => Math.pow(1 - Math.min(1, (r * 0.85 + g * 0.6 + b * 0.2) * 1.9), 1.15));
+    const warm = mk((r, g) => Math.max(0, r - g * 1.3) * 1.25);
+    const ht = new Halftone(canvas, {
+      paper: "#ece4d4", grain: 0.03, breathe: 0.04,
+      plates: [
+        { source: warm, ink: "#d23a2a", angle: 67, cell: 5.2, alpha: 0.85 },
+        { source: ink, ink: "#22336e", angle: 22, cell: 4.4 },
+      ],
+    });
+    trackPointer(fig, ht.state);
+    $("img", fig)?.style.setProperty("opacity", "0");
+    const start = performance.now();
+    if (reduced) ht.draw();
+    addActor(canvas, {
+      frame(time) {
+        const k = Math.min(1, (performance.now() - start) / 1800);
+        ht.state.reveal = [Math.max(0, k * 1.2 - 0.2), k, 1, 1];
+        ht.state.offX = [2, 0, 0, 0];
+        ht.state.time = time;
+        ht.draw();
+      },
+    });
+    new ResizeObserver(() => { ht.resize(); ht.draw(); }).observe(canvas);
+  }
+}
+
+/* ── contact form: opens the visitor's mail app (no server) ─────────────── */
+function contact() {
+  const form = $("#inquiry");
+  if (!form) return;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const kind = d.get("kind") || "General";
+    const subject = `${kind} inquiry from ${d.get("name")}`;
+    const body = [`Name: ${d.get("name")}`, `Email: ${d.get("email")}`, d.get("company") ? `Company: ${d.get("company")}` : "", `Type: ${kind}`, d.get("budget") ? `Budget: ${d.get("budget")}` : "", "", d.get("message")].filter((l) => l !== "").join("\n");
+    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    $("#form-status").textContent = "Your mail app should open with the message ready. If it doesn't, write to the address on the left.";
+  });
+}
+
+nav();
+squiggles();
+work();
+reveals();
+contact();
+presses();
+footer();
+portraits();
+$$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

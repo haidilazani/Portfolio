@@ -1,13 +1,18 @@
 {
-  "name": "Studio Name | Web design for small businesses",
-  "short_name": "Studio Name",
-  "description": "Web design and redesigns for small businesses in Malaysia.",
-  "start_url": "./index.html",
+  "name": "Aidil Azani",
+  "short_name": "Aidil Azani",
+  "description": "Websites and products, designed and built in Kuala Lumpur.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#f4eee2",
+  "theme_color": "#f4eee2",
   "icons": [
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }

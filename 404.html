@@ -1,92 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page not found | Studio Name</title>
-    <meta name="robots" content="noindex">
-
-    <meta name="theme-color" content="#050505">
-    <meta name="color-scheme" content="dark">
-    <link rel="icon" href="/Portfolio/favicon.svg" type="image/svg+xml">
-    <link rel="manifest" href="/Portfolio/site.webmanifest">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
-    <link rel="stylesheet" href="/Portfolio/css/site.css">
-    <script>document.documentElement.classList.add("js");</script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — Aidil Azani</title>
+  <meta name="description" content="Aidil Azani designs and builds websites and products from Kuala Lumpur: calm interfaces, real systems underneath, printed in the colours of Malaysian batik.">
+  <meta name="theme-color" content="#f4eee2">
+  <link rel="icon" href="/Portfolio/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/Portfolio/site.webmanifest">
+  <meta property="og:title" content="Aidil Azani — UI/UX designer & developer">
+  <meta property="og:description" content="Websites and products designed and built in Kuala Lumpur.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/Portfolio/css/site.css">
+  <script type="module" src="/Portfolio/js/site.js"></script>
 </head>
-<body id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="brand" href="/Portfolio/index.html" aria-label="Studio Name, home">
-                <span class="brand-mark" aria-hidden="true">S</span>
-                <span>Studio Name</span>
-            </a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="nav" id="site-nav" aria-label="Main">
-                <ul class="nav-links">
-                    <li><a href="/Portfolio/portfolio.html">Work</a></li>
-                    <li><a href="/Portfolio/index.html#services">Services</a></li>
-                    <li><a href="/Portfolio/index.html#pricing">Pricing</a></li>
-                    <li><a href="/Portfolio/index.html#about">About</a></li>
-                </ul>
-                <a class="btn btn--primary btn--small nav-cta" href="/Portfolio/contact.html">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            </nav>
-        </div>
-    </header>
+  <header class="nav" aria-label="Site">
+    <a class="nav__mark" href="/Portfolio/" aria-label="Aidil Azani, home">AA</a>
+    <nav class="nav__links" aria-label="Main">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="/Portfolio/">Home</a>
+      <a href="/Portfolio/work/">Work</a>
+      <a href="/Portfolio/about/">About</a>
+      <a href="/Portfolio/contact/">Contact</a>
+    </nav>
+    <span class="nav__status"><i aria-hidden="true"></i>Open to work</span>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__inner" aria-label="Main">
+      <a href="/Portfolio/" style="--i:0">Home</a>
+      <a href="/Portfolio/work/" style="--i:1">Work</a>
+      <a href="/Portfolio/about/" style="--i:2">About</a>
+      <a href="/Portfolio/contact/" style="--i:3">Contact</a>
+      <small>Kuala Lumpur · Open to work</small>
+    </nav>
+  </div>
 
-    <main id="main">
-        <section class="not-found" aria-labelledby="nf-title">
-            <p class="nf-number" aria-hidden="true">4<em>0</em>4</p>
-            <p class="eyebrow">Error 404 <span aria-hidden="true">&mdash;</span> Page not found</p>
-            <h1 id="nf-title">This page doesn't <em>exist</em>.</h1>
-            <p class="lede">The link may be old, or the page may have moved when the site was rebuilt.</p>
-            <div class="hero-actions">
-                <a class="btn btn--primary" href="/Portfolio/index.html">Back to home</a>
-                <a class="btn btn--ghost" href="/Portfolio/portfolio.html">See the work</a>
-            </div>
-        </section>
-    </main>
+  <main id="main">
+    <section class="wrap lost">
+      <div>
+        <p class="eyebrow">Error 404</p>
+        <h1 class="display" style="margin:18px 0">404</h1>
+        <p class="lede" style="margin:0 auto 32px">This page slipped off the press. The rest of the site is still here.</p>
+        <div class="hero__actions" style="justify-content:center"><a class="btn" href="/Portfolio/">Back home <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="/Portfolio/work/">See the work</a></div>
+      </div>
+    </section>
+  </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <a class="footer-mark" href="/Portfolio/index.html">Studio Name</a>
-            <p class="footer-tagline">Web design and redesigns for small businesses in Malaysia.</p>
-
-            <div class="footer-grid">
-                <div>
-                    <h2 class="eyebrow footer-title">Pages</h2>
-                    <ul class="footer-list">
-                        <li><a href="/Portfolio/index.html">Home</a></li>
-                        <li><a href="/Portfolio/portfolio.html">Work</a></li>
-                        <li><a href="/Portfolio/contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h2 class="eyebrow footer-title">Elsewhere</h2>
-                    <ul class="footer-list">
-                        <li><a href="mailto:haidilazani@gmail.com">haidilazani@gmail.com</a></li>
-                        <li><a href="https://github.com/haidilazani" target="_blank" rel="noopener">GitHub</a></li>
-                        <li><a href="https://linkedin.com/in/azuhaidilazani" target="_blank" rel="noopener">LinkedIn</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h2 class="eyebrow footer-title">Based in</h2>
-                    <p>Shah Alam, Malaysia<br>Local time <span data-local-time>GMT+8</span></p>
-                </div>
-            </div>
-
-            <div class="footer-base">
-                <span>&copy; <span data-year>2026</span> Studio Name</span>
-                <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="/Portfolio/js/site.js" defer></script>
+  <footer class="footer">
+    <div class="wrap footer__top">
+      <div class="footer__brand">
+        <span class="name"><span class="nav__mark" aria-hidden="true">AA</span>Aidil Azani</span>
+        <p>Websites and products, designed and built in Kuala Lumpur. The patterns on this site are my own batik, printed in halftone.</p>
+        <p class="sig">© <span data-year>2026</span> — Made with care, and a little kain.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul><li><a href="/Portfolio/">Home</a></li><li><a href="/Portfolio/work/">Work</a></li><li><a href="/Portfolio/about/">About</a></li><li><a href="/Portfolio/contact/">Contact</a></li></ul>
+      </div>
+      <div>
+        <h2>Work</h2>
+        <ul><li><a href="/Portfolio/work/#web">Websites</a></li><li><a href="/Portfolio/work/#product">Products</a></li><li><a href="/Portfolio/work/#lab">Experiments</a></li></ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul><li><a href="mailto:haidilazani@gmail.com">Email</a></li><li><a href="https://linkedin.com/in/azuhaidilazani" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/haidilazani" rel="me noopener" target="_blank">GitHub</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__scene" aria-hidden="true">
+      <div class="footer__fallback"></div>
+      <canvas id="footer-print"></canvas>
+    </div>
+    <div class="footer__legal">
+      <div class="wrap"><span>Kampung by the river, after sunset</span><a href="#main"><span>Back to top ↑</span></a></div>
+    </div>
+  </footer>
 </body>
 </html>

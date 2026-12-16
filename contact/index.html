@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — Aidil Azani</title>
+  <meta name="description" content="Inquiries for freelance projects and roles: write to Aidil Azani.">
+  <meta name="theme-color" content="#f4eee2">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://haidilazani.github.io/Portfolio/contact/">
+  <meta property="og:title" content="Contact — Aidil Azani">
+  <meta property="og:description" content="Inquiries for freelance projects and roles: write to Aidil Azani.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="module" src="../js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" aria-label="Site">
+    <a class="nav__mark" href="../" aria-label="Aidil Azani, home">AA</a>
+    <nav class="nav__links" aria-label="Main">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="../">Home</a>
+      <a href="../work/">Work</a>
+      <a href="../about/">About</a>
+      <a href="../contact/" aria-current="page">Contact</a>
+    </nav>
+    <span class="nav__status"><i aria-hidden="true"></i>Open to work</span>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__inner" aria-label="Main">
+      <a href="../" style="--i:0">Home</a>
+      <a href="../work/" style="--i:1">Work</a>
+      <a href="../about/" style="--i:2">About</a>
+      <a href="../contact/" style="--i:3">Contact</a>
+      <small>Kuala Lumpur · Open to work</small>
+    </nav>
+  </div>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="page-head__dots" aria-hidden="true"></div>
+      <canvas class="page-head__print" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="eyebrow reveal">Contact</p>
+        <h1 class="display lines">
+          <span class="line"><span style="--i:0">Tell me what</span></span>
+          <span class="line"><span style="--i:1">you're <span class="ink-indigo">making.</span></span></span>
+        </h1>
+      </div>
+    </header>
+
+    <section class="section section--tight" aria-label="Inquiry" style="padding-top:0">
+      <div class="wrap contact">
+        <aside class="contact__aside reveal">
+          <p class="lede">Freelance projects, full-time roles or a quick question: write to me here or by email. A few lines about the goal, the timeline and the budget is plenty.</p>
+          <ul class="contact__lines">
+            <li><span>Email</span><a class="squiggle" href="mailto:haidilazani@gmail.com">haidilazani@gmail.com</a></li>
+            <li><span>LinkedIn</span><a class="squiggle" href="https://linkedin.com/in/azuhaidilazani" target="_blank" rel="me noopener">in/azuhaidilazani</a></li>
+            <li><span>GitHub</span><a class="squiggle" href="https://github.com/haidilazani" target="_blank" rel="me noopener">haidilazani</a></li>
+            <li><span>Based in</span><p style="margin:0;font-size:1.15rem;font-weight:550">Kuala Lumpur, Malaysia (GMT+8)</p></li>
+          </ul>
+        </aside>
+        <form class="form reveal" id="inquiry" data-to="haidilazani@gmail.com" style="--d:120ms" novalidate>
+          <fieldset>
+            <legend>What's this about?</legend>
+            <div class="choices">
+              <label><input type="radio" name="kind" value="Website" checked><span>A website</span></label>
+              <label><input type="radio" name="kind" value="Product design"><span>Product design</span></label>
+              <label><input type="radio" name="kind" value="Design to code"><span>Design to code</span></label>
+              <label><input type="radio" name="kind" value="Job opportunity"><span>A job</span></label>
+              <label><input type="radio" name="kind" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <div class="row">
+            <label><span>Company (optional)</span><input type="text" name="company" autocomplete="organization"></label>
+            <label><span>Budget (optional)</span>
+              <select name="budget"><option value="">Not sure yet</option><option>Under RM 3k</option><option>RM 3k–8k</option><option>RM 8k–20k</option><option>RM 20k+</option><option>Full-time role</option></select>
+            </label>
+          </div>
+          <label><span>Message</span><textarea name="message" required placeholder="What are you making, and by when?"></textarea></label>
+          <div class="form__foot">
+            <p class="form__note">Sending opens your mail app with the message filled in. Nothing is stored on this site.</p>
+            <button class="btn" type="submit">Send inquiry <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__top">
+      <div class="footer__brand">
+        <span class="name"><span class="nav__mark" aria-hidden="true">AA</span>Aidil Azani</span>
+        <p>Websites and products, designed and built in Kuala Lumpur. The patterns on this site are my own batik, printed in halftone.</p>
+        <p class="sig">© <span data-year>2026</span> — Made with care, and a little kain.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul><li><a href="../">Home</a></li><li><a href="../work/">Work</a></li><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li></ul>
+      </div>
+      <div>
+        <h2>Work</h2>
+        <ul><li><a href="../work/#web">Websites</a></li><li><a href="../work/#product">Products</a></li><li><a href="../work/#lab">Experiments</a></li></ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul><li><a href="mailto:haidilazani@gmail.com">Email</a></li><li><a href="https://linkedin.com/in/azuhaidilazani" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/haidilazani" rel="me noopener" target="_blank">GitHub</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__scene" aria-hidden="true">
+      <div class="footer__fallback"></div>
+      <canvas id="footer-print"></canvas>
+    </div>
+    <div class="footer__legal">
+      <div class="wrap"><span>Kampung by the river, after sunset</span><a href="#main"><span>Back to top ↑</span></a></div>
+    </div>
+  </footer>
+</body>
+</html>

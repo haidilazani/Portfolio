@@ -1,0 +1,8 @@
+# Netlify: old URLs from earlier versions of the site (GitHub Pages ignores this file;
+# there, 404.html sends the same paths on).
+/about.html        /about/    301
+/work.html         /work/     301
+/contact.html      /contact/  301
+/portfolio.html    /work/     301
+/blog.html         /about/    301
+/photography.html  /about/    301

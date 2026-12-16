@@ -2,40 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // This page is served for any missing path, at any depth, on GitHub Pages () and Netlify (/).
+    (function () {
+      var base = location.pathname.indexOf("/Portfolio/") === 0 ? "/Portfolio/" : "/";
+      var old = { "about.html": "about/", "work.html": "work/", "contact.html": "contact/", "portfolio.html": "work/", "blog.html": "about/", "photography.html": "about/" };
+      var page = location.pathname.slice(base.length).replace(/^\/+/, "");
+      if (old[page]) { location.replace(base + old[page]); return; }
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found — Aidil Azani</title>
   <meta name="description" content="Aidil Azani designs and builds websites and products from Kuala Lumpur: calm interfaces, real systems underneath, printed in the colours of Malaysian batik.">
   <meta name="theme-color" content="#f4eee2">
-  <link rel="icon" href="/Portfolio/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="/Portfolio/site.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
   <meta property="og:title" content="Aidil Azani — UI/UX designer & developer">
   <meta property="og:description" content="Websites and products designed and built in Kuala Lumpur.">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="/Portfolio/css/site.css">
-  <script type="module" src="/Portfolio/js/site.js"></script>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/site.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" aria-label="Site">
-    <a class="nav__mark" href="/Portfolio/" aria-label="Aidil Azani, home">AA</a>
+    <a class="nav__mark" href="./" aria-label="Aidil Azani, home">AA</a>
     <nav class="nav__links" aria-label="Main">
       <span class="nav__pill" aria-hidden="true"></span>
-      <a href="/Portfolio/">Home</a>
-      <a href="/Portfolio/work/">Work</a>
-      <a href="/Portfolio/about/">About</a>
-      <a href="/Portfolio/contact/">Contact</a>
+      <a href="./">Home</a>
+      <a href="work/">Work</a>
+      <a href="about/">About</a>
+      <a href="contact/">Contact</a>
     </nav>
     <span class="nav__status"><i aria-hidden="true"></i>Open to work</span>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
   </header>
   <div class="menu" id="menu" aria-hidden="true">
     <nav class="menu__inner" aria-label="Main">
-      <a href="/Portfolio/" style="--i:0">Home</a>
-      <a href="/Portfolio/work/" style="--i:1">Work</a>
-      <a href="/Portfolio/about/" style="--i:2">About</a>
-      <a href="/Portfolio/contact/" style="--i:3">Contact</a>
+      <a href="./" style="--i:0">Home</a>
+      <a href="work/" style="--i:1">Work</a>
+      <a href="about/" style="--i:2">About</a>
+      <a href="contact/" style="--i:3">Contact</a>
       <small>Kuala Lumpur · Open to work</small>
     </nav>
   </div>
@@ -46,7 +55,7 @@
         <p class="eyebrow">Error 404</p>
         <h1 class="display" style="margin:18px 0">404</h1>
         <p class="lede" style="margin:0 auto 32px">This page slipped off the press. The rest of the site is still here.</p>
-        <div class="hero__actions" style="justify-content:center"><a class="btn" href="/Portfolio/">Back home <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="/Portfolio/work/">See the work</a></div>
+        <div class="hero__actions" style="justify-content:center"><a class="btn" href="./">Back home <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="work/">See the work</a></div>
       </div>
     </section>
   </main>
@@ -60,11 +69,11 @@
       </div>
       <div>
         <h2>Pages</h2>
-        <ul><li><a href="/Portfolio/">Home</a></li><li><a href="/Portfolio/work/">Work</a></li><li><a href="/Portfolio/about/">About</a></li><li><a href="/Portfolio/contact/">Contact</a></li></ul>
+        <ul><li><a href="./">Home</a></li><li><a href="work/">Work</a></li><li><a href="about/">About</a></li><li><a href="contact/">Contact</a></li></ul>
       </div>
       <div>
         <h2>Work</h2>
-        <ul><li><a href="/Portfolio/work/#web">Websites</a></li><li><a href="/Portfolio/work/#product">Products</a></li><li><a href="/Portfolio/work/#lab">Experiments</a></li></ul>
+        <ul><li><a href="work/#web">Websites</a></li><li><a href="work/#product">Products</a></li><li><a href="work/#lab">Experiments</a></li></ul>
       </div>
       <div>
         <h2>Elsewhere</h2>
@@ -76,7 +85,7 @@
       <canvas id="footer-print"></canvas>
     </div>
     <div class="footer__legal">
-      <div class="wrap"><span>Kampung by the river, after sunset</span><a href="#main"><span>Back to top ↑</span></a></div>
+      <div class="wrap"><span>Kampung by the river, after sunset</span><a href="./"><span>Home ↑</span></a></div>
     </div>
   </footer>
 </body>

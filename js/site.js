@@ -16,12 +16,19 @@ function nav() {
   const links = $(".nav__links", bar);
   const pill = $(".nav__pill", bar);
   const current = $("[aria-current=page]", links);
-  const place = (a) => { if (!a) { pill.style.width = "0"; return; } pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px"; };
+  // the pill follows the pointer, so the link under it (not the current page) is the one set in paper
+  const place = (a) => {
+    $$("a", links).forEach((x) => x.classList.toggle("on", x === a));
+    if (!a) { pill.style.width = "0"; return; }
+    pill.style.left = a.offsetLeft + "px";
+    pill.style.width = a.offsetWidth + "px";
+  };
   if (pill) {
     place(current);
     $$("a", links).forEach((a) => a.addEventListener("mouseenter", () => place(a)));
     links.addEventListener("mouseleave", () => place(current));
     addEventListener("resize", () => place(current));
+    addEventListener("pageshow", () => place(current)); // coming back with the browser's Back button
   }
   // hide on the way down, return on the way up
   let last = scrollY;

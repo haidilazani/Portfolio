@@ -1,7 +1,7 @@
 // Halftone press: prints up to four grayscale "plates" (canvases, white = full ink) onto paper,
 // each through its own rotated dot screen and ink colour, multiplied like risograph layers.
 // One WebGL quad, so dots are cheap to animate: breathing, a pointer loupe, a print-in sweep,
-// per-plate parallax and misregistration.
+// per-plate parallax and misregistration, and a wind that moves the picture under a still dot screen.
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 
@@ -22,6 +22,8 @@ uniform vec3 ink0, ink1, ink2, ink3;
 uniform vec4 angle, cell, reveal, alpha;  // per plate
 uniform vec4 offX, offY;                  // per plate, px (CSS)
 uniform float breathe;
+uniform float sway;          // px (CSS) the picture drifts in the wind; 0 = still
+uniform float ripple;        // 0..1 how much dots swell on the crest of each fold
 
 float hash(vec2 p){return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);}
 
@@ -37,6 +39,15 @@ float window1(vec2 uv){
   return h * v;
 }
 
+// cloth in a breeze: xy = displacement (-1..1-ish), z = the light catching the fold. p is in CSS px.
+vec3 wind(vec2 p){
+  float a = dot(p, vec2(.0062, .0044)) - time * 1.3;       // long folds, rolling down and right
+  float b = dot(p, vec2(-.0040, .0095)) - time * .85 + 1.7;
+  float c = dot(p, vec2(.019, -.012)) - time * 2.1;        // a small flutter in the leaves
+  vec2 d = vec2(sin(a) + .5 * sin(b) + .18 * sin(c), .7 * cos(a) - .6 * sin(b) + .18 * cos(c));
+  return vec3(d, cos(a) * .75 + sin(b) * .25);
+}
+
 float dotInk(sampler2D tex, vec2 px, float ang, float cellCss, float rev, vec2 off, float seed){
   float c = cellCss * dpr;
   vec2 p = px - off * dpr;
@@ -46,7 +57,8 @@ float dotInk(sampler2D tex, vec2 px, float ang, float cellCss, float rev, vec2 o
   vec2 local = q - (id + .5) * c;
   vec2 centre = mat2(ca, sa, -sa, ca) * ((id + .5) * c) + off * dpr;  // back to screen
   vec2 uv = centre / res;
-  vec2 tuv = uv * (1. - 2. * inset) + inset;
+  vec3 air = wind(centre / dpr);
+  vec2 tuv = (uv + air.xy * sway * dpr / res) * (1. - 2. * inset) + inset;
   float v = texture2D(tex, vec2(tuv.x, tuv.y)).r;
   float w = window1(uv);
   v *= w * mix(1., w, grit);  // a longer, softer dissolve for the gritty print
@@ -54,6 +66,7 @@ float dotInk(sampler2D tex, vec2 px, float ang, float cellCss, float rev, vec2 o
   // print-in sweep: dots grow in from lower right, a little ragged
   float sweep = (1. - uv.x) * .55 + uv.y * .25 + hash(id + seed) * .2;
   v *= clamp((rev * 1.45 - sweep) / .35, 0., 1.);
+  v *= 1. + ripple * air.z;
   // breathing and the pointer loupe
   v *= 1. + breathe * sin(time * 1.1 + centre.x * .012 / dpr + centre.y * .009 / dpr + seed);
   vec2 pc = pointer * dpr - centre;
@@ -98,7 +111,8 @@ export class Halftone {
   /**
    * @param {HTMLCanvasElement} canvas
    * @param {{plates: {source: HTMLCanvasElement, ink: string, angle: number, cell: number, alpha?: number}[], paper: string,
-   *          fade?: number[], fadeSoft?: number, grain?: number, grit?: number, inset?: number, breathe?: number}} opts
+   *          fade?: number[], fadeSoft?: number, grain?: number, grit?: number, inset?: number, breathe?: number,
+   *          sway?: number, ripple?: number}} opts
    */
   constructor(canvas, opts) {
     this.canvas = canvas;
@@ -124,7 +138,7 @@ export class Halftone {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     this.u = {};
-    for (const n of ["res", "dpr", "time", "paper", "pointer", "lens", "fade", "fadeSoft", "grain", "grit", "inset", "angle", "cell", "reveal", "alpha", "offX", "offY", "breathe", "ink0", "ink1", "ink2", "ink3", "p0", "p1", "p2", "p3"])
+    for (const n of ["res", "dpr", "time", "paper", "pointer", "lens", "fade", "fadeSoft", "grain", "grit", "inset", "angle", "cell", "reveal", "alpha", "offX", "offY", "breathe", "sway", "ripple", "ink0", "ink1", "ink2", "ink3", "p0", "p1", "p2", "p3"])
       this.u[n] = gl.getUniformLocation(prog, n);
 
     // blank plate for unused slots
@@ -190,6 +204,8 @@ export class Halftone {
     gl.uniform1f(u.grit, opts.grit ?? 0);
     gl.uniform1f(u.inset, opts.inset ?? 0);
     gl.uniform1f(u.breathe, opts.breathe ?? 0.06);
+    gl.uniform1f(u.sway, opts.sway ?? 0);
+    gl.uniform1f(u.ripple, opts.ripple ?? 0);
     gl.uniform4fv(u.angle, get("angle", 0).map((a) => (a * Math.PI) / 180));
     gl.uniform4fv(u.cell, get("cell", 6).map((c) => c || 6));
     gl.uniform4fv(u.alpha, get("alpha", 1));

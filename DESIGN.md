@@ -92,7 +92,8 @@ sans-serif (SF on Apple devices) for everything; mono for labels. No serif.
   centre of its own rotated dot cell (angles 15/75/45/0 like CMYK), dots multiplied onto paper like
   riso layers. Uniforms give a print-in sweep per plate, a slow breathing wave, a pointer loupe that
   swells the dots, per-plate parallax and scroll misregistration, and a fade window so dots dissolve
-  into paper behind text.
+  into paper behind text. On the home hero only, `sway` and `ripple` move the picture like cloth in a
+  breeze under a still dot screen, and the colour plates drift a few px; both are off for reduced motion.
 - **Batik (`js/batik.js`):** original, not traced from the stock photo. Indigo ground with a lattice of
   four-petal flowers in dotted rings; hooked leaves shaded across the blade with clipped gold veins;
   side-view blooms with curling petals, paper-white rims and a dotted inner line; double-lined stems.

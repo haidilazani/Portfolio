@@ -379,6 +379,8 @@ async function batikPress(canvas, cfg) {
     const k = cfg.cell * (mobile ? 0.85 : 1);
     const opts = {
       paper: "#f4eee2", inset: 0.045, grain: 0.035, breathe: 0.07,
+      // reduced motion gets the composition exactly as drawn
+      sway: reduced ? 0 : (cfg.sway || 0) * (mobile ? 0.7 : 1), ripple: reduced ? 0 : cfg.ripple || 0,
       fade: cfg.fade(mobile), fadeSoft: mobile ? 0.14 : 0.13,
       plates: [
         { source: plates.blue, ink: "#3d5a9e", angle: 15, cell: 6.5 * k },
@@ -405,8 +407,10 @@ async function batikPress(canvas, cfg) {
       // depth: plates shift with the pointer at different rates; the colour plates slip a little on scroll
       sx += ((ht.state.nx || 0) - sx) * 0.06; sy += ((ht.state.ny || 0) - sy) * 0.06;
       const slip = Math.min(scrollY, 900) * 0.012;
-      ht.state.offX = [sx * -10, sx * 16, sx * 22 + slip, sx * 22 - slip * 0.6];
-      ht.state.offY = [sy * -8, sy * 12, sy * 16 - slip * 0.5, sy * 16 + slip];
+      // on a swaying press the colour plates also wander a few px out of register on their own
+      const drift = cfg.sway ? [0, 1, 2, 3].map((i) => [Math.sin(time * (0.45 + i * 0.11) + i * 2) * i * 1.6, Math.cos(time * (0.37 + i * 0.09) + i) * i * 1.3]) : null;
+      ht.state.offX = [sx * -10, sx * 16, sx * 22 + slip, sx * 22 - slip * 0.6].map((v, i) => v + (drift ? drift[i][0] : 0));
+      ht.state.offY = [sy * -8, sy * 12, sy * 16 - slip * 0.5, sy * 16 + slip].map((v, i) => v + (drift ? drift[i][1] : 0));
       ht.draw();
     },
   });
@@ -418,7 +422,7 @@ function presses() {
   if (!gl) return;
   const hero = $("#hero-print");
   if (hero) batikPress(hero, {
-    hover: hero.closest(".hero"), fallback: $(".hero__fallback"), cell: 1,
+    hover: hero.closest(".hero"), fallback: $(".hero__fallback"), cell: 1, sway: 13, ripple: 0.24,
     at: (W, H, m) => (m ? { cx: W * 0.56, cy: H * 0.22, s: Math.min(W * 1.05, H * 0.5) } : { cx: W * 0.7, cy: H * 0.5, s: Math.min(H * 0.84, W * 0.52) }),
     fade: (m) => (m ? [-1, 2, -1, 0.5] : [0.52, 2, -1, 0.88]),
   });

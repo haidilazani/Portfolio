@@ -1,0 +1,17 @@
+{
+  "name": "Rope Line",
+  "client": "Marrow Street Sculpture Park",
+  "concept": "A hand-drawn site plan stays pinned left while eight works scroll past; a lichen dot walks the rope line and lights each plinth number as you arrive.",
+  "palette": ["#E9E7E1", "#1B1C1A", "#4F6B22", "#7E9B3F"],
+  "fonts": ["Archivo Narrow", "Fraunces"],
+  "tags": ["museum", "map-led", "sculpture", "sticky plan", "editorial", "light"],
+  "techniques": [
+    "SVGGeometryElement.getPointAtLength() driven by scroll progress",
+    "Piecewise-linear scroll mapping so the dot lands on each plinth when its plate is centred",
+    "stroke-dashoffset walked-path reveal",
+    "Hand-authored inline SVG site plan and eight inline SVG plates with shared feTurbulence grain",
+    "Plan moved into a modal dialog on small screens with a sticky rope strip",
+    "Reduced-motion mode where the dot jumps plinth to plinth",
+    "Keyboard stepping with J/K and arrow keys"
+  ]
+}

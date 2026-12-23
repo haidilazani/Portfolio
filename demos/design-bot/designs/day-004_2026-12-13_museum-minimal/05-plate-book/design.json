@@ -1,0 +1,19 @@
+{
+  "name": "Plate Book",
+  "client": "Studio Ibarra Editions",
+  "concept": "A sixteen-folio sampler of one monograph, set as two facing pages with a single gutter hairline and one vermilion folio that marks where you are.",
+  "palette": ["#F3F1EA", "#0A0A0A", "#E6E1D3", "#EE3A10"],
+  "fonts": ["Hanken Grotesk", "Libre Caslon Text"],
+  "tags": ["museum", "book", "editorial", "paper", "no-scroll", "plates"],
+  "techniques": [
+    "Flat spread turn on a transform track shared by keys, folio buttons, links and pointer drag",
+    "Scroll-snap track as the no-JS fallback",
+    "Velocity and distance thresholds with rubber-band resistance at the ends",
+    "Inert and aria-hidden on off-screen pages with a polite live region",
+    "Hash-addressed pages (#p6) via history.replaceState",
+    "Inline SVG plates with feTurbulence and displacement filters, run once and never animated",
+    "A double-page plate built from one shared SVG group cropped per page",
+    "Container-query units to size plates without layout shift",
+    "Reduced-motion fade of 120ms in place of the slide"
+  ]
+}

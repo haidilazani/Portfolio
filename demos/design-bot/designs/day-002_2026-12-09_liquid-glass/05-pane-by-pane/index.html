@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clerestory Facade Engineering | Pane by Pane</title>
+<meta name="description" content="Clerestory Facade Engineering checks, specifies and tests structural glass for towers and museums. Drag the glass pane over the drawing to see what a spec does to the view.">
+<meta name="theme-color" content="#F4F1E8">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<svg id="filter-host" class="filter-host" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+<p id="live" class="sr-only" aria-live="polite"></p>
+
+<header class="nav" data-component="nav:index-strip">
+  <a class="nav__brand" href="#top" aria-label="Clerestory, back to the top">Clerestory</a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="index-menu">Index</button>
+  <nav class="nav__links" id="index-menu" aria-label="Primary">
+    <ul>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#sheets">Sheets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" data-component="hero:plate-pane" aria-labelledby="h1">
+    <div class="wrap hero__grid">
+      <div class="hero__copy paper">
+        <h1 id="h1" class="display">Every pane is a <mark class="marker">decision.</mark> We draw it before you build it.</h1>
+        <p class="lede">We check, specify and test structural glass for towers and museums. Drag the pane to see what a spec does.</p>
+        <div class="cta-row">
+          <a class="btn btn--marker" href="#contact">Request a review</a>
+          <a class="link-arrow" href="#sheets">See the sheets</a>
+        </div>
+      </div>
+
+      <div class="hero__plate">
+        <div class="sheet" data-sheet="hero" role="group" aria-label="Drawing of a curtain wall elevation and mullion section, with a movable glass pane">
+          <div class="sheet__art">
+            <svg class="ink" viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <!-- elevation 3 x 5 unitised panels -->
+              <path class="ln" d="M24 40H264V340H24Z"/>
+              <path class="ln" d="M104 40V340M184 40V340M24 100H264M24 160H264M24 220H264M24 280H264"/>
+              <path class="th" d="M29 45h70v50h-70zM109 45h70v50h-70zM189 45h70v50h-70z"/>
+              <path class="th" d="M29 105h70v50h-70zM109 105h70v50h-70zM189 105h70v50h-70z"/>
+              <path class="th" d="M29 165h70v50h-70zM109 165h70v50h-70zM189 165h70v50h-70z"/>
+              <path class="th" d="M29 225h70v50h-70zM109 225h70v50h-70zM189 225h70v50h-70z"/>
+              <path class="th" d="M29 285h70v50h-70zM109 285h70v50h-70zM189 285h70v50h-70z"/>
+              <path class="hx" d="M109 105l70 50M109 155l70-50"/>
+              <path class="th" d="M24 20H264M24 14V26M264 14V26M104 14V26M184 14V26"/>
+              <path class="th" d="M8 40V340M2 40H14M2 340H14M2 100H14M2 160H14M2 220H14M2 280H14"/>
+              <path class="da" d="M264 70C284 70 290 86 300 86"/>
+
+              <!-- mullion section, plan, exterior at top -->
+              <path class="dc" d="M398 50V240"/>
+              <path class="ln" d="M364 62h68v10h-68z"/>
+              <path class="th" d="M370 72h56v8h-56z"/>
+              <path class="ln" d="M300 80h74v12h-74z"/>
+              <path class="ln" d="M422 80h74v5h-74zM422 87h74v5h-74z"/>
+              <path class="pv" d="M422 86H496"/>
+              <path class="th" d="M374 92h48v6h-48z"/>
+              <path class="ln" d="M378 98h40v96h-40z"/>
+              <path class="th" d="M386 106h24v80h-24z"/>
+              <path class="th" d="M398 62V106M394 62h8"/>
+
+              <!-- transom section, elevation -->
+              <path class="dc" d="M398 262V408"/>
+              <path class="ln" d="M330 318h136v40h-136z"/>
+              <path class="th" d="M338 326h120v24h-120z"/>
+              <path class="ln" d="M392 262h12v52h-12z"/>
+              <path class="ln" d="M392 362h12v40h-12z"/>
+              <path class="th" d="M388 314h4v4h-4zM404 314h4v4h-4zM388 358h4v4h-4zM404 358h4v4h-4z"/>
+              <path class="th" d="M310 262H330M310 402H330M320 262V402"/>
+            </svg>
+          </div>
+          <div class="sheet__marks" aria-hidden="true">
+            <span class="sheet__label" style="left:4.6%;top:88%">Elevation 1:50</span>
+            <span class="sheet__label" style="left:62%;top:66%">Mullion 1:5</span>
+            <span class="sheet__label" style="left:58%;top:94%">Transom 1:5</span>
+          </div>
+
+          <div class="pane-wrap" id="pane" tabindex="0" role="application" data-spec="clear"
+               aria-label="Glass pane. Drag it over the drawing, or use the arrow keys to move it. Hold Shift for larger steps. Keys 1, 2 and 3 switch the glass spec.">
+            <div class="pane">
+              <div class="pane__lens"></div>
+              <div class="pane__tint"></div>
+              <div class="pane__edge"></div>
+              <span class="pane__xy" aria-hidden="true"><b data-xy="spec">Clear</b><br>X <i data-xy="x">000</i> Y <i data-xy="y">000</i></span>
+              <span class="pane__grip" aria-hidden="true">Move pane</span>
+            </div>
+            <svg class="pane__dims" aria-hidden="true" focusable="false"></svg>
+            <span class="dimchip dimchip--w" aria-hidden="true">240</span>
+            <span class="dimchip dimchip--h" aria-hidden="true">180</span>
+            <div class="hint" aria-hidden="true">
+              <svg viewBox="0 0 72 44" width="72" height="44" focusable="false">
+                <path class="hint__mark" d="M64 40C46 40 22 34 10 8M10 8L6 20M10 8L22 12"/>
+                <path class="hint__ink" d="M64 40C46 40 22 34 10 8M10 8L6 20M10 8L22 12"/>
+              </svg>
+              <span class="hint__label">Drag the pane</span>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="specswitch">
+          <legend class="sr-only">Glass spec</legend>
+          <label class="seg"><input type="radio" name="spec" value="clear" checked><span><b>Clear</b><small>6 mm</small></span></label>
+          <label class="seg"><input type="radio" name="spec" value="lowiron"><span><b>Low-iron</b><small>8 mm</small></span></label>
+          <label class="seg"><input type="radio" name="spec" value="laminated"><span><b>Laminated</b><small>6+6</small></span></label>
+        </fieldset>
+
+        <div class="readout">
+          <dl>
+            <div class="r-pane"><dt>Pane</dt><dd>240 × 180 mm</dd></div>
+            <div><dt>X</dt><dd data-r="x">000</dd></div>
+            <div><dt>Y</dt><dd data-r="y">000</dd></div>
+            <div class="r-spec"><dt>Spec</dt><dd data-r="spec">Clear 6 mm soda-lime</dd></div>
+            <div><dt><i>n</i></dt><dd data-r="n">1.52</dd></div>
+          </dl>
+        </div>
+
+        <div class="nudge" role="group" aria-label="Move the pane with buttons">
+          <button type="button" data-nudge="left" aria-label="Move pane left">&larr;</button>
+          <button type="button" data-nudge="up" aria-label="Move pane up">&uarr;</button>
+          <button type="button" data-nudge="down" aria-label="Move pane down">&darr;</button>
+          <button type="button" data-nudge="right" aria-label="Move pane right">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S-01 PRACTICE -->
+  <section class="practice" id="practice" data-component="section:scope-table" aria-labelledby="h-practice">
+    <div class="wrap practice__grid">
+      <div class="practice__text paper rv">
+        <span class="numeral" aria-hidden="true">01</span>
+        <h2 id="h-practice">What we do on a glass job.</h2>
+        <p>We are eleven engineers in a loft above a glazier's yard. We check the thermal stress before a pane is cut, and we specify what goes in the opening. We stand next to the mock-up while it is hit, soaked and pushed.</p>
+      </div>
+      <div class="practice__table paper rv">
+        <table class="scope">
+          <caption>Scope of services</caption>
+          <thead class="sr-only"><tr><th scope="col">Service</th><th scope="col">Stage</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="svc">Façade design review</span></th><td>Design</td></tr>
+            <tr><th scope="row"><span class="svc">Glass specification and sourcing</span></th><td>Specification</td></tr>
+            <tr><th scope="row"><span class="svc">Thermal stress and breakage analysis</span></th><td>Analysis</td></tr>
+            <tr><th scope="row"><span class="svc">Mock-up and site testing</span></th><td>Testing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- S-02 SPECS -->
+  <section class="specs" id="specs" data-component="section:spec-ledger" aria-labelledby="h-specs">
+    <div class="wrap">
+      <div class="specs__head">
+        <div class="specs__intro paper rv">
+          <h2 id="h-specs">Three glasses, three kinds of bend.</h2>
+          <p>Specs differ in what you see through them and what they do when they fail. Choose a row and the pane follows.</p>
+          <button class="btn btn--line" type="button" data-place="specimen">Move the pane here</button>
+        </div>
+        <div class="sheetwrap rv">
+          <div class="sheet" data-sheet="specimen" role="group" aria-label="Edge sections of three glass specs, drawn to scale">
+            <div class="sheet__art"></div>
+            <div class="sheet__marks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper ledgerwrap rv">
+        <table class="ledger">
+          <caption class="sr-only">Glass specs compared. Selecting a row sets the spec on the pane.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Glass</th>
+              <th scope="col">Composition</th>
+              <th scope="col">Light transmission</th>
+              <th scope="col">Visible edge colour</th>
+              <th scope="col">Typical use</th>
+              <th scope="col">Weight kg/m²</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-spec-row="clear" class="is-active">
+              <th scope="row">
+                <button type="button" aria-pressed="true">
+                  <svg class="swatch" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" focusable="false">
+                    <path class="th" d="M38 10h8v40h-8zM74 10h8v40h-8z"/>
+                    <path class="ln swatch__glass swatch__glass--clear" d="M46 4h28v48H46z"/>
+                    <path class="th" d="M30 56H90"/>
+                  </svg>
+                  <span class="name">Clear</span>
+                </button>
+              </th>
+              <td data-label="Composition">Annealed or toughened soda-lime, 6 mm</td>
+              <td data-label="Light transmission">88%</td>
+              <td data-label="Visible edge colour">Green edge</td>
+              <td data-label="Typical use">Vision panels</td>
+              <td data-label="Weight kg/m²">15</td>
+            </tr>
+            <tr data-spec-row="lowiron">
+              <th scope="row">
+                <button type="button" aria-pressed="false">
+                  <svg class="swatch" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" focusable="false">
+                    <path class="th" d="M34 10h8v40h-8zM78 10h8v40h-8z"/>
+                    <path class="ln swatch__glass swatch__glass--low" d="M42 4h36v48H42z"/>
+                    <path class="th" d="M26 56H94"/>
+                  </svg>
+                  <span class="name">Low-iron</span>
+                </button>
+              </th>
+              <td data-label="Composition">Extra-clear, 8 mm</td>
+              <td data-label="Light transmission">91%</td>
+              <td data-label="Visible edge colour">Almost no edge colour</td>
+              <td data-label="Typical use">Galleries, fins</td>
+              <td data-label="Weight kg/m²">20</td>
+            </tr>
+            <tr data-spec-row="laminated">
+              <th scope="row">
+                <button type="button" aria-pressed="false">
+                  <svg class="swatch" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" focusable="false">
+                    <path class="th" d="M30 10h8v40h-8zM82 10h8v40h-8z"/>
+                    <path class="ln swatch__glass swatch__glass--clear" d="M38 4h18v48H38zM64 4h18v48H64z"/>
+                    <path class="pv" d="M60 4V52"/>
+                    <path class="th" d="M24 56H96"/>
+                  </svg>
+                  <span class="name">Laminated</span>
+                </button>
+              </th>
+              <td data-label="Composition">6+6 with 1.52 mm PVB</td>
+              <td data-label="Light transmission">84%</td>
+              <td data-label="Visible edge colour">Green edge, grey seam. Holds together when broken</td>
+              <td data-label="Typical use">Rooflights, overhead</td>
+              <td data-label="Weight kg/m²">32</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- S-03..06 SHEETS -->
+  <section class="sheets" id="sheets" data-component="gallery:case-sheets" aria-labelledby="h-sheets">
+    <div class="wrap">
+      <div class="sheets__head paper rv">
+        <h2 id="h-sheets">Four jobs, drawn as we checked them.</h2>
+        <p>Each sheet takes the pane. Drop it on a drawing, or use the button beside it.</p>
+      </div>
+
+      <article class="case case--full" id="s-03" aria-labelledby="h-tower">
+        <div class="case__text paper rv">
+          <h3 id="h-tower">Harbour Tower, 62 storeys</h3>
+          <p>4,100 unitised panels. We re-ran the thermal stress on the south face and moved 212 panels from annealed to heat-strengthened before fabrication.</p>
+          <button class="btn btn--line" type="button" data-place="tower">Move the pane here</button>
+        </div>
+        <div class="sheetwrap rv">
+          <div class="sheet" data-sheet="tower" role="group" aria-label="South elevation of Harbour Tower with the revised panels hatched">
+            <div class="sheet__art"></div>
+            <div class="sheet__marks" aria-hidden="true"></div>
+          </div>
+          <dl class="titleblock">
+            <div class="tb-wide"><dt>Project</dt><dd>Harbour Tower</dd></div>
+            <div><dt>Sheet</dt><dd>S-03</dd></div>
+            <div><dt>Scale</dt><dd>1:200</dd></div>
+            <div><dt>Checked</dt><dd>A. Whitlock</dd></div>
+            <div class="tb-wide"><dt>Glass</dt><dd>Heat-strengthened, 8 mm</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case case--split" id="s-04" aria-labelledby="h-gallery">
+        <div class="case__text paper rv">
+          <h3 id="h-gallery">Mitchell Gallery rooflight</h3>
+          <p>An 11 m span in laminated glass over a painting hall. The mock-up carried a person-load for 72 hours.</p>
+          <button class="btn btn--line" type="button" data-place="roof">Move the pane here</button>
+        </div>
+        <div class="sheetwrap rv">
+          <div class="sheet" data-sheet="roof" role="group" aria-label="Section through the Mitchell Gallery rooflight truss">
+            <div class="sheet__art"></div>
+            <div class="sheet__marks" aria-hidden="true"></div>
+          </div>
+          <dl class="titleblock">
+            <div class="tb-wide"><dt>Project</dt><dd>Mitchell Gallery rooflight</dd></div>
+            <div><dt>Sheet</dt><dd>S-04</dd></div>
+            <div><dt>Scale</dt><dd>1:50</dd></div>
+            <div><dt>Checked</dt><dd>S. Adeyemi</dd></div>
+            <div class="tb-wide"><dt>Glass</dt><dd>Laminated 6+6, 1.52 PVB</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case case--split case--flip" id="s-05" aria-labelledby="h-library">
+        <div class="case__text paper rv">
+          <h3 id="h-library">Quay Street Library</h3>
+          <p>Low-iron glass fins, 12 mm, with the bolts hidden in the stack.</p>
+          <button class="btn btn--line" type="button" data-place="library">Move the pane here</button>
+        </div>
+        <div class="sheetwrap rv">
+          <div class="sheet" data-sheet="library" role="group" aria-label="Plan of the Quay Street Library glass fins and a connection detail">
+            <div class="sheet__art"></div>
+            <div class="sheet__marks" aria-hidden="true"></div>
+          </div>
+          <dl class="titleblock">
+            <div class="tb-wide"><dt>Project</dt><dd>Quay Street Library</dd></div>
+            <div><dt>Sheet</dt><dd>S-05</dd></div>
+            <div><dt>Scale</dt><dd>1:50</dd></div>
+            <div><dt>Checked</dt><dd>A. Whitlock</dd></div>
+            <div class="tb-wide"><dt>Glass</dt><dd>Low-iron, 12 mm fins</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case case--full" id="s-06" aria-labelledby="h-atrium">
+        <div class="case__text paper rv">
+          <h3 id="h-atrium">Ferrous Museum atrium</h3>
+          <p>A broken pane in the second year. We traced it to an edge flaw and re-cut the batch.</p>
+          <button class="btn btn--line" type="button" data-place="atrium">Move the pane here</button>
+        </div>
+        <div class="sheetwrap rv">
+          <div class="sheet" data-sheet="atrium" role="group" aria-label="End elevation of the Ferrous Museum atrium with the broken pane and an edge flaw detail">
+            <div class="sheet__art"></div>
+            <div class="sheet__marks" aria-hidden="true"></div>
+          </div>
+          <dl class="titleblock">
+            <div class="tb-wide"><dt>Project</dt><dd>Ferrous Museum atrium</dd></div>
+            <div><dt>Sheet</dt><dd>S-06</dd></div>
+            <div><dt>Scale</dt><dd>1:100</dd></div>
+            <div><dt>Checked</dt><dd>S. Adeyemi</dd></div>
+            <div class="tb-wide"><dt>Glass</dt><dd>Toughened, re-cut batch</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- S-07 METHOD -->
+  <section class="method" id="method" data-component="timeline:revision-table" aria-labelledby="h-method">
+    <div class="wrap">
+      <div class="method__head paper rv">
+        <h2 id="h-method">How a review runs.</h2>
+      </div>
+      <ol class="revs">
+        <li class="rv"><span class="rev__tag" aria-hidden="true">Rev A</span><h3>Survey</h3><p>We read the drawings and visit.</p></li>
+        <li class="rv"><span class="rev__tag" aria-hidden="true">Rev B</span><h3>Model</h3><p>Stress, wind, thermal.</p></li>
+        <li class="rv"><span class="rev__tag" aria-hidden="true">Rev C</span><h3>Mock-up</h3><p>Hit it, soak it.</p></li>
+        <li class="rv"><span class="rev__tag" aria-hidden="true">Rev D</span><h3>Sign-off</h3><p>One page you can hand to the glazier.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="tb" id="contact" data-component="footer:title-block">
+  <div class="wrap">
+    <div class="tb__grid">
+      <div class="tb__cell tb__cta">
+        <h2>Send us the elevation.</h2>
+        <p>We will reply with the three questions we would ask the glazier.</p>
+        <a class="btn btn--marker" href="mailto:studio@clerestory.example?subject=Request%20a%20review">Request a review</a>
+      </div>
+      <div class="tb__cell tb__firm"><span class="k">Firm</span><span class="v">Clerestory Facade Engineering Ltd</span></div>
+      <div class="tb__cell tb__title"><span class="k">Drawing title</span><span class="v">Contact and request for review</span></div>
+      <div class="tb__cell tb__scale"><span class="k">Scale</span><span class="v">1:1</span></div>
+      <div class="tb__cell tb__sheet"><span class="k">Sheet</span><span class="v">07 of 07</span></div>
+      <div class="tb__cell"><span class="k">Date</span><span class="v">9 Dec 2026</span></div>
+      <div class="tb__cell"><span class="k">Drawn</span><span class="v">S. Adeyemi</span></div>
+      <div class="tb__cell"><span class="k">Checked</span><span class="v">A. Whitlock</span></div>
+      <div class="tb__cell tb__wide"><span class="k">Email</span><a class="v" href="mailto:studio@clerestory.example">studio@clerestory.example</a></div>
+      <div class="tb__cell"><span class="k">Phone</span><a class="v" href="tel:+442079460173">+44 20 7946 0173</a></div>
+      <div class="tb__cell tb__wide"><span class="k">City</span><span class="v">Unit 4, Wharf Yard, London E14</span></div>
+      <p class="tb__legal">© 2026 Clerestory Facade Engineering Ltd. Not for construction.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

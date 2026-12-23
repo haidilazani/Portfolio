@@ -1,0 +1,18 @@
+{
+  "name": "Lane Lines",
+  "client": "Lido Nine Public Baths",
+  "concept": "A municipal pool timetable as a tiled lane grid, with a glass bead that springs between days and bends the letters it passes over.",
+  "palette": ["#EEF3F2", "#0B2A4A", "#1D5A8C", "#D0312D", "#B8ECDC"],
+  "fonts": ["Familjen Grotesk", "JetBrains Mono"],
+  "tags": ["timetable", "liquid glass", "pool", "tiles", "monospace", "municipal"],
+  "techniques": [
+    "SVG feDisplacementMap lens over an aria-hidden duplicate of the day labels",
+    "Canvas-generated displacement map, one filter id per breakpoint",
+    "Hand-rolled damped spring with velocity stretch, drag and snap",
+    "Canvas-baked seamless caustic tile drifted with transforms only",
+    "Low-rate feTurbulence ripple on three decorative tiles, paused offscreen",
+    "Real table semantics with sticky lane column and row highlight",
+    "Live status line computed from the schedule in Europe/London time",
+    "Reduced-motion and reduced-transparency fallbacks"
+  ]
+}

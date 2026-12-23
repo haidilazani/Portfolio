@@ -1,0 +1,18 @@
+{
+  "name": "Test Strip Kitchen",
+  "client": "Marigold Miso Works",
+  "concept": "A miso maker's site laid out as a printer's colour test sheet, with a loupe that reveals overprinted inks on a sticky jar label.",
+  "palette": ["#D8DBDC", "#E0A030", "#E8452C", "#3B2416"],
+  "fonts": ["Bricolage Grotesque", "Barlow Semi Condensed", "Barlow"],
+  "tags": ["analog print", "test sheet", "loupe", "overprint", "food", "three inks"],
+  "techniques": [
+    "Cursor-following loupe built from a cloned, inert copy of the sheet at 2.6x, with sticky offsets re-synced each frame",
+    "Lens-only halftone rosettes and paper fibres, so body type stays sharp",
+    "mix-blend-mode multiply overprint across three SVG ink layers with event-driven misregistration",
+    "Swatch radiogroup that re-prints the jar label with an out and in sequence",
+    "Press-and-hold touch loupe and keyboard arrow nudging",
+    "Sticky bottle plate that becomes a pinned strip on mobile",
+    "Fixed SVG feTurbulence paper grain behind solid text blocks",
+    "Crop marks, step wedges and registration targets used as data furniture"
+  ]
+}

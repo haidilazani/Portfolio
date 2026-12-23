@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-zone="surface">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelpwright Sea Pantry - hand-cut sea vegetables and seaweed salt</title>
+<meta name="description" content="Sugar kelp, dulse, wakame and kelp salt, cut by hand from cold-water coves and dried within six hours.">
+<meta name="theme-color" content="#0E1B1A">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#pantry">Skip to the pantry</a>
+
+<!-- shared frond shapes (base at 0,0; growing upward) -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="frondK">
+      <path d="M-7 0C-10 -90 8 -170 -4 -250C-10 -300 -3 -350 2 -400C8 -350 10 -300 8 -250C18 -170 0 -90 7 0Z"/>
+      <path d="M-4 -130C-40 -150 -62 -190 -58 -240C-36 -210 -14 -180 -2 -150Z"/>
+      <path d="M6 -230C40 -250 58 -290 52 -335C32 -305 14 -278 4 -252Z"/>
+      <path d="M-2 -310C-28 -325 -42 -352 -38 -385C-22 -365 -8 -345 0 -330Z"/>
+    </g>
+    <g id="frondD">
+      <path d="M-5 0C-6 -50 -3 -100 0 -150C3 -100 6 -50 5 0Z"/>
+      <path d="M-2 -70C-20 -85 -30 -110 -28 -135C-14 -118 -4 -100 0 -88Z"/>
+      <path d="M2 -60C20 -76 30 -100 28 -122C14 -108 5 -90 0 -78Z"/>
+    </g>
+    <pattern id="crystal" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M14 3L19 12L9 12Z" fill="none" stroke="#EEF0E8" stroke-opacity=".16"/>
+      <path d="M2 18L7 27L-3 27Z" fill="none" stroke="#EEF0E8" stroke-opacity=".12"/>
+      <circle cx="4" cy="8" r="1.2" fill="#EEF0E8" fill-opacity=".16"/>
+      <circle cx="23" cy="21" r="1.6" fill="#EEF0E8" fill-opacity=".14"/>
+    </pattern>
+  </defs>
+</svg>
+
+<!-- water -->
+<div class="sea" aria-hidden="true">
+  <i class="sea__c sea__c--1"></i><i class="sea__c sea__c--2"></i><i class="sea__c sea__c--3"></i>
+</div>
+
+<!-- depth gauge -->
+<aside class="gauge" data-component="scene:depth-gauge" aria-hidden="true">
+  <div class="gauge__rail">
+    <p class="gauge__read"><span class="gauge__num" data-read>00.0</span><span class="gauge__unit">m</span></p>
+    <div class="gauge__window">
+      <div class="gauge__ruler" data-ruler>
+        <svg width="72" height="912" viewBox="0 0 72 912" focusable="false">
+          <defs>
+            <pattern id="tickS" width="72" height="48" patternUnits="userSpaceOnUse"><rect x="48" y="0" width="8" height="1" fill="#EEF0E8" fill-opacity=".45"/></pattern>
+            <pattern id="tickL" width="72" height="144" patternUnits="userSpaceOnUse"><rect x="38" y="0" width="18" height="1" fill="#EEF0E8" fill-opacity=".85"/></pattern>
+          </defs>
+          <rect x="56" y="-600" width="1" height="2200" fill="#EEF0E8" fill-opacity=".3"/>
+          <rect x="0" y="0" width="72" height="865" fill="url(#tickS)"/>
+          <rect x="0" y="0" width="72" height="865" fill="url(#tickL)"/>
+          <g class="gauge__labels" fill="#A9B8B0">
+            <text x="8" y="4">0</text><text x="8" y="148">3</text><text x="8" y="292">6</text><text x="8" y="436">9</text>
+            <text x="8" y="580">12</text><text x="8" y="724">15</text><text x="8" y="868">18</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <span class="gauge__marker"></span>
+  </div>
+  <div class="gauge__mini"><span class="gauge__mini-bar"><i data-bar></i></span><span class="gauge__mini-n" data-mini>00 m</span></div>
+</aside>
+
+<header class="nav" data-component="nav:depth-bar">
+  <a class="nav__brand" href="#top">Kelpwright</a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#sugar-kelp">Pantry</a>
+    <a href="#the-cut">The Cut</a>
+    <a href="#boxes">Tide Table</a>
+    <a href="#wholesale">Wholesale</a>
+  </nav>
+  <a class="pill nav__order" href="#boxes">Order a box</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="menu__top">
+    <span class="nav__brand">Kelpwright</span>
+    <button class="nav__menu" type="button" data-menu-close>Close</button>
+  </div>
+  <nav class="menu__links" aria-label="Menu">
+    <a href="#sugar-kelp">Pantry</a>
+    <a href="#the-cut">The Cut</a>
+    <a href="#boxes">Tide Table</a>
+    <a href="#wholesale">Wholesale</a>
+  </nav>
+  <a class="pill menu__order" href="#boxes">Order a box</a>
+</div>
+
+<main id="pantry" tabindex="-1">
+
+  <!-- 0 m -->
+  <section class="hero" id="top" data-component="hero:tide-line" data-depth="0" data-zone="0" aria-labelledby="hero-title">
+    <div class="hero__air" aria-hidden="true">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+        <path class="surface-fill" d="M0 150C240 130 480 172 720 150C960 128 1200 170 1440 148L1440 0L0 0Z"/>
+        <path class="surface-line" d="M0 150C240 130 480 172 720 150C960 128 1200 170 1440 148"/>
+      </svg>
+    </div>
+    <svg class="hero__blob blob" data-blob="bulb" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <path class="blob__shape" d="M200 40C290 30 370 110 360 200C352 290 290 370 200 360C110 352 36 300 44 210C50 120 110 50 200 40Z"/>
+    </svg>
+    <svg class="fronds fronds--hero" data-sway viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+      <g transform="translate(1030 520) scale(1.1)"><g class="frond" style="--k:1"><g class="frond__sway" style="--dur:7s;--delay:-1s"><use href="#frondK"/></g></g></g>
+      <g transform="translate(1180 520) scale(.82)"><g class="frond" style="--k:-.8"><g class="frond__sway" style="--dur:5.5s;--delay:-3s"><use href="#frondK"/></g></g></g>
+      <g transform="translate(1325 520) scale(.95)"><g class="frond" style="--k:1.1"><g class="frond__sway" style="--dur:8.5s;--delay:-5s"><use href="#frondK"/></g></g></g>
+    </svg>
+    <div class="wrap hero__inner">
+      <p class="eyebrow rv" data-intro>Kelpwright Sea Pantry · Skerry Nine, north coast</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="line l1 rv" data-intro style="--rd:120ms">Cut at low tide.</span>
+        <span class="line l2 rv" data-intro style="--rd:260ms">Dried by noon.</span>
+        <span class="line l3 rv" data-intro style="--rd:400ms">Eaten for years.</span>
+      </h1>
+      <div class="hero__foot rv" data-intro style="--rd:600ms">
+        <p class="hero__sub">We row out at slack water and cut sea vegetables by hand. Then we dry them on racks before the salt air turns. This is what is down there, in the order it grows.</p>
+        <a class="uline" href="#what">Start at the surface
+          <svg class="arrow" width="14" height="18" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M7 1V16M1.5 10.5L7 16L12.5 10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="hero__caption">Scroll to go down. 18 m to the bottom.
+      <svg class="arrow arrow--slow" width="14" height="18" viewBox="0 0 14 18" aria-hidden="true" focusable="false"><path d="M7 1V16M1.5 10.5L7 16L12.5 10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </p>
+  </section>
+
+  <!-- 0 to 2 m -->
+  <section class="sec what" id="what" data-depth="1" data-zone="0" aria-labelledby="what-title">
+    <div class="wrap">
+      <p class="sr-only">Depth: one metre.</p>
+      <div class="grid what__grid">
+        <h2 class="what__title rv" id="what-title" data-side="r">Three people, one boat, one stretch of coast.</h2>
+        <p class="what__body rv" data-side="l" style="--rd:150ms">Kelpwright is Marit, Dov and Ines. We cut sugar kelp, wakame, nori and dulse from six coves where the water stays under 10°C all year. Cold water grows slow and sweet. We cut above the holdfast, so the plant grows back, and we take no more than a third of any stand.</p>
+        <ul class="what__facts">
+          <li class="rv" data-side="r">Cut by hand, never dredged</li>
+          <li class="rv" data-side="r" style="--rd:120ms">Dried within 6 hours</li>
+          <li class="rv" data-side="r" style="--rd:240ms">Nothing added to the salt</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 m -->
+  <section class="sec product kelp" id="sugar-kelp" data-component="product:sugar-kelp" data-depth="3" data-zone="1" aria-labelledby="kelp-title">
+    <div class="wrap">
+      <p class="mark"><span class="mark__d">3 m</span><span class="mark__n">Sugar kelp</span></p>
+      <p class="sr-only">Depth: three metres.</p>
+      <div class="grid kelp__grid">
+        <div class="stage kelp__stage">
+          <svg class="blob blob--kelp" data-blob="kelp" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+            <path class="blob__shape" d="M200 40C290 30 370 110 360 200C352 290 290 370 200 360C110 352 36 300 44 210C50 120 110 50 200 40Z"/>
+          </svg>
+          <p class="stage__label">01 · 3 m</p>
+          <h2 class="title kelp__title rv" id="kelp-title">Sugar Kelp</h2>
+        </div>
+        <div class="kelp__info">
+          <p class="lead rv" data-side="r">Long, wide ribbons with a white bloom of natural sugar on the surface. Leave the bloom on. It is the flavour.</p>
+          <dl class="specs rv" data-side="r" style="--rd:120ms">
+            <div><dt>Form</dt><dd>Whole dried ribbons, 60 g</dd></div>
+            <div><dt>Taste</dt><dd>Sweet, minerally, a little like cold iron</dd></div>
+            <div><dt>Use</dt><dd>Simmer 8 minutes in broth, or soak and slice into salads</dd></div>
+            <div><dt>Price</dt><dd class="price">£9</dd></div>
+          </dl>
+          <svg class="stripe" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="draw" pathLength="1" d="M0 12C40 4 80 20 120 12C160 4 200 20 240 12C280 4 320 20 360 12L400 12"/></svg>
+          <button class="uline add" type="button" aria-pressed="false" data-add>Add to box</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 m -->
+  <section class="sec product salt" id="kelp-salt" data-component="section:kelp-salt" data-depth="6" data-zone="2" aria-labelledby="salt-title">
+    <div class="wrap">
+      <p class="mark"><span class="mark__d">6 m</span><span class="mark__n">Kelp salt</span></p>
+      <p class="sr-only">Depth: six metres.</p>
+      <div class="grid salt__grid">
+        <div class="salt__text">
+          <h2 class="title rv" id="salt-title" data-side="l">Kelp Salt</h2>
+          <p class="lead rv" data-side="l" style="--rd:150ms">Flaked sea salt, toasted kelp powder and nothing else. Use it where you would use salt and a stock cube.</p>
+        </div>
+        <div class="stage salt__stage">
+          <svg class="blob blob--pan" data-blob="pan" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+            <path class="blob__shape" d="M300 20C440 14 580 70 576 150C572 235 440 286 300 280C160 284 24 232 28 148C32 70 160 26 300 20Z"/>
+            <path class="blob__shape blob__shape--crystal" fill="url(#crystal)" stroke="none" d="M300 20C440 14 580 70 576 150C572 235 440 286 300 280C160 284 24 232 28 148C32 70 160 26 300 20Z"/>
+          </svg>
+          <p class="stage__label">02 · 6 m</p>
+        </div>
+        <ul class="variants">
+          <li class="variant rv"><span class="variant__n">Plain</span><span class="variant__t">Kelp and salt, 80/20</span><span class="variant__w">120 g</span><span class="variant__p">£7</span></li>
+          <li class="variant rv" style="--rd:120ms"><span class="variant__n">Smoked</span><span class="variant__t">Alder-smoked over the racks</span><span class="variant__w">120 g</span><span class="variant__p">£8</span></li>
+          <li class="variant rv" style="--rd:240ms"><span class="variant__n">Dulse &amp; Pepper</span><span class="variant__t">Dulse flakes, black pepper</span><span class="variant__w">100 g</span><span class="variant__p">£8</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 m -->
+  <section class="sec duo" id="wakame-nori" data-depth="9" data-zone="2" aria-labelledby="wakame-title">
+    <div class="wrap">
+      <p class="mark"><span class="mark__d">9 m</span><span class="mark__n">Wakame and nori</span></p>
+      <p class="sr-only">Depth: nine metres.</p>
+      <div class="grid duo__grid">
+        <article class="item item--a">
+          <div class="stage item__stage">
+            <svg class="blob blob--ribbon" data-blob="ribbon" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <path class="blob__shape" d="M200 40C290 30 370 110 360 200C352 290 290 370 200 360C110 352 36 300 44 210C50 120 110 50 200 40Z"/>
+            </svg>
+            <p class="stage__label">03 · 9 m</p>
+          </div>
+          <h2 class="title title--m rv" id="wakame-title">Wakame Ribbons</h2>
+          <p class="lead rv" style="--rd:100ms">Tender, dark green, quick. Two minutes in hot water and it is ready for miso.</p>
+          <p class="item__spec rv"><span>40 g</span><span class="price">£8</span></p>
+          <svg class="haul" style="--rot:-2deg" viewBox="0 0 230 92" role="img" aria-label="Haul tag: Batch 14, cut 3 October, Grey Ledge">
+            <path d="M26 2H226V90H26L2 46Z" fill="none" stroke="#EEF0E8" stroke-opacity=".55" stroke-width="1.2"/>
+            <circle cx="26" cy="46" r="5" fill="none" stroke="#EEF0E8" stroke-opacity=".55"/>
+            <text x="48" y="30" class="haul__a">Batch 14</text><text x="48" y="52" class="haul__b">Cut 3 Oct</text><text x="48" y="74" class="haul__b">Grey Ledge</text>
+          </svg>
+          <button class="uline add" type="button" aria-pressed="false" data-add>Add to box</button>
+        </article>
+        <article class="item item--b">
+          <div class="stage item__stage">
+            <svg class="blob blob--sheet" data-blob="sheet" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <path class="blob__shape" d="M200 40C290 30 370 110 360 200C352 290 290 370 200 360C110 352 36 300 44 210C50 120 110 50 200 40Z"/>
+            </svg>
+            <p class="stage__label">04 · 9 m</p>
+          </div>
+          <h2 class="title title--m rv" id="nori-title">Nori Sheets</h2>
+          <p class="lead rv" style="--rd:100ms">Pressed thin on bamboo, toasted over the stove. They crackle and taste of the beach in the evening.</p>
+          <p class="item__spec rv"><span>10 sheets</span><span class="price">£10</span></p>
+          <svg class="haul" style="--rot:1.5deg" viewBox="0 0 230 92" role="img" aria-label="Haul tag: Batch 14, cut 3 October, Grey Ledge">
+            <path d="M26 2H226V90H26L2 46Z" fill="none" stroke="#EEF0E8" stroke-opacity=".55" stroke-width="1.2"/>
+            <circle cx="26" cy="46" r="5" fill="none" stroke="#EEF0E8" stroke-opacity=".55"/>
+            <text x="48" y="30" class="haul__a">Batch 14</text><text x="48" y="52" class="haul__b">Cut 3 Oct</text><text x="48" y="74" class="haul__b">Grey Ledge</text>
+          </svg>
+          <button class="uline add" type="button" aria-pressed="false" data-add>Add to box</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 m -->
+  <section class="sec dulse" id="dulse" data-component="product:dulse-blob" data-depth="11" data-zone="3" aria-labelledby="dulse-title">
+    <div class="wrap">
+      <p class="mark"><span class="mark__d">11 m</span><span class="mark__n">Dulse</span></p>
+      <p class="sr-only">Depth: eleven metres.</p>
+      <div class="stage dulse__stage">
+        <svg class="blob blob--dulse" data-blob="dulse" viewBox="0 0 800 460" aria-hidden="true" focusable="false">
+          <path class="blob__shape" d="M400 20C560 14 780 90 776 230C772 370 560 446 400 440C240 446 28 370 24 230C20 90 240 26 400 20Z"/>
+        </svg>
+        <div class="dulse__in">
+          <p class="stage__label stage__label--on">05 · 11 m</p>
+          <h2 class="title dulse__title rv" id="dulse-title">Dulse</h2>
+        </div>
+      </div>
+      <div class="grid dulse__grid">
+        <p class="pull rv" data-side="r">Dulse tastes like bacon until you stop expecting it to.</p>
+        <p class="lead dulse__body rv" data-side="l">Soft, red-brown, and salty-sweet. Fry it in butter and it goes crisp and smoky. It grows deepest of what we cut, and it is the one we run out of first.</p>
+        <ol class="recipes rv" data-side="r">
+          <li>Pan-fry in butter until crisp</li>
+          <li>Crumble over eggs</li>
+          <li>Stir into soda bread dough</li>
+        </ol>
+        <div class="dulse__buy rv" data-side="l">
+          <dl class="specs specs--tight">
+            <div><dt>Flakes</dt><dd>50 g <span class="price">£11</span></dd></div>
+            <div><dt>Whole leaf</dt><dd>30 g <span class="price">£9</span></dd></div>
+          </dl>
+          <button class="uline add" type="button" aria-pressed="false" data-add>Add to box</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 m -->
+  <section class="sec cut" id="the-cut" data-component="timeline:the-cut" data-depth="14" data-zone="4" aria-labelledby="cut-title">
+    <div class="wrap">
+      <p class="mark"><span class="mark__d">14 m</span><span class="mark__n">The cut</span></p>
+      <p class="sr-only">Depth: fourteen metres.</p>
+      <h2 class="title rv" id="cut-title">How we cut</h2>
+      <div class="grid cut__grid">
+        <ol class="steps">
+          <li class="rv"><span class="steps__n">1</span><h3>Read the tide table.</h3><p>We cut only between half-ebb and slack.</p></li>
+          <li class="rv" style="--rd:100ms"><span class="steps__n">2</span><h3>Row out.</h3><p>The cove must be flat and the water clear enough to see the holdfast.</p></li>
+          <li class="rv" style="--rd:200ms"><span class="steps__n">3</span><h3>Cut above the holdfast.</h3><p>The plant regrows from there.</p></li>
+          <li class="rv" style="--rd:300ms"><span class="steps__n">4</span><h3>Rack within six hours.</h3><p>Wind, not heat. Then jar.</p></li>
+        </ol>
+        <figure class="map">
+          <svg viewBox="0 0 360 460" role="img" aria-label="Line map of the north coast showing three harvest coves: Skerry Nine, Little Haar and Grey Ledge.">
+            <path class="map__land" d="M0 20C40 30 70 10 100 50C130 90 90 120 120 160C150 200 210 190 225 235C240 280 180 290 175 335C170 380 230 395 245 430L250 460L0 460Z"/>
+            <path class="map__coast draw" pathLength="1" d="M0 20C40 30 70 10 100 50C130 90 90 120 120 160C150 200 210 190 225 235C240 280 180 290 175 335C170 380 230 395 245 430L250 460"/>
+            <g class="map__cove"><circle cx="120" cy="160" r="11"/><circle cx="120" cy="160" r="4.5"/><text x="136" y="165">Skerry Nine</text></g>
+            <g class="map__cove"><circle cx="225" cy="235" r="11"/><circle cx="225" cy="235" r="4.5"/><text x="241" y="240">Grey Ledge</text></g>
+            <g class="map__cove"><circle cx="175" cy="335" r="11"/><circle cx="175" cy="335" r="4.5"/><text x="191" y="340">Little Haar</text></g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 m -->
+  <section class="sec boxes" id="boxes" data-component="pricing:tide-table" data-depth="16" data-zone="4" aria-labelledby="boxes-title">
+    <div class="wrap">
+      <p class="mark"><span class="mark__d">16 m</span><span class="mark__n">Tide table</span></p>
+      <p class="sr-only">Depth: sixteen metres.</p>
+      <h2 class="title rv" id="boxes-title">Boxes</h2>
+      <ul class="table">
+        <li class="row rv">
+          <h3 class="row__n">The Sampler</h3>
+          <p class="row__t">Kelp, kelp salt, wakame, nori</p>
+          <p class="row__p">£34</p>
+          <a class="uline row__c" href="mailto:hello@kelpwright.example?subject=The%20Sampler">Choose<span class="sr-only"> The Sampler</span></a>
+        </li>
+        <li class="row rv" style="--rd:120ms">
+          <h3 class="row__n">The Larder</h3>
+          <p class="row__t">All five sea vegetables, two salts, a recipe card</p>
+          <p class="row__p">£68</p>
+          <a class="uline row__c" href="mailto:hello@kelpwright.example?subject=The%20Larder">Choose<span class="sr-only"> The Larder</span></a>
+        </li>
+        <li class="row rv" style="--rd:240ms">
+          <h3 class="row__n">The Winter Store</h3>
+          <p class="row__t">A full year of staples, in four jars and two sacks</p>
+          <p class="row__p">£140</p>
+          <a class="uline row__c" href="mailto:hello@kelpwright.example?subject=The%20Winter%20Store">Choose<span class="sr-only"> The Winter Store</span></a>
+        </li>
+      </ul>
+      <p class="table__note rv">Ships Tuesdays. Packed in paper, not plastic.</p>
+    </div>
+  </section>
+</main>
+
+<!-- 18 m -->
+<footer class="foot" id="seabed" data-component="footer:seabed" data-depth="18" data-zone="5">
+  <div class="wrap">
+    <p class="mark"><span class="mark__d">18 m</span><span class="mark__n">Seabed</span></p>
+    <p class="sr-only">Depth: eighteen metres. The bottom.</p>
+    <h2 class="foot__line rv">That’s the bottom. Come up with something to eat.</h2>
+    <div class="grid foot__cols">
+      <div class="foot__col">
+        <h3 class="foot__h">Find us</h3>
+        <address>Kelpwright Sea Pantry<br>Skerry Nine Quay<br>North Coast<br><a href="mailto:hello@kelpwright.example">hello@kelpwright.example</a></address>
+      </div>
+      <div class="foot__col" id="wholesale" tabindex="-1">
+        <h3 class="foot__h">Pantry</h3>
+        <ul class="foot__links">
+          <li><a href="#sugar-kelp">Sugar kelp</a></li>
+          <li><a href="#kelp-salt">Kelp salt</a></li>
+          <li><a href="#dulse">Dulse</a></li>
+          <li><a href="#boxes">Boxes</a></li>
+          <li><a href="mailto:hello@kelpwright.example?subject=Wholesale">Wholesale: chefs and shops welcome</a></li>
+        </ul>
+      </div>
+      <form class="foot__col news" novalidate data-news>
+        <h3 class="foot__h"><label for="email">Get the tide table, once a month</label></h3>
+        <div class="news__row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg">
+          <button class="pill pill--out" type="submit">Send me the tide table</button>
+        </div>
+        <p class="news__msg" id="news-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="foot__print">
+      <p>© 2026 Kelpwright. Cut by hand.</p>
+      <button class="uline" type="button" data-top>Back to the surface</button>
+    </div>
+  </div>
+  <svg class="fronds fronds--floor" data-sway viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <g transform="translate(50 200) scale(.7)"><g class="frond" style="--k:.9"><g class="frond__sway" style="--dur:6s;--delay:-2s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(170 200) scale(.95)"><g class="frond" style="--k:-.7"><g class="frond__sway" style="--dur:7.5s;--delay:-4s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(310 200) scale(.6)"><g class="frond" style="--k:1"><g class="frond__sway" style="--dur:5.5s;--delay:-1s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(450 200) scale(.85)"><g class="frond" style="--k:-1"><g class="frond__sway" style="--dur:8s;--delay:-6s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(590 200) scale(1)"><g class="frond" style="--k:.8"><g class="frond__sway" style="--dur:6.5s;--delay:-3s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(720 200) scale(.65)"><g class="frond" style="--k:-.9"><g class="frond__sway" style="--dur:7s;--delay:-5s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(850 200) scale(.9)"><g class="frond" style="--k:1.1"><g class="frond__sway" style="--dur:5.8s;--delay:-2.5s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(990 200) scale(.7)"><g class="frond" style="--k:-.8"><g class="frond__sway" style="--dur:8.2s;--delay:-7s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(1110 200) scale(1)"><g class="frond" style="--k:.7"><g class="frond__sway" style="--dur:6.2s;--delay:-1.5s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(1240 200) scale(.6)"><g class="frond" style="--k:-1.1"><g class="frond__sway" style="--dur:7.8s;--delay:-3.5s"><use href="#frondD"/></g></g></g>
+    <g transform="translate(1360 200) scale(.88)"><g class="frond" style="--k:.9"><g class="frond__sway" style="--dur:5.2s;--delay:-4.5s"><use href="#frondD"/></g></g></g>
+  </svg>
+</footer>
+</body>
+</html>

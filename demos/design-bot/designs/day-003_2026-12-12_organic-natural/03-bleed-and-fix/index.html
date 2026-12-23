@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninefold Dyeworks | Nine plants, nine baths</title>
+<meta name="description" content="Ninefold Dyeworks dyes linen and wool with plants in Dorset. Touch a strip, watch the cloth take up the colour, then fix the bath.">
+<meta name="theme-color" content="#EFE8DA">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Spectral:ital,wght@0,200;0,300;0,400;1,200;1,300;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Spectral:ital,wght@0,200;0,300;0,400;1,200;1,300;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the dye baths</a>
+
+<!-- shared SVG resources -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="pin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="currentColor"/><circle cx="8" cy="8" r="2.2" fill="#F7F2E7" opacity=".5"/></symbol>
+    <filter id="lite" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+</svg>
+
+<header class="site-head" data-component="nav:index-sheet">
+  <div class="site-head__bar">
+    <a class="wordmark" href="#top">Ninefold</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="sheet"><span class="nav-toggle__t">Index</span></button>
+  </div>
+  <nav class="sheet" id="sheet" aria-label="Index">
+    <div class="sheet__in">
+      <div class="sheet__baths">
+        <p class="sheet__h">The nine baths</p>
+        <ol>
+          <li style="--i:0"><a href="#bath-1"><i>I</i>Madder</a></li>
+          <li style="--i:1"><a href="#bath-2"><i>II</i>Weld</a></li>
+          <li style="--i:2"><a href="#bath-3"><i>III</i>Indigo</a></li>
+          <li style="--i:3"><a href="#bath-4"><i>IV</i>Walnut</a></li>
+          <li style="--i:4"><a href="#bath-5"><i>V</i>Onion skin</a></li>
+          <li style="--i:5"><a href="#bath-6"><i>VI</i>Goldenrod</a></li>
+          <li style="--i:6"><a href="#bath-7"><i>VII</i>Alder cone</a></li>
+          <li style="--i:7"><a href="#bath-8"><i>VIII</i>Elderberry</a></li>
+          <li style="--i:8"><a href="#bath-9"><i>IX</i>Oak gall</a></li>
+        </ol>
+      </div>
+      <div class="sheet__more">
+        <p class="sheet__h">Also</p>
+        <ul>
+          <li style="--i:9"><a href="#overdye">Overdye</a></li>
+          <li style="--i:10"><a href="#colourfast">Colourfast</a></li>
+          <li style="--i:11"><a href="#shop">Take some home</a></li>
+          <li style="--i:12"><a href="#visit">Visit</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" data-component="hero:undyed-strip" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-h">Nine plants. Nine baths. Let the cloth <em>bleed</em>.</h1>
+          <p class="hero__deck">We dye linen and wool in a shed in Dorset, with plants we grew, foraged or bought from people who did. Touch the cloth and watch what it takes up. Then try the nine strips below.</p>
+          <a class="hero__link" href="#bath-1">Begin at bath one &darr;</a>
+        </div>
+        <div class="hero__hang">
+          <svg class="hang__thread" viewBox="0 0 480 30" aria-hidden="true" focusable="false">
+            <path d="M0 6 Q240 32 480 8"/>
+            <circle class="pin-head" cx="72" cy="12.7" r="5.2"/><circle class="pin-shine" cx="70.2" cy="10.9" r="1.8"/>
+            <circle class="pin-head" cx="408" cy="14.1" r="5.2"/><circle class="pin-shine" cx="406.2" cy="12.3" r="1.8"/>
+          </svg>
+          <div class="strip strip--hero" data-hero data-dye="#A5473F" style="--dye:#A5473F" aria-hidden="true">
+            <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span></div>
+          </div>
+          <span class="hero__cap label">Touch the cloth.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYE-BATH INDEX -->
+  <section class="index" id="index" data-component="section:dye-bath-index" aria-labelledby="index-h">
+    <div class="wrap">
+      <div class="index__intro">
+        <h2 class="h2" id="index-h">The dye-bath index</h2>
+        <p>Every strip is a real 10 &times; 40 cm swatch from the last batch, shown here as a stain. The card beside it is the recipe, exactly as we run it.</p>
+        <p class="wof">WOF is weight of fabric. A strip you fix stays dyed for the rest of your visit.</p>
+      </div>
+
+      <div class="baths">
+        <div class="spine" id="spine">
+          <svg class="spine__thread" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M20 0 C14 80 26 160 20 250 S14 420 21 520 S27 700 19 800 S22 950 20 1000"/>
+          </svg>
+          <p class="tally" id="tally" aria-live="polite"><span class="tally__n" id="tallyN" aria-hidden="true">0</span><span class="tally__l label" aria-hidden="true">of 9 baths fixed</span><span class="sr-only" id="tallySr">0 of 9 baths fixed</span></p>
+        </div>
+
+        <!-- I Madder -->
+        <article class="bath" id="bath-1" data-bath="1" data-dye="#A5473F" data-fixed="false" style="--dye:#A5473F">
+          <h3 class="sr-only">Bath I: Madder</h3>
+          <p class="bath__num" aria-hidden="true">I</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="dark" data-cover="low" data-fixed="false" aria-label="Madder, bath I. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Madder</span><span class="strip__latin label">Rubia tinctorum</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Roots three years in the ground. Four dye days from one lot.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>Alum 15% WOF + cream of tartar 6%</dd></div>
+              <div><dt class="label">Dye</dt><dd>Dried root 100% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>70 &deg;C, 60 min. Never above 80 &deg;C or it browns.</dd></div>
+              <div><dt class="label">Shade</dt><dd>Brick, going to rose</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>4/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- II Weld -->
+        <article class="bath bath--flip" id="bath-2" data-bath="2" data-dye="#C9A23F" data-fixed="false" style="--dye:#C9A23F">
+          <h3 class="sr-only">Bath II: Weld</h3>
+          <p class="bath__num" aria-hidden="true">II</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="light" data-cover="low" data-fixed="false" aria-label="Weld, bath II. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Weld</span><span class="strip__latin label">Reseda luteola</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">The oldest clean yellow in Europe. Grows on our verge.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>Alum 15%, chalk 3%</dd></div>
+              <div><dt class="label">Dye</dt><dd>Dried plant 60% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>80 &deg;C, 45 min</dd></div>
+              <div><dt class="label">Shade</dt><dd>Cold lemon</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>5/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- III Indigo -->
+        <article class="bath" id="bath-3" data-bath="3" data-dye="#2F4262" data-fixed="false" style="--dye:#2F4262">
+          <h3 class="sr-only">Bath III: Indigo</h3>
+          <p class="bath__num" aria-hidden="true">III</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="dark" data-cover="low" data-fixed="false" aria-label="Indigo, bath III. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Indigo</span><span class="strip__latin label">Indigofera tinctoria</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Cloth comes out green and turns blue in the air. Wait for it.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>None</dd></div>
+              <div><dt class="label">Dye</dt><dd>Fructose vat, pH 10.5</dd></div>
+              <div><dt class="label">Bath</dt><dd>Dip 2 min, air 5 min, repeat</dd></div>
+              <div><dt class="label">Shade</dt><dd>Deep denim, in three dips</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>5/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- IV Walnut -->
+        <article class="bath bath--flip" id="bath-4" data-bath="4" data-dye="#5B4332" data-fixed="false" style="--dye:#5B4332">
+          <h3 class="sr-only">Bath IV: Walnut</h3>
+          <p class="bath__num" aria-hidden="true">IV</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="dark" data-cover="low" data-fixed="false" aria-label="Walnut, bath IV. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Walnut</span><span class="strip__latin label">Juglans regia</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Hulls from a hedge orchard near Bridport, collected in October.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>None needed</dd></div>
+              <div><dt class="label">Dye</dt><dd>Green hulls 200% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>85 &deg;C, 90 min</dd></div>
+              <div><dt class="label">Shade</dt><dd>Dark chocolate</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- OVERDYE -->
+        <section class="over" id="overdye" data-component="section:overdye-green" aria-labelledby="over-h">
+          <div class="over__lede">
+            <h2 class="h2" id="over-h">Two baths, one green</h2>
+            <p>Indigo is blue. Weld is yellow. Put the cloth in one, then the other, and it comes out green. We can&rsquo;t buy that colour. We make it.</p>
+          </div>
+          <div class="over__row">
+            <div class="strip strip--mini" data-mini="indigo" data-state="waiting" data-tone="dark" data-cover="low" data-dye="#2F4262" style="--dye:#2F4262">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div>
+                <div class="strip__text"><span class="strip__name">Indigo</span><span class="mini__msg label">Fix bath III</span></div></div>
+            </div>
+            <span class="over__op" aria-hidden="true">+</span>
+            <div class="strip strip--mini" data-mini="weld" data-state="waiting" data-tone="light" data-cover="low" data-dye="#C9A23F" style="--dye:#C9A23F">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div>
+                <div class="strip__text"><span class="strip__name">Weld</span><span class="mini__msg label">Fix bath II</span></div></div>
+            </div>
+            <span class="over__op" aria-hidden="true">=</span>
+            <div class="strip strip--mini" data-mini="green" data-state="waiting" data-tone="dark" data-cover="low" data-dye="#55622D" style="--dye:#55622D">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div>
+                <div class="strip__text"><span class="strip__name">Green</span><span class="mini__msg label" id="greenMsg">Fix baths III and II to see the green.</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- V Onion skin -->
+        <article class="bath" id="bath-5" data-bath="5" data-dye="#D58B45" data-fixed="false" style="--dye:#D58B45">
+          <h3 class="sr-only">Bath V: Onion skin</h3>
+          <p class="bath__num" aria-hidden="true">V</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="light" data-cover="low" data-fixed="false" aria-label="Onion skin, bath V. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Onion skin</span><span class="strip__latin label">Allium cepa</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Saved by two caf&eacute;s. Skins from forty onions give a metre of colour.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>Alum 10%</dd></div>
+              <div><dt class="label">Dye</dt><dd>Skins 50% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>75 &deg;C, 45 min</dd></div>
+              <div><dt class="label">Shade</dt><dd>Burnt apricot</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- VI Goldenrod -->
+        <article class="bath bath--flip" id="bath-6" data-bath="6" data-dye="#B8A04C" data-fixed="false" style="--dye:#B8A04C">
+          <h3 class="sr-only">Bath VI: Goldenrod</h3>
+          <p class="bath__num" aria-hidden="true">VI</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="light" data-cover="low" data-fixed="false" aria-label="Goldenrod, bath VI. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Goldenrod</span><span class="strip__latin label">Solidago canadensis</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Picked in September, when the verges go yellow.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>Alum 15%</dd></div>
+              <div><dt class="label">Dye</dt><dd>Flowers 100% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>80 &deg;C, 60 min</dd></div>
+              <div><dt class="label">Shade</dt><dd>Hay-gold</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- VII Alder cone -->
+        <article class="bath" id="bath-7" data-bath="7" data-dye="#7A5C47" data-fixed="false" style="--dye:#7A5C47">
+          <h3 class="sr-only">Bath VII: Alder cone</h3>
+          <p class="bath__num" aria-hidden="true">VII</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="dark" data-cover="low" data-fixed="false" aria-label="Alder cone, bath VII. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Alder cone</span><span class="strip__latin label">Alnus glutinosa</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Cones gathered along the river after the first frost.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>Iron 2% afterbath</dd></div>
+              <div><dt class="label">Dye</dt><dd>Cones 80% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>85 &deg;C, 75 min</dd></div>
+              <div><dt class="label">Shade</dt><dd>Warm taupe</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>4/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- VIII Elderberry -->
+        <article class="bath bath--flip" id="bath-8" data-bath="8" data-dye="#6B4F67" data-fixed="false" style="--dye:#6B4F67">
+          <h3 class="sr-only">Bath VIII: Elderberry</h3>
+          <p class="bath__num" aria-hidden="true">VIII</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="dark" data-cover="low" data-fixed="false" aria-label="Elderberry, bath VIII. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Elderberry</span><span class="strip__latin label">Sambucus nigra</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Beautiful and fugitive. Keep it out of the sun, or choose another.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>Alum 15%</dd></div>
+              <div><dt class="label">Dye</dt><dd>Berries 150% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>60 &deg;C, 45 min</dd></div>
+              <div><dt class="label">Shade</dt><dd>Dusk plum, then fading</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span>1/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+
+        <!-- IX Oak gall -->
+        <article class="bath" id="bath-9" data-bath="9" data-dye="#3A3A3C" data-fixed="false" style="--dye:#3A3A3C">
+          <h3 class="sr-only">Bath IX: Oak gall</h3>
+          <p class="bath__num" aria-hidden="true">IX</p>
+          <div class="bath__strip">
+            <div class="strip" role="button" tabindex="0" aria-pressed="false" data-tone="dark" data-cover="low" data-fixed="false" aria-label="Oak gall, bath IX. Hover or focus to let the dye bleed. Press to fix it.">
+              <div class="strip__in"><div class="strip__weave"></div><div class="strip__cloth"></div><div class="strip__fb"></div><span class="strip__sel"></span>
+                <div class="strip__text"><span class="strip__name">Oak gall</span><span class="strip__latin label">Quercus robur</span></div>
+                <span class="strip__tag label">Fixed</span><span class="strip__ring"></span></div>
+            </div>
+            <p class="bath__note">Galls are wasp-made. Handle with care.</p>
+          </div>
+          <div class="card">
+            <svg class="card__pin" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
+            <dl>
+              <div><dt class="label">Mordant</dt><dd>Iron 3%, after the tannin</dd></div>
+              <div><dt class="label">Dye</dt><dd>Gall tannin 15% WOF</dd></div>
+              <div><dt class="label">Bath</dt><dd>60 &deg;C</dd></div>
+              <div><dt class="label">Shade</dt><dd>Iron grey</dd></div>
+              <div><dt class="label">Lightfast</dt><dd><span class="lf" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>4/5</dd></div>
+            </dl>
+            <button class="pill fix" type="button" aria-pressed="false">Fix this bath</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOURFAST LEDGER -->
+  <section class="ledger" id="colourfast" data-component="chart:colourfast-ledger" aria-labelledby="ledger-h">
+    <div class="wrap">
+      <div class="ledger__grid">
+        <div class="ledger__lede">
+          <h2 class="h2" id="ledger-h">What fades, and how fast</h2>
+          <p>Elderberry is on the list because we tell you which ones fade.</p>
+          <p class="fine">Washes at 40 &deg;C until the colour visibly drops. Sun hours behind glass until the swatch loses a grey-scale step. A rub test of 5 means no colour comes off on a white cloth.</p>
+        </div>
+        <table class="ledger__table">
+          <caption class="sr-only">Washes survived, sun hours and rub test for each of the nine baths</caption>
+          <thead>
+            <tr><th scope="col">Bath</th><th scope="col">Washes survived</th><th scope="col">Sun hours</th><th scope="col">Rub test</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><th colspan="4" scope="colgroup">Holds</th></tr>
+            <tr><th scope="row">Indigo</th><td data-label="Washes survived">60+</td><td data-label="Sun hours">420</td><td data-label="Rub test">3/5</td></tr>
+            <tr><th scope="row">Weld</th><td data-label="Washes survived">45</td><td data-label="Sun hours">400</td><td data-label="Rub test">5/5</td></tr>
+            <tr><th scope="row">Madder</th><td data-label="Washes survived">40</td><td data-label="Sun hours">260</td><td data-label="Rub test">5/5</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grp"><th colspan="4" scope="colgroup">Holds with care</th></tr>
+            <tr><th scope="row">Alder cone</th><td data-label="Washes survived">30</td><td data-label="Sun hours">250</td><td data-label="Rub test">4/5</td></tr>
+            <tr><th scope="row">Oak gall</th><td data-label="Washes survived">35</td><td data-label="Sun hours">240</td><td data-label="Rub test">4/5</td></tr>
+            <tr><th scope="row">Walnut</th><td data-label="Washes survived">25</td><td data-label="Sun hours">120</td><td data-label="Rub test">4/5</td></tr>
+            <tr><th scope="row">Onion skin</th><td data-label="Washes survived">22</td><td data-label="Sun hours">110</td><td data-label="Rub test">5/5</td></tr>
+            <tr><th scope="row">Goldenrod</th><td data-label="Washes survived">20</td><td data-label="Sun hours">100</td><td data-label="Rub test">4/5</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grp"><th colspan="4" scope="colgroup">Fades</th></tr>
+            <tr class="fades"><th scope="row">Elderberry</th><td data-label="Washes survived">6</td><td data-label="Sun hours">18</td><td data-label="Rub test">3/5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop" data-component="product:take-some-home" aria-labelledby="shop-h">
+    <div class="wrap">
+      <div class="shop__lede">
+        <h2 class="h2" id="shop-h">Take some home</h2>
+        <p>The swatches below show the baths you fixed on this page. The rest stay undyed until you order.</p>
+      </div>
+      <div class="shop__list">
+        <div class="item">
+          <div class="item__sw"><div class="sw sw--yard" aria-hidden="true" data-sw></div></div>
+          <div class="item__txt">
+            <h3>Linen yardage</h3>
+            <p class="item__spec">4 m, any bath</p>
+            <p class="item__eta">Dyed to order in the next batch, ships in 3 weeks.</p>
+          </div>
+          <p class="item__price">&pound;86</p>
+          <div class="item__buy"><button class="pill" type="button" data-order>Order from the next batch</button></div>
+        </div>
+        <div class="item">
+          <div class="item__sw"><div class="sw sw--skein" aria-hidden="true" data-sw></div></div>
+          <div class="item__txt">
+            <h3>Yarn skein</h3>
+            <p class="item__spec">100 g, any bath</p>
+            <p class="item__eta">Dyed to order in the next batch, ships in 3 weeks.</p>
+          </div>
+          <p class="item__price">&pound;24</p>
+          <div class="item__buy"><button class="pill" type="button" data-order>Order from the next batch</button></div>
+        </div>
+        <div class="item">
+          <div class="item__sw"><div class="sw sw--book" aria-hidden="true" data-sw></div></div>
+          <div class="item__txt">
+            <h3>Sample book</h3>
+            <p class="item__spec">Nine swatches, 10 &times; 10 cm</p>
+            <p class="item__eta">Dyed to order in the next batch, ships in 3 weeks.</p>
+          </div>
+          <p class="item__price">&pound;18</p>
+          <div class="item__buy"><button class="pill" type="button" data-order>Order from the next batch</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="visit" data-component="footer:walnut-wordmark">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__col"><span class="label">Visit</span><p>Ninefold Dyeworks<br>Unit 4, Mill Yard<br>Bridport DT6</p></div>
+      <div class="foot__col"><span class="label">Dye days</span><p>Tuesday and Friday</p></div>
+      <div class="foot__col"><span class="label">Water</span><p>Dyed in Dorset hard water. It makes the reds browner.</p></div>
+      <a class="foot__mail" href="mailto:hello@ninefold.example">hello@ninefold.example</a>
+    </div>
+    <div class="foot__rule"><span>&copy; 2026 Ninefold Dyeworks. All colours are plants.</span><a href="#top">Back to the top</a></div>
+  </div>
+  <p class="foot__mark" aria-hidden="true"><span>Ninefold</span></p>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

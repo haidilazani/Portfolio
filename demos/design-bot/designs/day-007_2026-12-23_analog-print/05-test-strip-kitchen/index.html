@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marigold Miso Works | Test Strip Kitchen</title>
+<meta name="description" content="Small-batch miso fermented 3 to 24 months in cedar vats, labelled in three inks. Hold the loupe over a label and watch the inks overprint.">
+<meta name="theme-color" content="#D8DBDC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="sheet">
+
+  <!-- crop marks at the four corners of the sheet -->
+  <div class="crops" aria-hidden="true">
+    <svg class="crop c-tl" viewBox="0 0 28 28"><path d="M0 20H14M20 0V14"/></svg>
+    <svg class="crop c-tr" viewBox="0 0 28 28"><path d="M28 20H14M8 0V14"/></svg>
+    <svg class="crop c-bl" viewBox="0 0 28 28"><path d="M0 8H14M20 28V14"/></svg>
+    <svg class="crop c-br" viewBox="0 0 28 28"><path d="M28 8H14M8 28V14"/></svg>
+  </div>
+
+  <header class="slugnav" data-component="nav:slug-line" id="top">
+    <a class="wordmark" href="#top" aria-label="Marigold Miso Works, top of page">
+      <svg class="wm-mark" viewBox="0 0 40 28" aria-hidden="true">
+        <circle cx="12" cy="14" r="10" class="wm-o"/>
+        <circle cx="22" cy="14" r="10" class="wm-v"/>
+        <circle cx="30" cy="14" r="8" class="wm-s"/>
+      </svg>
+      <span>Marigold Miso Works</span>
+    </a>
+    <p class="slug">
+      <span>Job 0412</span>
+      <span>Three inks, one paste</span>
+      <span>Press 23 Dec</span>
+    </p>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="links" id="menu" aria-label="Primary">
+      <a href="#pastes">Pastes</a>
+      <a href="#method">Method</a>
+      <a href="#pantry">Pantry</a>
+      <a href="#order" class="links-order">Order</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <div class="stage" id="stage" data-ink="ochre-vermilion" data-product="0">
+
+      <!-- Hero copy -->
+      <section class="hero-copy" data-component="hero:test-sheet" aria-labelledby="h1">
+        <h1 id="h1" class="enter">Pulled fresh off the press. Aged to taste.</h1>
+        <p class="sub enter">Small-batch miso, fermented 3 to 24 months in cedar vats in cold cellars, then labelled in just three inks.</p>
+
+        <div class="loupe-ctl enter">
+          <button type="button" class="target-btn" id="loupeBtn" aria-pressed="true" aria-describedby="loupeHint">
+            <svg viewBox="-28 -28 56 56" aria-hidden="true" focusable="false">
+              <circle r="21" class="t-ring"/>
+              <circle r="14" class="t-ring"/>
+              <circle r="7" class="t-dot"/>
+              <path d="M-27 0H-3M3 0H27M0 -27V-3M0 3V27" class="t-cross"/>
+            </svg>
+            <span class="sr-only">Loupe</span>
+          </button>
+          <div class="loupe-text">
+            <p class="label"><span>Loupe</span> <span class="loupe-state" id="loupeState">on</span></p>
+            <p class="hint" id="loupeHint">Move the lens, look at the paper.</p>
+            <p class="hint kbd-hint">Loupe: arrows to move. Esc turns it off.</p>
+            <p class="hint touch-hint">Press and hold on the sheet, then drag.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Swatch bar: spot ink choice -->
+      <div class="inkpick">
+        <p class="label" id="swLabel">Pick a spot ink. The label re-prints.</p>
+        <div class="swatch-bar" role="radiogroup" aria-labelledby="swLabel">
+          <button type="button" class="sw" role="radio" aria-checked="false" tabindex="-1" data-ink="ochre" title="Ochre">
+            <span class="sw-chip" aria-hidden="true"></span><span class="sw-name">Ochre</span>
+          </button>
+          <button type="button" class="sw" role="radio" aria-checked="false" tabindex="-1" data-ink="vermilion" title="Vermilion">
+            <span class="sw-chip" aria-hidden="true"></span><span class="sw-name">Vermilion</span>
+          </button>
+          <button type="button" class="sw" role="radio" aria-checked="false" tabindex="-1" data-ink="soy" title="Soy">
+            <span class="sw-chip" aria-hidden="true"></span><span class="sw-name">Soy</span>
+          </button>
+          <button type="button" class="sw" role="radio" aria-checked="true" tabindex="0" data-ink="ochre-vermilion" title="Ochre over vermilion">
+            <span class="sw-chip two" aria-hidden="true"></span><span class="sw-name">Ochre &times; vermilion</span>
+          </button>
+          <button type="button" class="sw" role="radio" aria-checked="false" tabindex="-1" data-ink="soy-ochre" title="Soy over ochre">
+            <span class="sw-chip two" aria-hidden="true"></span><span class="sw-name">Soy &times; ochre</span>
+          </button>
+        </div>
+        <p class="nojs">Jump to a paste:
+          <a href="#product-1">Barley Red</a>, <a href="#product-2">Chickpea White</a>, <a href="#product-3">Black Garlic</a>, <a href="#product-4">Sesame Tare</a>.
+        </p>
+      </div>
+
+      <!-- Sticky bottle plate -->
+      <aside class="plate-col" data-component="product:bottle-plate" aria-label="Bottle plate: the selected label, printed">
+        <div class="plate-art">
+          <svg class="plate-svg" viewBox="0 0 400 640" role="img" aria-label="Jar of Barley Red miso with a printed label">
+            <!-- glass -->
+            <path class="glass" d="M112 90H288V112L330 152V592H70V152L112 112Z"/>
+            <!-- paste level, tinted by ink A -->
+            <g class="paste"><rect x="72" y="152" width="256" height="440"/></g>
+            <!-- label base paper -->
+            <rect class="label-base" x="82" y="230" width="236" height="300"/>
+            <!-- ink A: label field -->
+            <g class="lyr lyr-a"><rect x="82" y="254" width="236" height="166"/></g>
+            <!-- ink B: lid and marigold -->
+            <g class="lyr lyr-b">
+              <rect x="112" y="36" width="176" height="54"/>
+              <g class="petals">
+                <circle cx="236" cy="337" r="28"/><circle cx="225.5" cy="362.5" r="28"/>
+                <circle cx="200" cy="373" r="28"/><circle cx="174.5" cy="362.5" r="28"/>
+                <circle cx="164" cy="337" r="28"/><circle cx="174.5" cy="311.5" r="28"/>
+                <circle cx="200" cy="301" r="28"/><circle cx="225.5" cy="311.5" r="28"/>
+              </g>
+              <circle class="core" cx="200" cy="337" r="20"/>
+            </g>
+            <!-- ink K: soy line-work -->
+            <g class="lyr lyr-k">
+              <path class="hair" d="M112 90H288V112L330 152V592H70V152L112 112Z"/>
+              <path class="hair" d="M112 36H288V90H112ZM122 36V90M132 36V90M142 36V90M152 36V90M162 36V90M172 36V90M182 36V90M192 36V90M202 36V90M212 36V90M222 36V90M232 36V90M242 36V90M252 36V90M262 36V90M272 36V90M282 36V90"/>
+              <rect class="hair" x="90" y="238" width="220" height="284"/>
+              <path class="hair" d="M90 254H310M90 420H310M200 262V412M128 337H272"/>
+              <text class="svg-micro" x="200" y="249" text-anchor="middle">MARIGOLD MISO WORKS</text>
+              <text class="svg-name" x="98" y="456" data-bind="name">Barley Red</text>
+              <text class="svg-small" x="98" y="476" data-bind="months">18 months</text>
+              <text class="svg-small" x="98" y="492" data-bind="salt">Salt 11.5%</text>
+              <text class="svg-small" x="98" y="508" data-bind="koji">Koji 1.2:1</text>
+              <text class="svg-micro" x="302" y="515" text-anchor="end" data-bind="batch">No. 0412-A</text>
+              <!-- fill ticks -->
+              <path class="hair" d="M340 152H352M340 174H348M340 196H348M340 218H348M340 240H352M340 262H348M340 284H348M340 306H348M340 328H348M340 350H352M340 372H348M340 394H348M340 416H348M340 438H348M340 460H352M340 482H348M340 504H348M340 526H348M340 548H348M340 570H348M340 592H352"/>
+              <polygon class="marker" points="356,0 370,-7 370,7"/>
+              <!-- slug and registration marks -->
+              <text class="svg-micro" x="10" y="22" data-bind="pass">PASS 2/2</text>
+              <text class="svg-micro" x="390" y="22" text-anchor="end">JOB 0412</text>
+              <path class="hair" d="M8 612H28M18 602V622M372 612H392M382 602V622"/>
+            </g>
+          </svg>
+          <!-- lens-only layers: halftone rosettes over the ink field -->
+          <div class="rosette" aria-hidden="true"><i class="ra"></i><i class="rb"></i></div>
+        </div>
+        <p class="plate-cap" aria-live="polite">
+          <strong data-bind="name">Barley Red</strong>
+          <span data-bind="capmonths">18 months</span>
+          <span>Printed in <span data-bind="inkname">ochre over vermilion</span></span>
+        </p>
+      </aside>
+
+      <!-- Product strips -->
+      <section class="strips" id="pastes" data-component="product:test-strips" aria-labelledby="pastesH">
+        <div class="strips-head">
+          <h2 id="pastesH">The pastes</h2>
+          <p>Select a strip to put its label on the plate.</p>
+        </div>
+
+        <article class="strip is-active" id="product-1" data-i="0" style="--own: var(--verm)">
+          <div class="strip-top">
+            <p class="months" aria-hidden="true"><b>18</b><span>months</span></p>
+            <div class="strip-text">
+              <h3><button type="button" class="strip-pick" aria-pressed="true" data-i="0">Barley Red</button></h3>
+              <p>Dark, sweet and long, for braises and glazes.</p>
+            </div>
+          </div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="wedge" role="img" aria-label="Fermentation step wedge from 3 to 24 months, lit at 18 months">
+            <i style="--t:1"></i><i style="--t:2"></i><i style="--t:3"></i><i style="--t:4"></i><i style="--t:5"></i><i style="--t:6"></i><i style="--t:7"></i><i class="lit" style="--t:8"></i><i style="--t:9"></i><i style="--t:10"></i>
+          </div>
+          <div class="wedge-scale" aria-hidden="true"><span>3 mo</span><span>24 mo</span></div>
+          <dl class="data">
+            <div><dt>Salt</dt><dd>11.5%</dd></div>
+            <div><dt>Koji ratio</dt><dd>1.2:1</dd></div>
+            <div><dt>Grain</dt><dd>Barley</dd></div>
+          </dl>
+        </article>
+
+        <article class="strip" id="product-2" data-i="1" style="--own: var(--ochre)">
+          <div class="strip-top">
+            <p class="months" aria-hidden="true"><b>4</b><span>months</span></p>
+            <div class="strip-text">
+              <h3><button type="button" class="strip-pick" aria-pressed="false" data-i="1">Chickpea White</button></h3>
+              <p>Pale and soft, for dressings and butter.</p>
+            </div>
+          </div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="wedge" role="img" aria-label="Fermentation step wedge from 3 to 24 months, lit at 4 months">
+            <i style="--t:1"></i><i class="lit" style="--t:2"></i><i style="--t:3"></i><i style="--t:4"></i><i style="--t:5"></i><i style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i style="--t:10"></i>
+          </div>
+          <div class="wedge-scale" aria-hidden="true"><span>3 mo</span><span>24 mo</span></div>
+          <dl class="data">
+            <div><dt>Salt</dt><dd>8%</dd></div>
+            <div><dt>Koji ratio</dt><dd>1.6:1</dd></div>
+            <div><dt>Grain</dt><dd>Chickpea, rice</dd></div>
+          </dl>
+        </article>
+
+        <article class="strip" id="product-3" data-i="2" style="--own: var(--soy)">
+          <div class="strip-top">
+            <p class="months" aria-hidden="true"><b>12</b><span>months</span></p>
+            <div class="strip-text">
+              <h3><button type="button" class="strip-pick" aria-pressed="false" data-i="2">Black Garlic</button></h3>
+              <p>Deep and tar-sweet, spooned on roast squash.</p>
+            </div>
+          </div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="wedge" role="img" aria-label="Fermentation step wedge from 3 to 24 months, lit at 12 months">
+            <i style="--t:1"></i><i style="--t:2"></i><i style="--t:3"></i><i style="--t:4"></i><i style="--t:5"></i><i class="lit" style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i style="--t:10"></i>
+          </div>
+          <div class="wedge-scale" aria-hidden="true"><span>3 mo</span><span>24 mo</span></div>
+          <dl class="data">
+            <div><dt>Salt</dt><dd>10%</dd></div>
+            <div><dt>Koji ratio</dt><dd>1:1</dd></div>
+            <div><dt>Grain</dt><dd>Black garlic, rice</dd></div>
+          </dl>
+        </article>
+
+        <article class="strip" id="product-4" data-i="3" style="--own: var(--ov)">
+          <div class="strip-top">
+            <p class="months" aria-hidden="true"><b>6</b><span>months</span></p>
+            <div class="strip-text">
+              <h3><button type="button" class="strip-pick" aria-pressed="false" data-i="3">Sesame Tare</button></h3>
+              <p>A loose paste for noodles and cold tofu.</p>
+            </div>
+          </div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="wedge" role="img" aria-label="Fermentation step wedge from 3 to 24 months, lit at 6 months">
+            <i style="--t:1"></i><i style="--t:2"></i><i class="lit" style="--t:3"></i><i style="--t:4"></i><i style="--t:5"></i><i style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i style="--t:10"></i>
+          </div>
+          <div class="wedge-scale" aria-hidden="true"><span>3 mo</span><span>24 mo</span></div>
+          <dl class="data">
+            <div><dt>Salt</dt><dd>9.5%</dd></div>
+            <div><dt>Texture</dt><dd>Loose</dd></div>
+            <div><dt>Grain</dt><dd>White sesame</dd></div>
+          </dl>
+        </article>
+      </section>
+    </div>
+
+    <!-- Method -->
+    <section class="method" id="method" data-component="section:registration-method" aria-labelledby="methodH">
+      <div class="wrap">
+        <h2 id="methodH" class="reveal">Four passes, like a press run</h2>
+        <div class="method-grid">
+          <figure class="target-fig reveal" id="targetFig">
+            <svg viewBox="0 0 400 400" role="img" aria-label="A registration target divided into four quadrants: Soak, Koji, Press and Wait.">
+              <g class="quads">
+                <path class="q q1" d="M200 200V20A180 180 0 0 0 20 200Z" style="--i:0"/>
+                <path class="q q2" d="M200 200H380A180 180 0 0 0 200 20Z" style="--i:1"/>
+                <path class="q q3" d="M200 200V380A180 180 0 0 0 380 200Z" style="--i:2"/>
+                <path class="q q4" d="M200 200H20A180 180 0 0 0 200 380Z" style="--i:3"/>
+              </g>
+              <g class="target-lines">
+                <circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="14"/>
+                <path d="M0 200H396M200 0V400"/>
+                <path d="M20 190V210M110 194V206M290 194V206M380 190V210M190 20H210M194 110H206M194 290H206M190 380H210"/>
+              </g>
+              <g class="q-words">
+                <text x="108" y="116" text-anchor="middle" class="qw qw1">Soak</text>
+                <text x="292" y="116" text-anchor="middle" class="qw qw2">Koji</text>
+                <text x="292" y="302" text-anchor="middle" class="qw qw3">Press</text>
+                <text x="108" y="302" text-anchor="middle" class="qw qw4">Wait</text>
+              </g>
+            </svg>
+          </figure>
+          <ol class="steps">
+            <li class="step reveal" data-q="1"><h3>Soak</h3><p>Soybeans and grain rest 14 hours.</p><span class="meta">14 hours</span></li>
+            <li class="step reveal" data-q="2"><h3>Koji</h3><p>48 hours at 30&deg;C until the rice turns white and furry.</p><span class="meta">48 hours</span></li>
+            <li class="step reveal" data-q="3"><h3>Press</h3><p>Beans mashed, koji and salt folded in, packed to the lip.</p><span class="meta">One day</span></li>
+            <li class="step reveal" data-q="4"><h3>Wait</h3><p>Weighted, covered, left for months.</p><span class="meta">3 to 24 months</span></li>
+          </ol>
+        </div>
+
+        <div class="months-wedge reveal">
+          <div class="mw-bar" role="img" aria-label="Step wedge of 24 months. Chickpea White lifts at month 4, Sesame Tare at 6, Black Garlic at 12, Barley Red at 18.">
+            <i style="--t:1"></i><i style="--t:2"></i><i style="--t:3"></i><i class="mk mk-o" style="--t:4"></i><i style="--t:5"></i><i class="mk mk-ov" style="--t:6"></i><i style="--t:7"></i><i style="--t:8"></i><i style="--t:9"></i><i style="--t:10"></i><i style="--t:11"></i><i class="mk mk-s" style="--t:12"></i><i style="--t:13"></i><i style="--t:14"></i><i style="--t:15"></i><i style="--t:16"></i><i style="--t:17"></i><i class="mk mk-v" style="--t:18"></i><i style="--t:19"></i><i style="--t:20"></i><i style="--t:21"></i><i style="--t:22"></i><i style="--t:23"></i><i style="--t:24"></i>
+          </div>
+          <div class="mw-scale" aria-hidden="true"><span>1</span><span>6</span><span>12</span><span>18</span><span>24 months</span></div>
+          <ul class="mw-legend">
+            <li><i class="k k-o"></i>Chickpea White, month 4</li>
+            <li><i class="k k-ov"></i>Sesame Tare, month 6</li>
+            <li><i class="k k-s"></i>Black Garlic, month 12</li>
+            <li><i class="k k-v"></i>Barley Red, month 18</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantry -->
+    <section class="pantry" id="pantry" data-component="section:pantry-colour-bar" aria-labelledby="pantryH">
+      <div class="wrap">
+        <h2 id="pantryH" class="reveal">Proof of the pantry</h2>
+        <p class="pantry-lede reveal">Yuzu kosho, shoyu-koji, pickled ume, chili crisp, barley tea, koji salt.</p>
+        <ul class="colour-bar">
+          <li class="chip reveal" style="--bar: var(--ochre); --d:0">
+            <span class="bar-block" aria-hidden="true"></span>
+            <h3>Yuzu kosho</h3>
+            <dl><div><dt>Made of</dt><dd>Green yuzu peel, fresh chili, salt</dd></div><div><dt>Ready</dt><dd>Rested 3 weeks</dd></div><div><dt>Use</dt><dd>Grilled fish, hot noodles</dd></div></dl>
+          </li>
+          <li class="chip reveal" style="--bar: var(--verm); --d:1">
+            <span class="bar-block" aria-hidden="true"></span>
+            <h3>Shoyu-koji</h3>
+            <dl><div><dt>Made of</dt><dd>Soy sauce and koji, one to one</dd></div><div><dt>Ready</dt><dd>Stirred daily for 2 weeks</dd></div><div><dt>Use</dt><dd>Over rice, eggs, raw tofu</dd></div></dl>
+          </li>
+          <li class="chip reveal" style="--bar: var(--soy); --d:2">
+            <span class="bar-block" aria-hidden="true"></span>
+            <h3>Pickled ume</h3>
+            <dl><div><dt>Made of</dt><dd>Whole plums in red shiso brine</dd></div><div><dt>Ready</dt><dd>Packed in June, ready by autumn</dd></div><div><dt>Use</dt><dd>One plum, one bowl of rice</dd></div></dl>
+          </li>
+          <li class="chip reveal" style="--bar: var(--ov); --d:3">
+            <span class="bar-block" aria-hidden="true"></span>
+            <h3>Chili crisp</h3>
+            <dl><div><dt>Made of</dt><dd>Fried shallot, garlic, miso, chili</dd></div><div><dt>Ready</dt><dd>Fried in small pans</dd></div><div><dt>Use</dt><dd>Dumplings, soft eggs</dd></div></dl>
+          </li>
+          <li class="chip reveal" style="--bar: var(--so); --d:4">
+            <span class="bar-block" aria-hidden="true"></span>
+            <h3>Barley tea</h3>
+            <dl><div><dt>Made of</dt><dd>Whole grain barley, roasted dark</dd></div><div><dt>Ready</dt><dd>Steep 8 minutes hot or overnight cold</dd></div><div><dt>Use</dt><dd>Drink with a salty meal</dd></div></dl>
+          </li>
+          <li class="chip reveal" style="--bar: var(--ochre-lt); --d:5">
+            <span class="bar-block" aria-hidden="true"></span>
+            <h3>Koji salt</h3>
+            <dl><div><dt>Made of</dt><dd>Rice koji dried and ground with sea salt</dd></div><div><dt>Ready</dt><dd>Fine as flour</dd></div><div><dt>Use</dt><dd>Rub on pork or squash before roasting</dd></div></dl>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Order -->
+    <section class="order" id="order" data-component="form:pull-the-proof" aria-labelledby="orderH">
+      <div class="wrap order-grid">
+        <div class="order-intro">
+          <h2 id="orderH" class="reveal">Pull the proof</h2>
+          <p class="order-note reveal">Ships in 2 days, packed in kraft and crinkle paper. 14 jars per vat run, so some pastes sell out.</p>
+          <div class="slip reveal" aria-live="polite">
+            <p class="label">Proof slip</p>
+            <output id="slipOut" for="fPaste fSize fQty">1 jar of Barley Red, 500g</output>
+          </div>
+        </div>
+
+        <form class="order-form reveal" id="orderForm" novalidate>
+          <div class="field">
+            <label for="fPaste">Paste</label>
+            <select id="fPaste" name="paste">
+              <option>Barley Red</option>
+              <option>Chickpea White</option>
+              <option>Black Garlic</option>
+              <option>Sesame Tare</option>
+            </select>
+          </div>
+
+          <fieldset class="field sizes">
+            <legend>Jar size</legend>
+            <div class="size-row">
+              <label class="size"><input type="radio" name="size" value="250g"><span>250g</span></label>
+              <label class="size"><input type="radio" name="size" value="500g" checked><span>500g</span></label>
+              <label class="size"><input type="radio" name="size" value="1kg"><span>1kg</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="fQty">Quantity</label>
+            <div class="qty">
+              <button type="button" class="qty-btn" data-step="-1" aria-label="One fewer jar">&minus;</button>
+              <input id="fQty" name="qty" type="number" inputmode="numeric" min="1" max="14" value="1">
+              <button type="button" class="qty-btn" data-step="1" aria-label="One more jar">+</button>
+            </div>
+          </div>
+
+          <div class="field field-wide">
+            <label for="fEmail">Email for the proof</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" aria-describedby="emailHelp emailErr">
+            <p class="help" id="emailHelp">We write back to confirm the run and the shipping day.</p>
+            <p class="err" id="emailErr" role="alert" hidden>Enter an email address so we can send the proof.</p>
+          </div>
+
+          <button type="submit" class="proof-btn">Pull the proof</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-component="footer:press-slug">
+    <div class="regbar" aria-hidden="true"><i class="rb-o"></i><i class="rb-v"></i><i class="rb-s"></i><i class="rb-ov"></i><i class="rb-so"></i></div>
+    <div class="wrap foot-grid">
+      <p class="foot-big">Printed in 3 inks. Fermented in 1.</p>
+      <address>
+        Marigold Miso Works<br>
+        41 Cooper's Row, Unit 3<br>
+        Open Saturdays 9 to 2
+      </address>
+      <p class="foot-slug">Job 0412 <span>Three inks, one paste</span></p>
+    </div>
+  </footer>
+</div>
+
+<!-- Loupe lens -->
+<div class="lens" id="lens" aria-hidden="true"><div class="lens-world" id="lensWorld"></div></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

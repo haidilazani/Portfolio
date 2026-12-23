@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lido Nine Public Baths | Lane timetable, prices and visit</title>
+<meta name="description" content="Lido Nine is a 25-metre public pool and a 12-person sauna on Harbour Road. Pick a day and see every lane, every half hour.">
+<meta name="theme-color" content="#0B2A4A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B2A4A'/%3E%3Ctext x='16' y='25' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23E9FBF4'%3E9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/schedule.js"></script>
+<script defer src="js/glass.js"></script>
+<script defer src="js/fx.js"></script>
+<script defer src="js/nav.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the timetable and content</a>
+
+<!-- Shared SVG filter defs. Never applied to real text: only to aria-hidden illustration groups and the pill's duplicate labels. -->
+<svg id="filter-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ripple" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence id="ripple-turb" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="nav" data-component="nav:tile-bar">
+  <div class="nav-in">
+    <a class="wordmark" href="#top" aria-label="Lido Nine, back to top">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" fill="#0B2A4A"/><text x="14" y="22" text-anchor="middle" font-family="Familjen Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#E9FBF4">9</text></svg>
+      Lido Nine
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#timetable">Timetable</a>
+      <a href="#prices">Prices</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-solid" href="#timetable" data-today-link>Today's lanes</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu on-navy" id="menu" hidden>
+    <ul>
+      <li><a href="#timetable">Timetable</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn" href="#timetable" data-today-link>Today's lanes</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" data-component="hero:lane-clock" data-live-zone aria-labelledby="h1">
+    <div class="hero-copy">
+      <p class="kicker">Public baths, Harbour Road &middot; Est. 1931</p>
+      <h1 id="h1"><span>Six lanes.</span> <span>One clock.</span></h1>
+      <p class="lede">Lido Nine is a 25-metre public pool and a 12-person sauna on Harbour Road. Every lane has a speed and every half hour has a name. Here is what is on, today and all week.</p>
+      <p class="status" role="status" id="status">Now: Lane 3 medium swim until 19:30. Sauna opens 17:00.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#timetable" data-today-link>See today's lanes <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="link" href="#prices">Prices</a>
+      </div>
+    </div>
+
+    <div class="tiles" aria-hidden="true">
+      <!-- 1 pool plan, ripple -->
+      <div class="tile" style="--i:0">
+        <svg viewBox="0 0 200 200" focusable="false">
+          <defs>
+            <g id="rope"><path d="M14 0H186" stroke="#D0312D" stroke-width="3" stroke-dasharray="7 7"/><path d="M14 0H186" stroke="#fff" stroke-width="3" stroke-dasharray="7 7" stroke-dashoffset="-7"/></g>
+            <path id="lane-t" d="M34 0H166M34 -5V5M166 -5V5" fill="none" stroke="#071B31" stroke-width="2.4" stroke-opacity=".7"/>
+          </defs>
+          <g class="ripple">
+            <rect x="14" y="26" width="172" height="148" fill="#1D5A8C"/>
+            <use href="#lane-t" y="38.3"/><use href="#lane-t" y="63"/><use href="#lane-t" y="87.7"/><use href="#lane-t" y="112.3"/><use href="#lane-t" y="137"/><use href="#lane-t" y="161.7"/>
+            <use href="#rope" y="50.7"/><use href="#rope" y="75.3"/><use href="#rope" y="100"/><use href="#rope" y="124.7"/><use href="#rope" y="149.3"/>
+            <g font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#E9FBF4">
+              <text x="19" y="41.5">1</text><text x="19" y="66">2</text><text x="19" y="91">3</text><text x="19" y="115.5">4</text><text x="19" y="140">5</text><text x="19" y="165">6</text>
+            </g>
+          </g>
+          <rect x="14" y="26" width="172" height="148" fill="none" stroke="#E9FBF4" stroke-width="2"/>
+        </svg>
+        <div class="caustic a"></div><div class="caustic b"></div>
+      </div>
+      <!-- 2 numeral nine -->
+      <div class="tile t-white" style="--i:1">
+        <svg viewBox="0 0 200 200" focusable="false"><text x="100" y="170" text-anchor="middle" font-family="Familjen Grotesk, Arial, sans-serif" font-weight="700" font-size="210" fill="none" stroke="#0B2A4A" stroke-width="2.5">9</text></svg>
+      </div>
+      <!-- 3 lane rope floats -->
+      <div class="tile t-blue" style="--i:2">
+        <svg viewBox="0 0 200 200" focusable="false">
+          <defs><g id="floatrow" fill="none" stroke-linecap="round"><path d="M0 0H200" stroke="#E9FBF4" stroke-opacity=".5" stroke-width="1"/><path d="M8 0H200" stroke="#D0312D" stroke-width="13" stroke-dasharray="0 28"/><path d="M8 0H200" stroke="#fff" stroke-width="13" stroke-dasharray="0 28" stroke-dashoffset="-14"/></g></defs>
+          <use href="#floatrow" y="20"/><use href="#floatrow" y="56"/><use href="#floatrow" y="92"/><use href="#floatrow" y="128"/><use href="#floatrow" y="164"/>
+        </svg>
+      </div>
+      <!-- 4 depth markers -->
+      <div class="tile t-white" style="--i:3">
+        <svg viewBox="0 0 200 200" focusable="false" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="#0B2A4A">
+          <text x="14" y="45">1.0m</text><rect x="64" y="30" width="24" height="18" fill="#1D5A8C"/>
+          <text x="14" y="81">1.2m</text><rect x="64" y="66" width="48" height="18" fill="#1D5A8C"/>
+          <text x="14" y="117">1.4m</text><rect x="64" y="102" width="72" height="18" fill="#1D5A8C"/>
+          <text x="14" y="153">1.6m</text><rect x="64" y="138" width="96" height="18" fill="#0B2A4A"/>
+          <text x="14" y="189">1.8m</text><rect x="64" y="174" width="120" height="18" fill="#0B2A4A"/>
+        </svg>
+      </div>
+      <!-- 5 clock -->
+      <div class="tile t-deep t-extra" style="--i:4">
+        <svg viewBox="0 0 200 200" focusable="false">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#E9FBF4" stroke-width="2"/>
+          <g stroke="#E9FBF4" stroke-width="2">
+            <path d="M100 26V38M100 162V174M26 100H38M162 100H174" stroke-width="4"/>
+            <path d="M137 36L131 46M164 63L154 69M164 137L154 131M137 164L131 154M63 164L69 154M36 137L46 131M36 63L46 69M63 36L69 46"/>
+          </g>
+          <g class="hand" id="hand-h" style="transform-origin:100px 100px"><path d="M100 100V58" stroke="#E9FBF4" stroke-width="6" stroke-linecap="round"/></g>
+          <g class="hand" id="hand-m" style="transform-origin:100px 100px"><path d="M100 100V34" stroke="#D0312D" stroke-width="3.5" stroke-linecap="round"/></g>
+          <circle cx="100" cy="100" r="5" fill="#E9FBF4"/>
+        </svg>
+        <div class="caustic a"></div>
+      </div>
+      <!-- 6 lane flags -->
+      <div class="tile t-white t-extra" style="--i:5">
+        <svg viewBox="0 0 200 200" focusable="false" font-family="JetBrains Mono, monospace" font-weight="700" font-size="30" text-anchor="middle">
+          <g fill="none" stroke="#0B2A4A" stroke-width="2">
+            <rect x="13" y="37" width="52" height="52"/><rect x="75" y="37" width="52" height="52" /><rect x="13" y="99" width="52" height="52"/><rect x="75" y="99" width="52" height="52"/><rect x="137" y="99" width="52" height="52"/>
+          </g>
+          <rect x="137" y="37" width="52" height="52" fill="#D0312D"/>
+          <g fill="#0B2A4A"><text x="39" y="73">1</text><text x="101" y="73">2</text><text x="39" y="135">4</text><text x="101" y="135">5</text><text x="163" y="135">6</text></g>
+          <text x="163" y="73" fill="#fff">3</text>
+        </svg>
+      </div>
+      <!-- 7 ladder, ripple -->
+      <div class="tile t-extra" style="--i:6">
+        <svg viewBox="0 0 200 200" focusable="false">
+          <g class="ripple">
+            <rect x="0" y="118" width="200" height="82" fill="#1D5A8C" fill-opacity=".55"/>
+            <g fill="none" stroke="#E9FBF4" stroke-linecap="round">
+              <path d="M70 200V54Q70 28 44 28" stroke-width="6"/>
+              <path d="M130 200V54Q130 28 156 28" stroke-width="6"/>
+              <path d="M70 80H130M70 108H130M70 136H130M70 164H130" stroke-width="5"/>
+            </g>
+            <path d="M0 118Q25 112 50 118T100 118T150 118T200 118" fill="none" stroke="#9CC9DE" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="caustic a"></div><div class="caustic b"></div>
+      </div>
+      <!-- 8 T-line, ripple -->
+      <div class="tile t-water t-extra" style="--i:7">
+        <svg viewBox="0 0 200 200" focusable="false">
+          <g class="ripple">
+            <g stroke="#0B2A4A" stroke-opacity=".14" stroke-width="1"><path d="M0 40H200M0 80H200M0 120H200M0 160H200M40 0V200M80 0V200M120 0V200M160 0V200"/></g>
+            <path d="M100 -10V142" stroke="#0B2A4A" stroke-width="10"/>
+            <path d="M58 148H142" stroke="#0B2A4A" stroke-width="10"/>
+            <path d="M28 -10V200M172 -10V200" stroke="#0B2A4A" stroke-opacity=".5" stroke-width="3"/>
+          </g>
+        </svg>
+        <div class="caustic a"></div><div class="caustic b"></div>
+      </div>
+      <!-- 9 pace -->
+      <div class="tile t-extra" style="--i:8">
+        <svg viewBox="0 0 200 200" focusable="false" text-anchor="middle">
+          <text x="100" y="104" font-family="JetBrains Mono, monospace" font-weight="700" font-size="58" fill="#E9FBF4">1:45</text>
+          <text x="100" y="134" font-family="JetBrains Mono, monospace" font-size="14" fill="#C5D4E2">per 100m</text>
+          <path d="M72 152H128" stroke="#D0312D" stroke-width="4"/>
+        </svg>
+        <div class="caustic b"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rope" aria-hidden="true"></div>
+
+  <!-- TIMETABLE -->
+  <section class="board" id="timetable" data-component="section:day-glass-board" aria-labelledby="h-board">
+    <div class="wrap">
+      <div class="board-head">
+        <h2 id="h-board">Pick a day.</h2>
+        <p>Lanes run 06:30-21:00. Lessons use Lanes 5 and 6 on weekday mornings. Tap a block for its details.</p>
+      </div>
+
+      <div class="picker">
+        <div class="tabs-scroll">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Day of the week">
+            <button class="tab face" role="tab" id="tab-mon" data-day="mon" aria-selected="true" aria-controls="panel" aria-label="Monday"><span>Mon</span></button>
+            <button class="tab face" role="tab" id="tab-tue" data-day="tue" aria-selected="false" aria-controls="panel" aria-label="Tuesday" tabindex="-1"><span>Tue</span></button>
+            <button class="tab face" role="tab" id="tab-wed" data-day="wed" aria-selected="false" aria-controls="panel" aria-label="Wednesday" tabindex="-1"><span>Wed</span></button>
+            <button class="tab face" role="tab" id="tab-thu" data-day="thu" aria-selected="false" aria-controls="panel" aria-label="Thursday" tabindex="-1"><span>Thu</span></button>
+            <button class="tab face" role="tab" id="tab-fri" data-day="fri" aria-selected="false" aria-controls="panel" aria-label="Friday" tabindex="-1"><span>Fri</span></button>
+            <button class="tab face" role="tab" id="tab-sat" data-day="sat" aria-selected="false" aria-controls="panel" aria-label="Saturday" tabindex="-1"><span>Sat</span></button>
+            <button class="tab face" role="tab" id="tab-sun" data-day="sun" aria-selected="false" aria-controls="panel" aria-label="Sunday" tabindex="-1"><span>Sun</span></button>
+            <div class="pill" id="pill" aria-hidden="true"><div class="pill-lens" id="pill-lens"><div class="pill-copy" id="pill-copy"></div></div></div>
+          </div>
+        </div>
+        <p class="board-day" aria-hidden="true"><b id="board-day">Monday</b><span id="board-sub">Lanes 1 to 6, sauna, plunge</span></p>
+      </div>
+
+      <div class="table-wrap" id="panel" role="tabpanel" aria-labelledby="tab-mon" tabindex="-1">
+        <table class="tt no-anim" id="tt">
+          <caption class="sr-only">Lane timetable for the selected day, in half-hour blocks from 06:30 to 21:00</caption>
+          <thead id="tt-head"></thead>
+          <tbody id="tt-body"></tbody>
+        </table>
+        <noscript><p class="mono" style="padding:16px">The live timetable needs JavaScript. Lane swim runs 06:30-21:00 every day. Lanes 1 and 2 are fast, Lane 3 medium, Lane 4 slow. The sauna opens 17:00 on weekdays and 09:00 at weekends.</p></noscript>
+      </div>
+      <p class="scroll-hint">Scroll the table sideways for later hours.</p>
+      <div class="detail" id="detail" aria-live="polite"><span class="sw s-off" aria-hidden="true"></span><span id="detail-text">Tap a block for its details.</span></div>
+      <ul class="legend" aria-label="Key to block colours">
+        <li><span class="sw s-fast"></span>Fast swim</li>
+        <li><span class="sw s-medium"></span>Medium swim</li>
+        <li><span class="sw s-slow"></span>Slow swim</li>
+        <li><span class="sw s-family"></span>Family</li>
+        <li><span class="sw s-lessons"></span>Lessons</li>
+        <li><span class="sw s-club"></span>Club</li>
+        <li><span class="sw s-aqua"></span>Aqua fit, plunge</li>
+        <li><span class="sw s-women"></span>Women's hour</li>
+        <li><span class="sw s-quiet"></span>Quiet hour</li>
+        <li><span class="sw s-sauna"></span>Sauna</li>
+        <li><span class="sw s-closed"></span>Closed for cleaning</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LANE KEY -->
+  <section class="lanekey" id="lanes" data-component="section:lane-key" aria-labelledby="h-key">
+    <div class="wrap">
+      <h2 id="h-key">How to read it.</h2>
+      <div class="key">
+        <article class="key-col key-fast">
+          <svg viewBox="0 0 400 28" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><path d="M0 14H400" stroke="#fff" stroke-opacity=".6"/><path d="M8 14H400" stroke="#fff" stroke-width="14" stroke-dasharray="0 28"/><path d="M8 14H400" stroke="#0B2A4A" stroke-width="14" stroke-dasharray="0 28" stroke-dashoffset="-14"/></g></svg>
+          <div>
+            <p class="key-num">&lt;1:45</p>
+            <h3>Fast</h3>
+            <p>Fast: under 1:45 per 100m. Overtaking is expected.</p>
+          </div>
+        </article>
+        <article class="key-col key-medium">
+          <svg viewBox="0 0 400 28" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><path d="M0 14H400" stroke="#fff" stroke-opacity=".6"/><path d="M8 14H400" stroke="#fff" stroke-width="14" stroke-dasharray="0 28"/><path d="M8 14H400" stroke="#D0312D" stroke-width="14" stroke-dasharray="0 28" stroke-dashoffset="-14"/></g></svg>
+          <div>
+            <p class="key-num">1:45-2:30</p>
+            <h3>Medium</h3>
+            <p>Medium: 1:45 to 2:30. Pass at the wall.</p>
+          </div>
+        </article>
+        <article class="key-col key-slow">
+          <svg viewBox="0 0 400 28" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke-linecap="round"><path d="M0 14H400" stroke="#fff" stroke-opacity=".6"/><path d="M8 14H400" stroke="#fff" stroke-width="14" stroke-dasharray="0 28"/><path d="M8 14H400" stroke="#B8ECDC" stroke-width="14" stroke-dasharray="0 28" stroke-dashoffset="-14"/></g></svg>
+          <div>
+            <p class="key-num">&gt;2:30</p>
+            <h3>Slow</h3>
+            <p>Slow: over 2:30. Take your time, keep right.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="prices" id="prices" data-component="pricing:split-flap-board" aria-labelledby="h-prices">
+    <div class="wrap">
+      <div class="prices-head">
+        <h2 id="h-prices">What it costs.</h2>
+      </div>
+      <div class="pboard">
+        <table class="ptable">
+          <caption class="sr-only">Admission prices</caption>
+          <tbody>
+            <tr><th scope="row">Adult swim<small>Any lane swim session</small></th><td><span class="sr-only">£5.20</span><span class="digits" aria-hidden="true"><i class="dg">£</i><i class="dg">5</i><i class="dg pt">.</i><i class="dg">2</i><i class="dg">0</i></span></td></tr>
+            <tr><th scope="row">Concession<small>Over 60s, students and carers</small></th><td><span class="sr-only">£2.90</span><span class="digits" aria-hidden="true"><i class="dg">£</i><i class="dg">2</i><i class="dg pt">.</i><i class="dg">9</i><i class="dg">0</i></span></td></tr>
+            <tr><th scope="row">Under-16<small>Under 8s swim with an adult</small></th><td><span class="sr-only">£2.20</span><span class="digits" aria-hidden="true"><i class="dg">£</i><i class="dg">2</i><i class="dg pt">.</i><i class="dg">2</i><i class="dg">0</i></span></td></tr>
+            <tr><th scope="row">Sauna add-on<small>Per visit, 12 places</small></th><td><span class="sr-only">£3.50</span><span class="digits" aria-hidden="true"><i class="dg">£</i><i class="dg">3</i><i class="dg pt">.</i><i class="dg">5</i><i class="dg">0</i></span></td></tr>
+            <tr><th scope="row">10-swim card<small>Any lane swim session</small></th><td><span class="sr-only">£44.00</span><span class="digits" aria-hidden="true"><i class="dg">£</i><i class="dg">4</i><i class="dg">4</i><i class="dg pt">.</i><i class="dg">0</i><i class="dg">0</i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pnote">Pay at the desk or tap in with a card. No booking for lane swim.</p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit" data-component="section:street-plan" data-live-zone aria-labelledby="h-visit">
+    <div class="wrap visit-grid">
+      <figure class="plan">
+        <svg viewBox="0 0 500 400" role="img" aria-label="Street plan. Lido Nine sits on the south side of Harbour Road. The entrance, marked in red, faces the road, opposite the tram stop. The harbour lies to the north.">
+          <rect width="500" height="400" fill="#F7FAF9"/>
+          <rect width="500" height="90" fill="#1D5A8C"/>
+          <g fill="none" stroke="#E9FBF4" stroke-opacity=".5" stroke-width="1.5"><path d="M20 30Q40 24 60 30T100 30T140 30"/><path d="M200 56Q220 50 240 56T280 56T320 56"/><path d="M360 24Q380 18 400 24T440 24T480 24"/></g>
+          <text x="16" y="78" font-family="JetBrains Mono, monospace" font-size="11" fill="#E9FBF4" letter-spacing="1.5">HARBOUR</text>
+          <path d="M0 90H500" stroke="#0B2A4A" stroke-width="3"/>
+          <rect y="112" width="500" height="44" fill="#fff"/>
+          <path d="M0 112H500M0 156H500" stroke="#D5E0DE" stroke-width="2"/>
+          <path d="M0 134H500" stroke="#9CB0BF" stroke-width="2" stroke-dasharray="14 10"/>
+          <text x="318" y="129" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A647C">Harbour Road</text>
+          <rect x="330" y="156" width="30" height="244" fill="#fff"/><path d="M330 156V400M360 156V400" stroke="#D5E0DE" stroke-width="2"/>
+          <rect x="380" y="176" width="100" height="90" fill="#DCE6E4"/><rect x="380" y="282" width="100" height="100" fill="#DCE6E4"/>
+          <rect x="20" y="176" width="40" height="90" fill="#DCE6E4"/><rect x="20" y="282" width="210" height="100" fill="#DCE6E4"/><rect x="250" y="282" width="62" height="100" fill="#DCE6E4"/>
+          <rect x="30" y="100" width="60" height="0" fill="none"/>
+          <rect x="80" y="176" width="232" height="90" fill="#F7FAF9" stroke="#0B2A4A" stroke-width="3"/>
+          <rect x="94" y="190" width="150" height="62" fill="#9CC9DE" stroke="#0B2A4A" stroke-width="1.5"/>
+          <g stroke="#0B2A4A" stroke-width="1" stroke-opacity=".5"><path d="M94 200.3H244M94 210.7H244M94 221H244M94 231.3H244M94 241.7H244"/></g>
+          <text x="256" y="226" font-family="Familjen Grotesk, Arial, sans-serif" font-weight="700" font-size="18" fill="#0B2A4A">Lido Nine</text>
+          <rect x="132" y="171" width="28" height="9" fill="#D0312D"/>
+          <path d="M146 166V158M146 158l-5 6M146 158l5 6" stroke="#D0312D" stroke-width="2" fill="none"/>
+          <text x="168" y="170" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#A5231F">Entrance</text>
+          <circle cx="146" cy="104" r="0" fill="none"/>
+          <g><rect x="130" y="96" width="32" height="14" fill="#0B2A4A"/><text x="146" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#E9FBF4">TRAM</text></g>
+          <g transform="translate(450 190)" fill="none" stroke="#0B2A4A" stroke-width="2"><path d="M0 22V-14M0 -14l-6 10M0 -14l6 10"/></g>
+          <text x="450" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0B2A4A">N</text>
+        </svg>
+        <div class="water" aria-hidden="true"><div class="caustic a"></div><div class="caustic b"></div></div>
+      </figure>
+
+      <div class="visit-copy">
+        <h2 id="h-visit">Find the door.</h2>
+        <p>Entrance on Harbour Road, opposite the tram stop. Step-free from the street to the poolside. A hoist is at the shallow end. Quiet hour is Tuesday and Thursday 07:00-08:00: lights lowered, no whistles.</p>
+        <dl class="facts">
+          <div><dt>Entrance</dt><dd>9 Harbour Road, opposite the tram stop</dd></div>
+          <div><dt>Step-free</dt><dd>Street to poolside, lift to the sauna</dd></div>
+          <div><dt>Hoist</dt><dd>Shallow end, ask at the desk</dd></div>
+          <div><dt>Quiet hour</dt><dd>Tue and Thu, 07:00-08:00</dd></div>
+          <div><dt>Changing</dt><dd>Single-sex and family rooms, one accessible room with its own shower</dd></div>
+          <div><dt>Lockers</dt><dd>Pound coin or card tap, returned when you leave</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer on-navy" data-component="footer:big-nine" data-live-zone>
+  <div class="caustic a" aria-hidden="true"></div><div class="caustic b" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <svg class="big9" viewBox="0 0 200 250" aria-hidden="true" focusable="false"><text x="100" y="210" text-anchor="middle" font-family="Familjen Grotesk, Arial, sans-serif" font-weight="700" font-size="290" fill="none" stroke="#E9FBF4" stroke-width="2">9</text></svg>
+      <div class="foot-info">
+        <p class="foot-name">Lido Nine Public Baths<span>9 Harbour Road. Run by the city, for the city.</span></p>
+        <table class="hours">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Lane swim, Mon-Sun</th><td>06:30-21:00</td></tr>
+            <tr><th scope="row">Sauna, Mon-Fri</th><td>17:00-21:00</td></tr>
+            <tr><th scope="row">Sauna, Sat and Sun</th><td>09:00-21:00</td></tr>
+            <tr><th scope="row">Quiet hour, Tue and Thu</th><td>07:00-08:00</td></tr>
+          </tbody>
+        </table>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#timetable">Timetable</a><a href="#prices">Prices</a><a href="#visit">Visit</a><a href="#top">Back to top</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="rope" aria-hidden="true"></div>
+      <p>Open 06:30-21:00, Mon-Sun.</p>
+      <p>Timetable shown is a fictional demonstration.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

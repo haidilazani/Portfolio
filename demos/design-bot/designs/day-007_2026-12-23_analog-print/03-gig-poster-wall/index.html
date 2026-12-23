@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basement Hours | Live music under the laundromat</title>
+<meta name="description" content="Basement Hours is a 280-capacity room under a laundromat. Twelve shows this winter, pasted on the wall. Peel a poster to read the small print.">
+<meta name="theme-color" content="#EFE6D2">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Narrow:wght@500;700&family=Rubik+Mono+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Narrow:wght@500;700&family=Rubik+Mono+One&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to the wall</a>
+
+<!-- shared paper grain, referenced by every poster -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .07  0 0 0 0 .06  0 0 0 0 .05  2.2 0 0 0 -.9"/>
+  </filter>
+</svg>
+
+<header class="masthead" data-component="nav:newsprint-bar">
+  <div class="masthead__in">
+    <a class="wordmark" href="#top" aria-label="Basement Hours, back to the top">
+      <span class="wordmark__bh" aria-hidden="true">BH</span>
+      <span class="wordmark__full" aria-hidden="true">Basement Hours</span>
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a href="#wall">Wall</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#room">Room</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="btn btn--ink night-btn" type="button" data-open-drawer aria-controls="drawer" aria-expanded="false">
+      <span class="night-btn__long">My night (<span data-count>0</span>)</span>
+      <span class="night-btn__short" aria-hidden="true">Night <span data-count>0</span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wallscape">
+
+    <section class="hero" data-component="hero:title-slab" aria-labelledby="site-title">
+      <div class="hero__grid">
+        <div class="tile tile--title">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <span class="tape tape--tr" aria-hidden="true"></span>
+          <h1 class="mega" id="site-title" aria-label="Basement Hours">
+            <span class="mega__line" data-text="BASEMENT" aria-hidden="true">BASEMENT</span>
+            <span class="mega__line" data-text="HOURS" aria-hidden="true">HOURS</span>
+          </h1>
+          <p class="tile__sub">Live music under the laundromat. 280 standing, doors 7:30, last song by 11.</p>
+        </div>
+        <div class="tile tile--sticker">
+          <span class="peel-demo" aria-hidden="true"></span>
+          <p class="sticker__head">Hover a poster to peel it.</p>
+          <p class="sticker__body">The blue underneath is the small print.</p>
+          <p class="sticker__meta">On a touch screen, tap. On a keyboard, Tab to a poster and press Enter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wall" id="wall" data-component="gallery:poster-wall" aria-labelledby="wall-title">
+      <div class="wall__wrap">
+        <h2 class="wall__title" id="wall-title">On the wall this winter</h2>
+        <div class="wall__cols" id="wall-cols">
+          <noscript><p class="noscript">The posters need JavaScript. Every show is listed in the calendar below.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="cal" id="calendar" data-component="timeline:calendar-band" aria-labelledby="cal-title">
+    <div class="cal__in">
+      <h2 id="cal-title">Everything, in plain type</h2>
+      <p class="cal__lede">Every show on the wall, January and February 2027. Paste any row to My night.</p>
+      <table class="shows" role="table">
+        <caption class="sr-only">Basement Hours shows, January and February 2027</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Date</th>
+            <th role="columnheader" scope="col">Act</th>
+            <th role="columnheader" scope="col">Doors</th>
+            <th role="columnheader" scope="col">Price</th>
+            <th role="columnheader" scope="col">State</th>
+            <th role="columnheader" scope="col"><span class="sr-only">My night</span></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row" data-show="marl-hound">
+            <td role="cell" class="c-date">Fri 8 Jan</td>
+            <td role="cell" class="c-act"><strong>Marl Hound</strong><span>with Pale Tenant</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£12</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="marl-hound" aria-pressed="false" aria-label="Paste to my night: Marl Hound">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="soft-reverts">
+            <td role="cell" class="c-date">Sat 9 Jan</td>
+            <td role="cell" class="c-act"><strong>The Soft Reverts</strong><span>with Wet Cement</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£10</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="soft-reverts" aria-pressed="false" aria-label="Paste to my night: The Soft Reverts">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="dolores-ampersand">
+            <td role="cell" class="c-date">Thu 14 Jan</td>
+            <td role="cell" class="c-act"><strong>Dolores Ampersand</strong><span>solo, seated floor</span></td>
+            <td role="cell" class="c-doors">8:00</td>
+            <td role="cell" class="c-price">£14</td>
+            <td role="cell" class="c-state">Seated</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="dolores-ampersand" aria-pressed="false" aria-label="Paste to my night: Dolores Ampersand">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="kiln-choir">
+            <td role="cell" class="c-date">Fri 15 Jan</td>
+            <td role="cell" class="c-act"><strong>Kiln Choir</strong><span>with Aisle 9</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£12</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="kiln-choir" aria-pressed="false" aria-label="Paste to my night: Kiln Choir">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="tooth-and-nail">
+            <td role="cell" class="c-date">Sat 16 Jan</td>
+            <td role="cell" class="c-act"><strong>Tooth &amp; Nail Orchestra</strong><span>sold out, stand-by list</span></td>
+            <td role="cell" class="c-doors">7:00</td>
+            <td role="cell" class="c-price">£16</td>
+            <td role="cell" class="c-state">Stand-by</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="tooth-and-nail" aria-pressed="false" aria-label="Paste to my night: Tooth and Nail Orchestra">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="sister-static">
+            <td role="cell" class="c-date">Fri 22 Jan</td>
+            <td role="cell" class="c-act"><strong>Sister Static</strong><span>with Low Tide Mitch</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£11</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="sister-static" aria-pressed="false" aria-label="Paste to my night: Sister Static">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="cardamom-riot">
+            <td role="cell" class="c-date">Sat 23 Jan</td>
+            <td role="cell" class="c-act"><strong>Cardamom Riot</strong><span>with DJ Parcel</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£13</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="cardamom-riot" aria-pressed="false" aria-label="Paste to my night: Cardamom Riot">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="hollow-sundays">
+            <td role="cell" class="c-date">Fri 29 Jan</td>
+            <td role="cell" class="c-act"><strong>Hollow Sundays</strong><span>free for under 18s</span></td>
+            <td role="cell" class="c-doors">8:00</td>
+            <td role="cell" class="c-price">£9</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="hollow-sundays" aria-pressed="false" aria-label="Paste to my night: Hollow Sundays">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="night-bus-revival">
+            <td role="cell" class="c-date">Sat 30 Jan</td>
+            <td role="cell" class="c-act"><strong>Night Bus Revival</strong><span>with The Mondays Off</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£12</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="night-bus-revival" aria-pressed="false" aria-label="Paste to my night: Night Bus Revival">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="velcro-saints">
+            <td role="cell" class="c-date">Fri 5 Feb</td>
+            <td role="cell" class="c-act"><strong>Velcro Saints</strong><span>with Paper Moth</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£10</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="velcro-saints" aria-pressed="false" aria-label="Paste to my night: Velcro Saints">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="big-amp">
+            <td role="cell" class="c-date">Sat 6 Feb</td>
+            <td role="cell" class="c-act"><strong>Big Amp Little Room</strong><span>three bands, one bill</span></td>
+            <td role="cell" class="c-doors">7:00</td>
+            <td role="cell" class="c-price">£15</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="big-amp" aria-pressed="false" aria-label="Paste to my night: Big Amp Little Room">Paste</button></td>
+          </tr>
+          <tr role="row" data-show="ghost-of-a-chance">
+            <td role="cell" class="c-date">Fri 12 Feb</td>
+            <td role="cell" class="c-act"><strong>Ghost of a Chance</strong><span>album launch</span></td>
+            <td role="cell" class="c-doors">7:30</td>
+            <td role="cell" class="c-price">£12</td>
+            <td role="cell" class="c-state">On sale</td>
+            <td role="cell" class="c-paste"><button class="btn btn--row js-paste" type="button" data-show="ghost-of-a-chance" aria-pressed="false" aria-label="Paste to my night: Ghost of a Chance">Paste</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="room" id="room" data-component="section:room-plan" aria-labelledby="room-title">
+    <div class="room__in">
+      <h2 id="room-title">280 standing. A low stage, a long bar and a ceiling you can touch.</h2>
+      <div class="room__panel">
+        <dl class="specs">
+          <div class="spec"><dt>Capacity</dt><dd>280<small>standing, no seats</small></dd></div>
+          <div class="spec"><dt>Bar</dt><dd>6 pm<small>doors at 7:30</small></dd></div>
+          <div class="spec"><dt>Entrance</dt><dd>Step-free<small>on Delancey Alley</small></dd></div>
+          <div class="spec"><dt>Cloakroom</dt><dd>£2<small>coats and bags</small></dd></div>
+        </dl>
+        <figure class="plan">
+          <svg viewBox="0 0 360 270" role="img" aria-label="Floor plan. The stage is against the north wall, the bar runs down the east wall, the sound booth sits at the back, and the step-free entrance is on the south wall.">
+            <defs>
+              <pattern id="plan-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="8" fill="#E8441C"/></pattern>
+            </defs>
+            <rect x="10" y="10" width="340" height="240" fill="none" stroke="#E8441C" stroke-width="3"/>
+            <rect x="60" y="10" width="200" height="56" fill="url(#plan-hatch)" stroke="#E8441C" stroke-width="3"/>
+            <text x="160" y="44" text-anchor="middle" font-family="Rubik Mono One, sans-serif" font-size="13" fill="#EFE6D2" letter-spacing="1.5">STAGE</text>
+            <rect x="318" y="86" width="32" height="130" fill="none" stroke="#E8441C" stroke-width="3"/>
+            <path d="M334 100v102" stroke="#E8441C" stroke-width="2" stroke-dasharray="3 6"/>
+            <text x="300" y="152" text-anchor="end" font-family="Rubik Mono One, sans-serif" font-size="13" fill="#EFE6D2" letter-spacing="1.5">BAR</text>
+            <rect x="130" y="188" width="70" height="38" fill="none" stroke="#E8441C" stroke-width="3"/>
+            <text x="165" y="211" text-anchor="middle" font-family="Archivo Narrow, sans-serif" font-weight="700" font-size="13" fill="#EFE6D2" letter-spacing="1">SOUND BOOTH</text>
+            <rect x="22" y="196" width="46" height="42" fill="none" stroke="#E8441C" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="45" y="221" text-anchor="middle" font-family="Archivo Narrow, sans-serif" font-weight="700" font-size="12" fill="#EFE6D2">COATS</text>
+            <path d="M250 250h-56" stroke="#14204A" stroke-width="6"/>
+            <path d="M222 232v-14m0 0l-6 7m6-7l6 7" stroke="#EFE6D2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="248" y="244" text-anchor="end" font-family="Archivo Narrow, sans-serif" font-weight="700" font-size="12" fill="#EFE6D2" letter-spacing="1">STEP-FREE ENTRANCE</text>
+            <circle cx="150" cy="120" r="40" fill="none" stroke="#E8441C" stroke-width="2" stroke-dasharray="2 7"/>
+            <text x="150" y="124" text-anchor="middle" font-family="Archivo Narrow, sans-serif" font-weight="700" font-size="12" fill="#EFE6D2" letter-spacing="1">FLOOR</text>
+          </svg>
+        </figure>
+        <div class="how">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <h3>How tickets work</h3>
+          <ol>
+            <li>Paste what you want.</li>
+            <li>Open the drawer, pick how many.</li>
+            <li>Pay once; tickets sit on your phone and your door list.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-component="footer:see-you-downstairs">
+  <span class="trim trim--tl" aria-hidden="true"></span>
+  <span class="trim trim--tr" aria-hidden="true"></span>
+  <span class="trim trim--bl" aria-hidden="true"></span>
+  <span class="trim trim--br" aria-hidden="true"></span>
+  <div class="foot__in">
+    <p class="foot__big" aria-label="See you downstairs">
+      <span aria-hidden="true">SEE YOU</span>
+      <span aria-hidden="true">DOWNSTAIRS</span>
+    </p>
+    <div class="foot__grid">
+      <div class="foot__col" id="visit">
+        <h2 class="foot__h">Visit</h2>
+        <p>14 Delancey Alley, under Suds &amp; Co.<br>Bar 6 pm, doors 7:30.</p>
+        <p>Step-free entrance from the alley. Cloakroom £2.</p>
+      </div>
+      <form class="foot__col join" id="join" novalidate>
+        <h2 class="foot__h"><label for="join-email">Mailing list</label></h2>
+        <p class="join__help" id="join-help">New shows, first. One email when the wall changes.</p>
+        <div class="join__row">
+          <input id="join-email" name="email" type="email" autocomplete="email" required aria-describedby="join-help join-msg">
+          <button class="btn btn--ink" type="submit">Join</button>
+        </div>
+        <p class="join__msg" id="join-msg" role="status"></p>
+      </form>
+      <div class="foot__col foot__print">
+        <p>Printed on the premises.<br>Two inks, one black.</p>
+        <p class="foot__nav"><a href="#wall">Wall</a> <a href="#calendar">Calendar</a> <a href="#room">Room</a> <a href="#top">Top</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- My night strip -->
+<aside class="strip" aria-label="My night" data-component="section:my-night-strip">
+  <details class="menu" id="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Sections">
+      <a href="#wall">Wall</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#room">Room</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </details>
+  <div class="strip__body">
+    <p class="strip__label">My night <span class="strip__count" data-count>0</span></p>
+    <ul class="stubs" id="stubs" aria-label="Pasted shows"></ul>
+    <p class="strip__empty" id="strip-empty">Nothing pasted yet. Peel a poster and stick it here.</p>
+  </div>
+  <button class="btn btn--paper strip__open" type="button" data-open-drawer aria-controls="drawer" aria-expanded="false">
+    <span class="long">Open ticket drawer</span><span class="short" aria-hidden="true">Open</span>
+  </button>
+</aside>
+
+<!-- Ticket drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" inert data-component="section:ticket-drawer">
+  <div class="drawer__head">
+    <h2 id="drawer-title">Your night</h2>
+    <button class="btn btn--paper drawer__close" type="button" id="drawer-close">Close</button>
+  </div>
+  <div class="drawer__scroll">
+    <p class="drawer__empty" id="drawer-empty">Nothing pasted yet. Peel a poster and stick it here.</p>
+    <ul class="lines" id="lines"></ul>
+  </div>
+  <div class="drawer__foot">
+    <p class="total"><span>Total, no booking fee</span><strong id="total">£0</strong></p>
+    <button class="btn btn--ink btn--wide" type="button" id="get-tickets" disabled>Get tickets</button>
+    <button class="textbtn" type="button" id="clear-all" disabled>Clear the wall</button>
+    <p class="drawer__note" id="drawer-note" role="status"></p>
+  </div>
+</div>
+
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>

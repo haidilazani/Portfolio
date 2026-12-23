@@ -1,0 +1,18 @@
+{
+  "name": "Bleed and Fix",
+  "client": "Ninefold Dyeworks",
+  "concept": "An undyed linen page where nine plant-dye strips wick colour from your touch, then fix for the visit and build your own sample book.",
+  "palette": ["#EFE8DA", "#2A2118", "#A5473F", "#2F4262"],
+  "fonts": ["Spectral", "Hanken Grotesk"],
+  "tags": ["plant dye", "linen", "editorial", "interactive", "organic"],
+  "techniques": [
+    "Per-strip inline SVG mask with anisotropic feTurbulence and feDisplacementMap for a wicking dye edge",
+    "Web Animations API wash that resumes from its current scale and commits its style",
+    "Multiply-blended dye layers over a data-URI linen weave tile",
+    "Tidemark ring that pools at the wash edge and settles",
+    "sessionStorage memory of fixed baths, driving the tally, the overdye green and the sample-book swatches",
+    "Touch two-step (bleed, then fix), keyboard focus bleed, reduced-motion and frame-time lite fallbacks",
+    "CSS mask zigzag cut edge on recipe cards, clip-path deckle strips",
+    "SVG stroke-dash thread drawn on entry with IntersectionObserver"
+  ]
+}

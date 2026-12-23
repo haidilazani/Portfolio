@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soffiato Glassworks | Blown glass vessels and lighting, made to commission</title>
+<meta name="description" content="Soffiato Glassworks is a studio of glassblowers making vessels and lighting to commission. Seven pieces, one furnace.">
+<meta name="theme-color" content="#0D0907">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Gloock&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared glass gradients and filter slot (filled by js/main.js) -->
+<svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs id="glass-defs">
+    <linearGradient id="g-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".24"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".42"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="nav" data-component="nav:furnace-bar">
+  <a class="wordmark" href="#top" aria-label="Soffiato, back to the start">Soffiato</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#gallery">Gallery</a>
+    <a href="#process">Process</a>
+    <a class="nav-cta" href="#commission">Commission a piece</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <ul>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#commission">Commission a piece</a></li>
+  </ul>
+  <p>Furnace lit Tue to Sat from 6:00.<br>hello@soffiato.example</p>
+</div>
+
+<main id="main" tabindex="-1">
+  <div id="top"></div>
+  <section class="gallery" id="gallery" aria-label="Gallery of seven vessels" data-component="scene:vessel-lens-gallery">
+    <div class="pin">
+      <div class="track" tabindex="0" role="group" aria-label="Seven vessels, scroll sideways">
+
+        <!-- 1. Notte (hero) -->
+        <article class="panel panel--hero p-notte" data-name="notte" data-stage="2" data-temp="510" data-component="hero:ghost-word-carafe">
+          <div class="scene">
+            <div class="art">
+              <p class="word" aria-hidden="true">SOFFIATO</p>
+              <figure class="vessel" aria-hidden="true">
+                <svg class="vessel-body" viewBox="0 0 400 560" focusable="false">
+                  <defs>
+                    <path id="s-notte" class="sil" d="M168 18 H232 C236 18 238 22 236 28 L232 40 C228 90 232 130 262 175 C310 235 346 300 346 380 C346 470 296 540 200 542 C104 540 54 470 54 380 C54 300 90 235 138 175 C168 130 172 90 168 40 L164 28 C162 22 164 18 168 18 Z"/>
+                    <clipPath id="c-notte"><use href="#s-notte"/></clipPath>
+                  </defs>
+                  <use href="#s-notte" class="g-tint"/>
+                  <use href="#s-notte" class="g-sheen"/>
+                  <use href="#s-notte" class="g-edge" clip-path="url(#c-notte)"/>
+                  <use href="#s-notte" class="g-rim"/>
+                  <path class="g-spec" d="M96 300 C84 340 84 385 94 425"/>
+                </svg>
+              </figure>
+            </div>
+            <div class="hero-text">
+              <h1>Soffiato</h1>
+              <p class="lede">Glass blown to order, from a furnace that never quite cools.</p>
+              <p class="hint"><span class="hint-text">Scroll sideways</span> <span aria-hidden="true">&rarr;</span></p>
+            </div>
+          </div>
+          <div class="caption">
+            <div><h2 class="cap-name">Notte</h2><p class="label cap-kind">Carafe, cobalt</p></div>
+            <p class="cap-text">H 34 cm. Blown in one gather, then cased in clear. Edition of 12.</p>
+            <a class="enquire" href="#commission" data-piece="Notte">Enquire about Notte</a>
+          </div>
+        </article>
+
+        <!-- 2. Amber -->
+        <article class="panel p-amber" data-name="amber" data-stage="0" data-temp="1150">
+          <div class="scene">
+            <div class="art">
+              <p class="word" aria-hidden="true">AMBER</p>
+              <figure class="vessel" aria-hidden="true">
+                <svg class="vessel-body" viewBox="0 0 400 560" focusable="false">
+                  <defs>
+                    <path id="s-amber" class="sil" d="M180 34 H220 L224 82 C300 112 372 200 372 330 C372 450 300 540 200 540 C100 540 28 450 28 330 C28 200 100 112 176 82 Z"/>
+                    <clipPath id="c-amber"><use href="#s-amber"/></clipPath>
+                  </defs>
+                  <path class="cord" d="M200 0 V34"/>
+                  <use href="#s-amber" class="g-tint"/>
+                  <use href="#s-amber" class="g-sheen"/>
+                  <use href="#s-amber" class="g-edge" clip-path="url(#c-amber)"/>
+                  <use href="#s-amber" class="g-rim"/>
+                  <path class="g-spec" d="M80 250 C60 300 56 350 64 400"/>
+                </svg>
+              </figure>
+            </div>
+          </div>
+          <div class="caption">
+            <div><h2 class="cap-name">Amber</h2><p class="label cap-kind">Pendant lamp</p></div>
+            <p class="cap-text">&Oslash; 28 cm. Iron and copper oxide give the colour. Dimmable, 2700 K.</p>
+            <a class="enquire" href="#commission" data-piece="Amber">Enquire about Amber</a>
+          </div>
+        </article>
+
+        <!-- 3. Tide -->
+        <article class="panel p-tide" data-name="tide" data-stage="1" data-temp="1020">
+          <div class="scene">
+            <div class="art">
+              <p class="word" aria-hidden="true">TIDE</p>
+              <figure class="vessel" aria-hidden="true">
+                <svg class="vessel-body" viewBox="0 0 400 560" focusable="false">
+                  <defs>
+                    <path id="s-tide" class="sil" d="M10 170 C10 170 20 160 40 160 H360 C380 160 390 170 390 170 C390 300 310 390 222 400 L222 480 C222 490 240 495 300 505 C330 510 330 540 300 542 H100 C70 540 70 510 100 505 C160 495 178 490 178 480 L178 400 C90 390 10 300 10 170 Z"/>
+                    <clipPath id="c-tide"><use href="#s-tide"/></clipPath>
+                  </defs>
+                  <use href="#s-tide" class="g-tint"/>
+                  <use href="#s-tide" class="g-sheen"/>
+                  <use href="#s-tide" class="g-edge" clip-path="url(#c-tide)"/>
+                  <use href="#s-tide" class="g-rim"/>
+                  <path class="g-spec" d="M40 192 C48 250 80 310 130 345"/>
+                </svg>
+              </figure>
+            </div>
+          </div>
+          <div class="caption">
+            <div><h2 class="cap-name">Tide</h2><p class="label cap-kind">Footed bowl</p></div>
+            <p class="cap-text">&Oslash; 40 cm. The rim is pulled while the glass is still moving.</p>
+            <a class="enquire" href="#commission" data-piece="Tide">Enquire about Tide</a>
+          </div>
+        </article>
+
+        <!-- 4. Smoke -->
+        <article class="panel p-smoke" data-name="smoke" data-stage="3" data-temp="20">
+          <div class="scene">
+            <div class="art">
+              <p class="word" aria-hidden="true">SMOKE</p>
+              <figure class="vessel" aria-hidden="true">
+                <svg class="vessel-body" viewBox="0 0 400 560" focusable="false">
+                  <defs>
+                    <path id="s-smoke" class="sil" d="M170 24 H230 L226 190 L350 290 C372 310 374 330 374 360 V470 C374 510 350 540 310 540 H90 C50 540 26 510 26 470 V360 C26 330 28 310 50 290 L174 190 Z"/>
+                    <clipPath id="c-smoke"><use href="#s-smoke"/></clipPath>
+                  </defs>
+                  <use href="#s-smoke" class="g-tint"/>
+                  <use href="#s-smoke" class="g-sheen"/>
+                  <use href="#s-smoke" class="g-edge" clip-path="url(#c-smoke)"/>
+                  <use href="#s-smoke" class="g-rim"/>
+                  <path class="g-spec" d="M62 340 V450"/>
+                </svg>
+              </figure>
+            </div>
+          </div>
+          <div class="caption">
+            <div><h2 class="cap-name">Smoke</h2><p class="label cap-kind">Decanter</p></div>
+            <p class="cap-text">H 29 cm. Selenium grey, fire-polished neck.</p>
+            <a class="enquire" href="#commission" data-piece="Smoke">Enquire about Smoke</a>
+          </div>
+        </article>
+
+        <!-- 5. Cinder -->
+        <article class="panel p-cinder" data-name="cinder" data-stage="2" data-temp="480">
+          <div class="scene">
+            <div class="art">
+              <p class="word" aria-hidden="true">CINDER</p>
+              <figure class="vessel" aria-hidden="true">
+                <svg class="vessel-body" viewBox="0 0 400 560" focusable="false">
+                  <defs>
+                    <path id="s-cinder" class="sil" d="M40 170 C45.5 196 62 228.5 62 261 C62 287 51 300 40 300 C29 300 18 287 18 261 C18 228.5 34.5 196 40 170 Z M100 250 C106.5 290 126 340 126 390 C126 430 113 450 100 450 C87 450 74 430 74 390 C74 340 93.5 290 100 250 Z M150 110 C156 140 174 177.5 174 215 C174 245 162 260 150 260 C138 260 126 245 126 215 C126 177.5 144 140 150 110 Z M200 330 C207 372 228 424.5 228 477 C228 519 214 540 200 540 C186 540 172 519 172 477 C172 424.5 193 372 200 330 Z M250 90 C256 124 274 166.5 274 209 C274 243 262 260 250 260 C238 260 226 243 226 209 C226 166.5 244 124 250 90 Z M300 240 C306.5 284 326 339 326 394 C326 438 313 460 300 460 C287 460 274 438 274 394 C274 339 293.5 284 300 240 Z M360 190 C365.5 218 382 253 382 288 C382 316 371 330 360 330 C349 330 338 316 338 288 C338 253 354.5 218 360 190 Z"/>
+                    <clipPath id="c-cinder"><use href="#s-cinder"/></clipPath>
+                  </defs>
+                  <path class="cord" d="M16 14 H384 M40 14 V170 M100 14 V250 M150 14 V110 M200 14 V330 M250 14 V90 M300 14 V240 M360 14 V190"/>
+                  <use href="#s-cinder" class="g-tint"/>
+                  <use href="#s-cinder" class="g-sheen"/>
+                  <use href="#s-cinder" class="g-edge" clip-path="url(#c-cinder)"/>
+                  <use href="#s-cinder" class="g-rim"/>
+                  <path class="g-spec" d="M194 380 C190 420 190 460 196 495 M240 130 C238 160 240 190 246 215"/>
+                </svg>
+              </figure>
+            </div>
+          </div>
+          <div class="caption">
+            <div><h2 class="cap-name">Cinder</h2><p class="label cap-kind">Chandelier cluster</p></div>
+            <p class="cap-text">Seven pieces, hand-hung. Made to fit your stairwell.</p>
+            <a class="enquire" href="#commission" data-piece="Cinder">Enquire about Cinder</a>
+          </div>
+        </article>
+
+        <!-- 6. Lume -->
+        <article class="panel p-lume" data-name="lume" data-stage="1" data-temp="980">
+          <div class="scene">
+            <div class="art">
+              <p class="word" aria-hidden="true">LUME</p>
+              <figure class="vessel" aria-hidden="true">
+                <svg class="vessel-body" viewBox="0 0 400 560" focusable="false">
+                  <defs>
+                    <path id="s-lume" class="sil" d="M110 40 H290 L320 190 C320 200 300 210 280 214 C340 260 372 330 372 410 C372 490 310 540 200 540 C90 540 28 490 28 410 C28 330 60 260 120 214 C100 210 80 200 80 190 Z"/>
+                    <clipPath id="c-lume"><use href="#s-lume"/></clipPath>
+                  </defs>
+                  <use href="#s-lume" class="g-tint"/>
+                  <use href="#s-lume" class="g-sheen"/>
+                  <use href="#s-lume" class="g-edge" clip-path="url(#c-lume)"/>
+                  <use href="#s-lume" class="g-rim"/>
+                  <path class="g-spec" d="M62 340 C54 385 60 435 84 475"/>
+                </svg>
+              </figure>
+            </div>
+          </div>
+          <div class="caption">
+            <div><h2 class="cap-name">Lume</h2><p class="label cap-kind">Table lamp</p></div>
+            <p class="cap-text">H 46 cm. Opal inside, clear outside.</p>
+            <a class="enquire" href="#commission" data-piece="Lume">Enquire about Lume</a>
+          </div>
+        </article>
+
+        <!-- 7. Ring -->
+        <article class="panel p-ring" data-name="ring" data-stage="3" data-temp="20">
+          <div class="scene">
+            <div class="art">
+              <p class="word" aria-hidden="true">RING</p>
+              <figure class="vessel" aria-hidden="true">
+                <svg class="vessel-body" viewBox="0 0 400 560" focusable="false">
+                  <defs>
+                    <path id="s-ring" class="sil" data-evenodd d="M0 280 A200 200 0 1 0 400 280 A200 200 0 1 0 0 280 Z M50 280 A150 150 0 1 1 350 280 A150 150 0 1 1 50 280 Z"/>
+                    <clipPath id="c-ring"><use href="#s-ring" clip-rule="evenodd"/></clipPath>
+                  </defs>
+                  <use href="#s-ring" class="g-tint"/>
+                  <use href="#s-ring" class="g-sheen"/>
+                  <use href="#s-ring" class="g-edge" clip-path="url(#c-ring)"/>
+                  <use href="#s-ring" class="g-rim"/>
+                  <path class="g-spec" d="M30 235 C45 165 100 105 170 88"/>
+                </svg>
+              </figure>
+            </div>
+          </div>
+          <div class="caption">
+            <div><h2 class="cap-name">Ring</h2><p class="label cap-kind">Mirror frame</p></div>
+            <p class="cap-text">&Oslash; 80 cm. A single blown torus, cut and ground flat.</p>
+            <a class="enquire" href="#commission" data-piece="Ring">Enquire about Ring</a>
+          </div>
+        </article>
+      </div>
+
+      <aside class="timeline" aria-label="Process timeline" data-component="section:kiln-timeline">
+        <span class="tl-fill" aria-hidden="true"></span>
+        <ol class="tl-stops">
+          <li class="tl-stop" data-i="0"><span class="tl-dot"></span><span class="tl-num">01</span><span class="tl-name">Gather</span></li>
+          <li class="tl-stop" data-i="1"><span class="tl-dot"></span><span class="tl-num">02</span><span class="tl-name">Blow</span></li>
+          <li class="tl-stop" data-i="2"><span class="tl-dot"></span><span class="tl-num">03</span><span class="tl-name">Anneal</span></li>
+          <li class="tl-stop" data-i="3"><span class="tl-dot"></span><span class="tl-num">04</span><span class="tl-name">Cold-work</span></li>
+        </ol>
+        <div class="tl-read">
+          <p aria-live="off" class="tl-read-text"><span class="tl-piece">Notte</span> <span class="tl-temp">510 &deg;C</span></p>
+          <div class="tl-nav">
+            <button class="tl-btn" type="button" data-dir="-1" aria-label="Previous piece">&larr;</button>
+            <button class="tl-btn" type="button" data-dir="1" aria-label="Next piece">&rarr;</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-h" data-component="section:four-rooms">
+    <h2 id="process-h">Four rooms, one day, six weeks.</h2>
+    <ol class="rooms">
+      <li class="room">
+        <span class="room-n" aria-hidden="true">01</span>
+        <h3>Gather</h3>
+        <p>A pipe goes into the furnace at 1,150 &deg;C and comes out with a honey-thick blob.</p>
+        <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false">
+          <path d="M8 98 L128 48"/><path d="M12 106 L132 56"/>
+          <path d="M128 48 C140 28 176 32 182 54 C186 72 160 84 138 62 Z"/>
+          <path d="M160 82 C158 92 160 98 162 102"/>
+        </svg>
+      </li>
+      <li class="room">
+        <span class="room-n" aria-hidden="true">02</span>
+        <h3>Blow</h3>
+        <p>Two people, one breath. The shape is decided in under three minutes.</p>
+        <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false">
+          <path d="M6 54 H84"/><path d="M6 62 H84"/>
+          <path d="M84 52 C90 20 168 12 184 52 C196 84 150 104 112 90 C92 82 86 68 84 62"/>
+          <path d="M122 40 C132 34 148 34 156 42"/>
+          <path d="M18 40 H40 M22 32 H48 M18 76 H40" stroke-dasharray="2 5"/>
+        </svg>
+      </li>
+      <li class="room">
+        <span class="room-n" aria-hidden="true">03</span>
+        <h3>Anneal</h3>
+        <p>The piece cools in the lehr for 14 to 48 hours. Skip it and the glass cracks.</p>
+        <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false">
+          <rect x="22" y="38" width="156" height="62"/>
+          <path d="M22 64 H178"/>
+          <path d="M92 94 C90 80 96 72 100 64 C104 72 110 80 108 94 Z"/>
+          <path d="M44 28 q6 -10 12 0 t12 0 M92 24 q6 -10 12 0 t12 0 M140 28 q6 -10 12 0 t12 0"/>
+        </svg>
+      </li>
+      <li class="room">
+        <span class="room-n" aria-hidden="true">04</span>
+        <h3>Cold-work</h3>
+        <p>We grind, polish and sign. Then we photograph it, then we pack it.</p>
+        <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false">
+          <circle cx="132" cy="62" r="34"/><circle cx="132" cy="62" r="6"/>
+          <path d="M116 50 C120 38 144 38 148 50 C152 62 144 76 132 76 C120 76 112 62 116 50 Z"/>
+          <path d="M10 98 L84 36"/><path d="M18 104 L92 42"/>
+        </svg>
+      </li>
+    </ol>
+  </section>
+
+  <section class="commission" id="commission" aria-labelledby="commission-h" data-component="form:commission-brief">
+    <div>
+      <h2 id="commission-h">Bring us a room, a table, a light that is missing.</h2>
+      <p class="lead">Tell us the space, the size and the date. We reply within two working days with a sketch and a price.</p>
+    </div>
+    <form class="brief" novalidate>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+        <p class="err" id="e-name">Add your name so we know who to write to.</p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+        <p class="err" id="e-email">Add an email address we can reply to.</p>
+      </div>
+      <div class="field">
+        <label for="f-for">What is it for</label>
+        <select id="f-for" name="for" required aria-describedby="e-for">
+          <option value="">Choose one</option>
+          <option>Table</option>
+          <option>Light</option>
+          <option>Vase</option>
+          <option>Architectural</option>
+        </select>
+        <p class="err" id="e-for">Choose what the piece is for.</p>
+      </div>
+      <div class="field">
+        <label for="f-piece">A piece you like</label>
+        <input id="f-piece" name="piece" type="text" aria-describedby="h-piece">
+        <p class="help" id="h-piece">Optional. Notte, Amber, or none yet.</p>
+      </div>
+      <div class="field">
+        <label for="f-size">Rough size</label>
+        <input id="f-size" name="size" type="text" aria-describedby="h-size">
+        <p class="help" id="h-size">For example, 60 cm across.</p>
+      </div>
+      <div class="field">
+        <label for="f-date">Deadline</label>
+        <input id="f-date" name="deadline" type="text" aria-describedby="h-date">
+        <p class="help" id="h-date">For example, before March.</p>
+      </div>
+      <button class="submit" type="submit">Send the brief</button>
+      <p class="sent" role="status" tabindex="-1">Received. We will write back by Thursday.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot" data-component="footer:cropped-outline">
+  <div class="foot-row">
+    <p>Soffiato Glassworks<br>Unit 4, Brickfield Yard</p>
+    <p>Furnace lit Tue to Sat from 6:00.</p>
+    <p><a href="mailto:hello@soffiato.example">hello@soffiato.example</a></p>
+    <p class="copy">&copy; 2026 Soffiato Glassworks</p>
+  </div>
+  <p class="foot-word" aria-hidden="true">Soffiato</p>
+</footer>
+
+<script src="js/glass.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "The Loupe Sheet",
+  "client": "Halden & Orre Opticians",
+  "concept": "A printed specimen sheet of five frames, with one real glass loupe you drag to magnify the page and read its hidden micro-engraving.",
+  "palette": ["#EFE8DA", "#1D1D1B", "#B5651D", "#E3DAC8"],
+  "fonts": ["Young Serif", "Geist", "Geist Mono"],
+  "tags": ["editorial", "specimen sheet", "magnifier", "optician", "bone paper", "hairlines"],
+  "techniques": [
+    "Cloned-layer magnifier: a fixed circular lens holds a scaled clone of the page, moved by transforms only",
+    "Hidden micro-engraving layer revealed only inside the clone",
+    "Static SVG displacement map for a barrel bend, with a chromatic fringe and specular rim in CSS",
+    "Snap to frame spec with spring easing, live-region readout, keyboard and jump-button control",
+    "SVG feTurbulence tortoiseshell texture drawn once and reused",
+    "CSS scroll-driven reveals behind @supports, with full reduced-motion and reduced-transparency fallbacks"
+  ]
+}

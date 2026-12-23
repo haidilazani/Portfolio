@@ -205,6 +205,10 @@ function viewer(p, { large = false } = {}) {
     });
     ["wheel", "touchstart", "pointerdown"].forEach((ev) => sc.addEventListener(ev, stopTour, { passive: true }));
   }
+  if (p.demo) {
+    fig.classList.add("viewer--live");
+    (phone ? $(".phone", fig) : fig).append(tryLink(p, "btn viewer__try", "Try it live"));
+  }
   if (!large) {
     sc.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && tag.show(still ? "View ⤢" : "Scroll ↕"));
     sc.addEventListener("pointerleave", () => tag.hide());
@@ -212,6 +216,53 @@ function viewer(p, { large = false } = {}) {
     if (still) sc.addEventListener("click", () => openLightbox(p));
   }
   return fig;
+}
+
+/* ── live demos ─────────────────────────────────────────────────────────── */
+// a plain link to the demo page; on a wide screen it opens over the portfolio instead
+function tryLink(p, cls, label) {
+  const a = document.createElement("a");
+  a.className = cls;
+  a.href = url(p.demo.src);
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.innerHTML = `${label} <span class="arrow" aria-hidden="true">→</span>`;
+  a.addEventListener("click", (e) => {
+    if (!matchMedia("(min-width: 900px)").matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openDemo(p);
+  });
+  return a;
+}
+
+function openDemo(p) {
+  const phone = p.view.kind === "phone";
+  const opener = document.activeElement, overflow = document.documentElement.style.overflow;
+  const d = document.createElement("dialog");
+  d.className = "demo" + (phone ? " demo--phone" : "");
+  d.setAttribute("aria-label", `${p.title} live demo`);
+  d.innerHTML = `<div class="demo__bar"><strong>${p.title}</strong><span class="demo__note">${p.demo.note}</span>
+      <a class="demo__full squiggle" href="${url(p.demo.src)}" target="_blank" rel="noopener">Open full screen ↗</a>
+      <button class="icon-btn" type="button" aria-label="Close the demo" autofocus>✕</button></div>
+    <div class="demo__stage"><iframe title="${p.title} live demo" src="${url(p.demo.src)}"></iframe></div>`;
+  document.body.append(d);
+  const stage = $(".demo__stage", d), frame = $("iframe", d);
+  // the demo is laid out at a full-size screen, then scaled to the room there is
+  const fit = () => {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const k = phone ? Math.min(1, (H - 24) / 800, (W - 24) / 390) : Math.min(1, W / 1180);
+    frame.style.width = `${phone ? 390 : W / k}px`;
+    frame.style.height = `${phone ? 800 : H / k}px`;
+    frame.style.transform = `translate(-50%, -50%) scale(${k})`;
+  };
+  const ro = new ResizeObserver(fit);
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  $("button", d).addEventListener("click", () => d.close());
+  d.addEventListener("close", () => { ro.disconnect(); d.remove(); document.documentElement.style.overflow = overflow; opener?.focus?.(); });
+  tag.hide();
+  d.showModal();
+  document.documentElement.style.overflow = "hidden";
+  ro.observe(stage);
 }
 
 function card(p, { lazyIndex = 0 } = {}) {

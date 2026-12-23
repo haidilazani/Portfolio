@@ -1,0 +1,18 @@
+{
+  "name": "Torn Weekly Box",
+  "client": "Tilth & Tuesday Farm Share",
+  "concept": "A cream tabletop of torn-paper vegetables you drag into a kraft box while the farmer's handwritten note rewrites itself.",
+  "palette": ["#F2EAD7", "#8E1B4E", "#D9801F", "#3F7D4B", "#3B2A20", "#C9A97A"],
+  "fonts": ["Bitter", "Outfit", "Gaegu"],
+  "tags": ["organic", "collage", "light", "interactive", "farm", "paper"],
+  "techniques": [
+    "Seeded clip-path torn edges on every scrap, with a pale fibre layer under the colour face",
+    "Pointer Events drag with single-pointer, keyboard and tap alternatives",
+    "Drop-shadow on wrapper so clipped paper keeps its shadow",
+    "Handwritten note that reconciles by key and reveals new lines with a clip-path ink wipe",
+    "SVG farm map with stroke-dashoffset outlines and clipped hatch fills linked to the box",
+    "Scroll-driven pencil line with animation-timeline and IntersectionObserver fallback",
+    "Fixed mobile bottom tray, sessionStorage box state, no-JS pre-filled sample box",
+    "Static feTurbulence paper grain and feDisplacementMap hand-drawn strokes"
+  ]
+}

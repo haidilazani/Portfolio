@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en-AU" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commonwatt Energy Co-op · Today’s power ledger, Wyrrall Valley</title>
+<meta name="description" content="Today’s power ledger for the Wyrrall Valley: every megawatt the valley made or bought, minute by minute, counted by the meters that measured it.">
+<meta name="theme-color" content="#F6F3EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23F6F3EA'/%3E%3Crect y='10' width='16' height='6' fill='%23D4920F'/%3E%3Crect x='7' width='1' height='16' fill='%231B1C1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<script src="js/ledger-data.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the ledger</a>
+
+<!-- Shared SVG definitions: forecast hatch mask and export hatches -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch3" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1" height="3" fill="#fff"/>
+    </pattern>
+    <mask id="fc" maskUnits="userSpaceOnUse" x="-10" y="-10" width="10000" height="1000">
+      <rect x="-10" y="-10" width="10000" height="1000" fill="#fff" fill-opacity=".26"/>
+      <rect x="-10" y="-10" width="10000" height="1000" fill="url(#hatch3)"/>
+    </mask>
+    <pattern id="hx6" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1" height="6" fill="#2F3133"/>
+    </pattern>
+    <pattern id="hx4" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1" height="4" fill="#2F3133"/>
+    </pattern>
+    <pattern id="hx25" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1" height="2.5" fill="#2F3133"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <div class="nav__in">
+    <a class="wordmark" href="#top" aria-label="Commonwatt Energy Co-op, back to the top">
+      <span class="wordmark__name">COMMONWATT</span>
+      <span class="wordmark__sub mono">Energy co-op · Wyrrall Valley</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <ul>
+        <li><a href="#ledger" data-to-ledger>Ledger</a></li>
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#method">Method</a></li>
+      </ul>
+    </nav>
+    <button class="live mono" type="button" id="live" aria-label="Live reading. Go to the current minute in the ledger">
+      <span class="live__sq" aria-hidden="true"></span>
+      <span class="live__txt">LIVE <span data-live-hm>13:40</span><span class="live__sec">:<span data-live-s>00</span></span><span class="live__long"> · DEMAND <span data-live-demand>4.67</span> MW · GRD-PW</span><span class="live__short"> · <span data-live-demand>4.67</span> MW</span></span>
+    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <ul>
+      <li><a href="#ledger" data-to-ledger>Ledger</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="#membership">Membership</a></li>
+      <li><a href="#method">Method</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1 · The reading -->
+  <section class="hero" aria-labelledby="reading">
+    <div class="wrap hero__head">
+      <h1 class="reading" id="reading" aria-live="off"><span class="fig r-time">13:40</span><span class="r-dash"> — </span><span class="r-pre"></span><span class="subj" data-source="sun"><span class="subj__in">the sun</span></span><span class="r-post"> is carrying <span class="fig">61</span>% of the valley.</span></h1>
+      <p class="prov mono" id="hero-prov">8 DEC 2026 · 13:40 UTC+11 · 1-MIN AVG · METERS SOL-A, SOL-R · SHARE OF SUPPLY</p>
+    </div>
+
+    <div class="wrap grid hero__mid">
+      <p class="hero__intro">Commonwatt is 2,140 households and 61 orchards that own their own power. This page is today’s ledger: every megawatt the valley made or bought, minute by minute, counted by the meters that measured it. Scroll down to move through the day.</p>
+      <ul class="key" aria-label="The five sources, with current output">
+        <li class="key__row">
+          <span class="sw" style="--c: var(--sun)" aria-hidden="true"></span>
+          <span class="key__name">Sun <span class="key__desc">Hollins Flat + 612 roofs</span></span>
+          <span class="key__plate mono"><span class="sr-only">Nameplate </span>7.4 MW</span>
+          <span class="key__now mono"><span class="sr-only">Now </span><span data-now="sun">5.31</span> MW</span>
+        </li>
+        <li class="key__row">
+          <span class="sw" style="--c: var(--wind)" aria-hidden="true"></span>
+          <span class="key__name">Ridge wind <span class="key__desc">Coaldraw Ridge, 3 turbines</span></span>
+          <span class="key__plate mono"><span class="sr-only">Nameplate </span>6.9 MW</span>
+          <span class="key__now mono"><span class="sr-only">Now </span><span data-now="wind">1.84</span> MW</span>
+        </li>
+        <li class="key__row">
+          <span class="sw" style="--c: var(--river)" aria-hidden="true"></span>
+          <span class="key__name">River <span class="key__desc">Pell’s Weir</span></span>
+          <span class="key__plate mono"><span class="sr-only">Nameplate </span>1.6 MW</span>
+          <span class="key__now mono"><span class="sr-only">Now </span><span data-now="river">1.41</span> MW</span>
+        </li>
+        <li class="key__row">
+          <span class="sw" style="--c: var(--prunings)" aria-hidden="true"></span>
+          <span class="key__name">Prunings <span class="key__desc">packhouse boiler</span></span>
+          <span class="key__plate mono"><span class="sr-only">Nameplate </span>1.2 MW</span>
+          <span class="key__now mono"><span class="sr-only">Now </span><span data-now="prunings">0.00</span> MW</span>
+        </li>
+        <li class="key__row">
+          <span class="sw" style="--c: var(--grid)" aria-hidden="true"></span>
+          <span class="key__name">Grid <span class="key__desc">Pell’s Weir substation</span></span>
+          <span class="key__plate mono"><span class="sr-only">Capacity </span>8 MVA link</span>
+          <span class="key__now mono"><span class="sr-only">Now </span><span data-now="grid">−3.88</span> MW</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__foot">
+      <div class="wrap hero__actions">
+        <a class="start mono" href="#ledger" data-to-ledger>START AT 00:00 <span aria-hidden="true">↓</span></a>
+        <p class="loader mono" aria-hidden="true">Reading 7,200 meter rows… <span class="loader__done">done</span></p>
+        <noscript><p class="mono noscript">THE LIVE BANDS NEED JAVASCRIPT. THE SAME READINGS ARE IN THE TABLE BELOW.</p></noscript>
+      </div>
+      <div class="mini js-strips is-loading" id="mini" data-h="18" data-hs="14" data-gap="2" role="img" aria-label="The whole day at a glance: five horizon strips for sun, ridge wind, river, prunings and the regional grid, midnight to midnight. Hatched to the right of now is forecast.">
+        <svg aria-hidden="true" focusable="false"></svg>
+        <span class="mini__cm" aria-hidden="true"></span>
+        <span class="mini__cf" aria-hidden="true"></span>
+      </div>
+      <div class="ruler ruler--hero" aria-hidden="true">
+        <span class="ruler__ticks"></span>
+        <span class="ruler__l" style="--h:0">00</span>
+        <span class="ruler__l l3" style="--h:3">03</span>
+        <span class="ruler__l" style="--h:6">06</span>
+        <span class="ruler__l l3" style="--h:9">09</span>
+        <span class="ruler__l" style="--h:12">12</span>
+        <span class="ruler__l l3" style="--h:15">15</span>
+        <span class="ruler__l" style="--h:18">18</span>
+        <span class="ruler__l l3" style="--h:21">21</span>
+        <span class="ruler__l ruler__l--end" style="--h:24">24</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · How to read a band -->
+  <section class="howto" aria-labelledby="howto-h">
+    <div class="wrap grid">
+      <div class="howto__copy">
+        <h2 class="h2" id="howto-h">One band, folded three times</h2>
+        <p>Each coloured strip is a day of output, left to right, midnight to midnight. A tall area chart would take a screen per source, so we cut it into 2.5 MW slices and lay them on top of each other. The darker the colour, the higher the output. Every band uses the same scale, so a dark stripe means the same megawatts wherever you see it.</p>
+      </div>
+      <figure class="fold" aria-labelledby="fold-cap">
+        <div class="fold__live" aria-hidden="true">
+          <div class="fold__plot">
+            <svg viewBox="0 0 720 260" preserveAspectRatio="none" focusable="false"></svg>
+            <span class="fold__lab fold__lab--5 mono">5 MW</span>
+            <span class="fold__lab fold__lab--25 mono">2.5 MW</span>
+            <span class="fold__lab fold__lab--band mono">1 BAND = 2.5 MW</span>
+          </div>
+          <ol class="fold__caps mono">
+            <li>1 · THE DAY AS AN AREA</li>
+            <li>2 · CUT AT 2.5 AND 5 MW</li>
+            <li>3 · FOLDED: DARKER = MORE</li>
+          </ol>
+        </div>
+        <ol class="fold__steps">
+          <li class="fold__step">
+            <div class="fold__plot"><svg class="f1" viewBox="0 0 720 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg></div>
+            <span class="mono">1 · THE DAY AS AN AREA</span>
+          </li>
+          <li class="fold__step">
+            <div class="fold__plot">
+              <svg class="f2" viewBox="0 0 720 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              <span class="fold__lab fold__lab--5 mono" aria-hidden="true">5 MW</span>
+              <span class="fold__lab fold__lab--25 mono" aria-hidden="true">2.5 MW</span>
+            </div>
+            <span class="mono">2 · CUT AT 2.5 AND 5 MW</span>
+          </li>
+          <li class="fold__step">
+            <div class="fold__plot"><svg class="f3" viewBox="0 0 720 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg></div>
+            <span class="mono">3 · FOLDED: DARKER = MORE</span>
+          </li>
+        </ol>
+        <figcaption class="sr-only" id="fold-cap">Today’s sun output drawn as an area from 0 to 7.5 megawatts, cut at 2.5 and 5 megawatts, then folded so the upper slices sit on the baseline in darker tints.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 + 4 · The instrument: ledger and the day, settled -->
+  <div class="instrument" id="instrument">
+    <div class="chrome" id="chrome">
+      <div class="rbar wrap" aria-hidden="true">
+        <p class="rbar__s reading reading--compact" id="rbar-s"><span class="rs"><span class="fig r-time">00:00</span><span class="r-dash"> — </span><span class="r-pre"></span><span class="subj" data-source="wind"><span class="subj__in">the ridge wind</span></span><span class="r-post"></span></span></p>
+        <p class="rbar__m mono" id="rbar-m"></p>
+      </div>
+      <div class="ruler ruler--chrome" aria-hidden="true">
+        <span class="ruler__ticks"></span>
+        <span class="ruler__l" style="--h:0">00</span>
+        <span class="ruler__l l3" style="--h:3">03</span>
+        <span class="ruler__l" style="--h:6">06</span>
+        <span class="ruler__l l3" style="--h:9">09</span>
+        <span class="ruler__l" style="--h:12">12</span>
+        <span class="ruler__l l3" style="--h:15">15</span>
+        <span class="ruler__l" style="--h:18">18</span>
+        <span class="ruler__l l3" style="--h:21">21</span>
+        <span class="ruler__l ruler__l--end" style="--h:24">24</span>
+        <span class="ruler__sun" style="--m:348">↑05:48</span>
+        <span class="ruler__sun" style="--m:1231">↓20:31</span>
+        <span class="flag mono" id="flag">00:00</span>
+      </div>
+    </div>
+
+    <section class="ledger" id="ledger" aria-label="Today’s ledger, in five chapters">
+
+      <article class="chapter" data-source="wind" data-start="0" data-end="330" style="--hours: 5.5" aria-labelledby="ch1-h">
+        <div class="band-row wrap mono">
+          <span>01 / RIDGE WIND · 00:00–05:30</span>
+          <span>WND-01–03 · SCADA 1-MIN · 1 BAND = 2.5 MW · NAMEPLATE 6.9 MW</span>
+        </div>
+        <div class="band" data-band="wind" data-annot="wind" role="img" aria-label="Ridge wind output across the whole day as a horizon band.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <span class="band__cover" aria-hidden="true"></span>
+          <div class="annot" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+        </div>
+        <div class="wrap grid">
+          <div class="ch-copy ch-copy--right">
+            <h2 class="h2" id="ch1-h">Night shift on Coaldraw Ridge</h2>
+            <p>Three turbines, 2.3 MW each, on the ridge the drovers used to avoid. After midnight the wind comes down the valley, and the ridge does most of the work while everyone sleeps. Whatever the valley doesn’t use goes over the hill to the regional grid, and we’re paid for every unit.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter" data-source="river" data-start="330" data-end="510" style="--hours: 3" aria-labelledby="ch2-h">
+        <div class="band-row wrap mono">
+          <span>02 / RIVER · 05:30–08:30</span>
+          <span>HYD-01 · 1-MIN AVG · FLOW AT GAUGE PW-2 · 1 BAND = 2.5 MW · NAMEPLATE 1.6 MW</span>
+        </div>
+        <div class="band" data-band="river" data-annot="river" role="img" aria-label="River output across the whole day as a horizon band. It is nearly flat.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <span class="band__cover" aria-hidden="true"></span>
+          <div class="annot" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+        </div>
+        <div class="wrap grid">
+          <div class="ch-copy ch-copy--right">
+            <h2 class="h2" id="ch2-h">The river doesn’t know what time it is</h2>
+            <p>Pell’s Weir has turned water into work since 1896: first a flour mill, now us. In December it makes about 1.4 MW at noon and at 3 a.m. alike. That is why its band is nearly a flat line: dull to look at, and the most dependable thing we own.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter chapter--sun" data-source="sun" data-start="510" data-end="990" style="--hours: 8" aria-labelledby="ch3-h">
+        <div class="band-row wrap mono">
+          <span>03 / SUN · 08:30–16:30</span>
+          <span>SOL-A + SOL-R · 1-MIN AVG · 1 BAND = 2.5 MW · NAMEPLATE 7.4 MW</span>
+        </div>
+        <div class="band" data-band="sun" data-annot="sun" role="img" aria-label="Sun output across the whole day as a horizon band, darkest around noon, with a notch just after eleven.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <span class="band__cover" aria-hidden="true"></span>
+          <div class="annot" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+        </div>
+        <div class="wrap grid">
+          <div class="ch-copy ch-copy--right">
+            <h2 class="h2" id="ch3-h">Noon belongs to Hollins Flat</h2>
+            <p>11,200 panels on a paddock that floods once every forty years, plus 612 members’ roofs counted on one pooled meter. By ten o’clock the valley makes more than it uses.</p>
+          </div>
+        </div>
+        <div class="ch-later">
+          <div class="wrap grid">
+            <div class="ch-copy ch-copy--left">
+              <p class="ch-copy__lead">The notch just after eleven is a single cloud bank. It took 34 minutes to cross the array. At <span class="fig-inline" data-fill="export-time">13:12</span> we were sending <span class="fig-inline" data-fill="export-mw">4.12</span> MW over the hill, enough to run the next valley’s main street with power to spare.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter" data-source="prunings" data-start="990" data-end="1140" style="--hours: 2.5" aria-labelledby="ch4-h">
+        <div class="band-row wrap mono">
+          <span>04 / PRUNINGS · 16:30–19:00</span>
+          <span>BIO-01 · CHP ELECTRICAL OUTPUT · 1 BAND = 2.5 MW · NAMEPLATE 1.2 MW</span>
+        </div>
+        <div class="band" data-band="prunings" data-annot="prunings" role="img" aria-label="Prunings output across the whole day as a horizon band. It runs only in the evening.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <span class="band__cover" aria-hidden="true"></span>
+          <div class="annot" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+        </div>
+        <div class="wrap grid">
+          <div class="ch-copy ch-copy--left">
+            <h2 class="h2" id="ch4-h">At twenty to five, we light the boiler</h2>
+            <p>The packhouse burns what the orchards cut back in winter: prunings, split bins, pip waste. It runs only for the evening rise, when the sun is going and the kettles are coming on. Tonight that is about 1.1 MW, from roughly 3.8 tonnes of wood.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter" data-source="grid" data-start="1140" data-end="1440" style="--hours: 5" aria-labelledby="ch5-h">
+        <div class="band-row wrap mono">
+          <span>05 / REGIONAL GRID · 19:00–24:00</span>
+          <span>GRD-PW · INTERVAL METER · 1 BAND = 2.5 MW · ABOVE = BOUGHT · BELOW = SOLD</span>
+        </div>
+        <div class="band band--grid" data-band="grid" data-annot="grid" role="img" aria-label="Regional grid exchange across the whole day. Power bought is drawn above the middle line, power sold is hatched below it.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <span class="band__cover" aria-hidden="true"></span>
+          <div class="annot" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+        </div>
+        <div class="wrap grid">
+          <div class="ch-copy ch-copy--left">
+            <h2 class="h2" id="ch5-h">What we still buy, and what we sell</h2>
+            <p>Between six and nine in the evening the valley wants more than it makes, so we buy the difference through the substation at Pell’s Weir. Everything below the line is power we sold back at midday. By 2028 we want a battery shed big enough to keep the afternoon for the evening, and this band should get thinner every year.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="settled" id="settled" aria-labelledby="settled-h">
+      <div class="wrap settled__head">
+        <h2 class="h2" id="settled-h">The day, settled</h2>
+        <p class="settled__sum" id="settled-sum">Today the valley made 133 MWh and used 106.</p>
+      </div>
+      <div class="stack">
+        <div class="band band--stack" data-band="sun" data-sannot="notch" role="img" aria-label="Sun, whole day.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <div class="annot annot--side" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+          <span class="stack__name mono" aria-hidden="true">SUN</span>
+        </div>
+        <div class="band band--stack" data-band="wind" role="img" aria-label="Ridge wind, whole day.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+          <span class="stack__name mono" aria-hidden="true">WIND</span>
+        </div>
+        <div class="band band--stack" data-band="river" role="img" aria-label="River, whole day.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+          <span class="stack__name mono" aria-hidden="true">RIVER</span>
+        </div>
+        <div class="band band--stack" data-band="prunings" data-sannot="lit" role="img" aria-label="Prunings, whole day.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <div class="annot annot--side" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+          <span class="stack__name mono" aria-hidden="true">PRUNINGS</span>
+        </div>
+        <div class="band band--stack band--grid" data-band="grid" data-sannot="import" role="img" aria-label="Regional grid, whole day. Bought above the line, sold below it.">
+          <svg class="band__svg" aria-hidden="true" focusable="false"></svg>
+          <div class="annot annot--side" aria-hidden="true" hidden><i class="annot__pt"></i><i class="annot__ln"></i><span class="annot__lb mono"></span></div>
+          <div class="band__ghost" aria-hidden="true"><span class="mono"></span></div>
+          <span class="stack__name mono" aria-hidden="true">GRID</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="accounts wrap">
+    <table class="ltable">
+      <caption class="mono" id="ltable-cap">8 DEC 2026 · 00:00–24:00 UTC+11 · MWH = MEGAWATT-HOURS · FORECAST AFTER 13:40</caption>
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col" class="num">Made (MWh)</th>
+          <th scope="col" class="num">Share of supply</th>
+          <th scope="col" class="num">Peak (MW @ time)</th>
+          <th scope="col" class="meter">Meter</th>
+        </tr>
+      </thead>
+      <tbody id="ltable-body">
+        <tr><th scope="row"><span class="sw sw--sm" style="--c: var(--sun)" aria-hidden="true"></span>Sun</th><td class="num">44.5</td><td class="num">32%</td><td class="num">5.70 @ 13:00</td><td class="meter mono">SOL-A, SOL-R</td></tr>
+        <tr><th scope="row"><span class="sw sw--sm" style="--c: var(--wind)" aria-hidden="true"></span>Ridge wind</th><td class="num">48.0</td><td class="num">34%</td><td class="num">3.40 @ 03:00</td><td class="meter mono">WND-01–03</td></tr>
+        <tr><th scope="row"><span class="sw sw--sm" style="--c: var(--river)" aria-hidden="true"></span>River</th><td class="num">34.5</td><td class="num">25%</td><td class="num">1.48 @ 00:00</td><td class="meter mono">HYD-01</td></tr>
+        <tr><th scope="row"><span class="sw sw--sm" style="--c: var(--prunings)" aria-hidden="true"></span>Prunings</th><td class="num">5.8</td><td class="num">4%</td><td class="num">1.10 @ 17:00</td><td class="meter mono">BIO-01</td></tr>
+        <tr><th scope="row"><span class="sw sw--sm" style="--c: var(--grid)" aria-hidden="true"></span>Regional grid, bought</th><td class="num">7.0</td><td class="num">5%</td><td class="num">1.94 @ 20:00</td><td class="meter mono">GRD-PW</td></tr>
+      </tbody>
+      <tfoot id="ltable-foot">
+        <tr><th scope="row">Made locally</th><td class="num">132.8</td><td class="num"></td><td class="num"></td><td class="meter mono">ALL LOCAL METERS</td></tr>
+        <tr><th scope="row">Used by the valley</th><td class="num">106.4</td><td class="num"></td><td class="num"></td><td class="meter mono">GRD-PW + LOCAL</td></tr>
+        <tr><th scope="row">Net to the regional grid</th><td class="num">26.4 sold</td><td class="num"></td><td class="num"></td><td class="meter mono">GRD-PW</td></tr>
+      </tfoot>
+    </table>
+
+    <details class="hourly">
+      <summary>Read the whole day as a table (24 rows × 5 sources)</summary>
+      <div class="tscroll" tabindex="0" role="region" aria-label="Hourly readings">
+        <table class="htable">
+          <caption class="mono">ONE-MINUTE READING AT THE TOP OF EACH HOUR · MW · GRID: + BOUGHT, − SOLD</caption>
+          <thead>
+            <tr><th scope="col">Hour</th><th scope="col" class="num">Sun</th><th scope="col" class="num">Wind</th><th scope="col" class="num">River</th><th scope="col" class="num">Prunings</th><th scope="col" class="num">Demand</th><th scope="col" class="num">Grid</th></tr>
+          </thead>
+          <tbody id="htable-body">
+            <tr><th scope="row">00:00</th><td>0.00</td><td>2.60</td><td>1.48</td><td>0.00</td><td>3.40</td><td>−0.68</td></tr>
+            <tr><th scope="row">01:00</th><td>0.00</td><td>2.90</td><td>1.48</td><td>0.00</td><td>3.10</td><td>−1.28</td></tr>
+            <tr><th scope="row">02:00</th><td>0.00</td><td>3.20</td><td>1.47</td><td>0.00</td><td>2.90</td><td>−1.77</td></tr>
+            <tr><th scope="row">03:00</th><td>0.00</td><td>3.40</td><td>1.47</td><td>0.00</td><td>2.90</td><td>−1.97</td></tr>
+            <tr><th scope="row">04:00</th><td>0.00</td><td>3.10</td><td>1.46</td><td>0.00</td><td>3.00</td><td>−1.56</td></tr>
+            <tr><th scope="row">05:00</th><td>0.00</td><td>2.70</td><td>1.46</td><td>0.00</td><td>3.40</td><td>−0.76</td></tr>
+            <tr><th scope="row">06:00</th><td>0.35</td><td>2.20</td><td>1.45</td><td>0.00</td><td>4.10</td><td>+0.10</td></tr>
+            <tr><th scope="row">07:00</th><td>1.40</td><td>1.80</td><td>1.45</td><td>0.00</td><td>4.70</td><td>+0.05</td></tr>
+            <tr><th scope="row">08:00</th><td>2.70</td><td>1.50</td><td>1.44</td><td>0.00</td><td>4.90</td><td>−0.74</td></tr>
+            <tr><th scope="row">09:00</th><td>3.90</td><td>1.20</td><td>1.44</td><td>0.00</td><td>4.60</td><td>−1.94</td></tr>
+            <tr><th scope="row">10:00</th><td>4.80</td><td>1.00</td><td>1.43</td><td>0.00</td><td>4.40</td><td>−2.83</td></tr>
+            <tr><th scope="row">11:00</th><td>5.20</td><td>0.90</td><td>1.43</td><td>0.00</td><td>4.30</td><td>−3.23</td></tr>
+            <tr><th scope="row">12:00</th><td>5.60</td><td>1.10</td><td>1.42</td><td>0.00</td><td>4.50</td><td>−3.62</td></tr>
+            <tr><th scope="row">13:00</th><td>5.70</td><td>1.50</td><td>1.42</td><td>0.00</td><td>4.60</td><td>−4.02</td></tr>
+            <tr><th scope="row">14:00</th><td>5.10</td><td>2.00</td><td>1.41</td><td>0.00</td><td>4.70</td><td>−3.81</td></tr>
+            <tr><th scope="row">15:00</th><td>4.20</td><td>2.30</td><td>1.41</td><td>0.00</td><td>4.80</td><td>−3.11</td></tr>
+            <tr><th scope="row">16:00</th><td>3.10</td><td>2.40</td><td>1.40</td><td>0.00</td><td>5.00</td><td>−1.90</td></tr>
+            <tr><th scope="row">17:00</th><td>1.90</td><td>2.10</td><td>1.40</td><td>1.10</td><td>5.50</td><td>−1.00</td></tr>
+            <tr><th scope="row">18:00</th><td>0.90</td><td>1.70</td><td>1.40</td><td>1.10</td><td>6.00</td><td>+0.90</td></tr>
+            <tr><th scope="row">19:00</th><td>0.30</td><td>1.40</td><td>1.40</td><td>1.10</td><td>6.10</td><td>+1.90</td></tr>
+            <tr><th scope="row">20:00</th><td>0.05</td><td>1.30</td><td>1.41</td><td>1.10</td><td>5.80</td><td>+1.94</td></tr>
+            <tr><th scope="row">21:00</th><td>0.00</td><td>1.50</td><td>1.42</td><td>1.10</td><td>5.20</td><td>+1.18</td></tr>
+            <tr><th scope="row">22:00</th><td>0.00</td><td>1.90</td><td>1.44</td><td>0.72</td><td>4.50</td><td>+0.44</td></tr>
+            <tr><th scope="row">23:00</th><td>0.00</td><td>2.30</td><td>1.46</td><td>0.00</td><td>3.90</td><td>+0.14</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <!-- 5 · What we own -->
+  <section class="assets" id="sources" aria-labelledby="assets-h">
+    <div class="wrap">
+      <h2 class="h2 assets__h" id="assets-h">Six things the valley owns outright</h2>
+      <div class="reg__head mono" aria-hidden="true">
+        <span>Asset</span><span>What it is</span><span>Nameplate</span><span>Commissioned</span><span>Today</span>
+      </div>
+      <ul class="reg">
+        <li class="reg__row" style="--c: var(--sun)">
+          <h3 class="reg__name">Hollins Flat array</h3>
+          <p class="reg__what">11,200 panels on a flood paddock.</p>
+          <p class="reg__plate mono"><span class="sr-only">Nameplate: </span>4.5 MW</p>
+          <p class="reg__year mono"><span class="sr-only">Commissioned: </span>2023</p>
+          <span class="reg__strip" data-band="sola" aria-hidden="true"><svg focusable="false"></svg></span>
+        </li>
+        <li class="reg__row" style="--c: var(--sun)">
+          <h3 class="reg__name">Members’ roofs</h3>
+          <p class="reg__what">612 roofs, one pooled meter.</p>
+          <p class="reg__plate mono"><span class="sr-only">Nameplate: </span>2.9 MW</p>
+          <p class="reg__year mono"><span class="sr-only">Commissioned: </span>since 2016</p>
+          <span class="reg__strip" data-band="solr" aria-hidden="true"><svg focusable="false"></svg></span>
+        </li>
+        <li class="reg__row" style="--c: var(--wind)">
+          <h3 class="reg__name">Coaldraw Ridge turbines</h3>
+          <p class="reg__what">Three machines, one ridge.</p>
+          <p class="reg__plate mono"><span class="sr-only">Nameplate: </span>3 × 2.3 MW</p>
+          <p class="reg__year mono"><span class="sr-only">Commissioned: </span>2021</p>
+          <span class="reg__strip" data-band="wind" aria-hidden="true"><svg focusable="false"></svg></span>
+        </li>
+        <li class="reg__row" style="--c: var(--river)">
+          <h3 class="reg__name">Pell’s Weir</h3>
+          <p class="reg__what">Run-of-river on the old mill race.</p>
+          <p class="reg__plate mono"><span class="sr-only">Nameplate: </span>1.6 MW</p>
+          <p class="reg__year mono"><span class="sr-only">Commissioned: </span>1896, refitted 2019</p>
+          <span class="reg__strip" data-band="river" aria-hidden="true"><svg focusable="false"></svg></span>
+        </li>
+        <li class="reg__row" style="--c: var(--prunings)">
+          <h3 class="reg__name">Packhouse boiler</h3>
+          <p class="reg__what">Orchard prunings into heat and power.</p>
+          <p class="reg__plate mono"><span class="sr-only">Nameplate: </span>1.2 MWe</p>
+          <p class="reg__year mono"><span class="sr-only">Commissioned: </span>2024</p>
+          <span class="reg__strip" data-band="prunings" aria-hidden="true"><svg focusable="false"></svg></span>
+        </li>
+        <li class="reg__row" style="--c: var(--grid)">
+          <h3 class="reg__name">Pell’s Weir substation link</h3>
+          <p class="reg__what">Our line to everyone else.</p>
+          <p class="reg__plate mono"><span class="sr-only">Rating: </span>11 kV · 8 MVA</p>
+          <p class="reg__year mono"><span class="sr-only">Commissioned: </span>Shared</p>
+          <span class="reg__strip" data-band="grid" aria-hidden="true"><svg focusable="false"></svg></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · Membership -->
+  <section class="member" id="membership" aria-labelledby="member-h">
+    <div class="wrap grid">
+      <h2 class="member__h" id="member-h">Own a piece of the ridge</h2>
+      <p class="member__fact">One share costs <span class="fig-inline">$250</span> and carries one vote, however many shares you hold. Members pay <strong class="fig-inline">24.6 c/kWh</strong>, a price set at the annual meeting rather than by a market. The share register is open: <span class="fig-inline">2,140</span> households, <span class="fig-inline">61</span> businesses, <span class="fig-inline">3</span> schools.</p>
+      <div class="member__cta">
+        <a class="btn" href="mailto:hello@commonwatt.coop?subject=Share%20application">Buy a share — $250</a>
+        <a class="tlink" href="mailto:hello@commonwatt.coop?subject=2025-26%20accounts">Ask for the 2025–26 accounts (PDF, 2.1 MB)</a>
+        <p class="mono member__meet">NEXT MEMBERS’ MEETING · THU 18 FEB 2027 · 19:00 · MILL HALL, PELL’S WEIR</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="method">
+  <div class="foot__sig js-strips" data-h="4" data-hs="4" data-gap="1" data-now="off" aria-hidden="true"><svg focusable="false"></svg></div>
+  <div class="wrap grid foot__cols">
+    <div class="foot__col foot__col--method">
+      <h2 class="foot__h mono">Method</h2>
+      <p>Readings are one-minute averages from our own meters. Grid exchange comes from the interval meter at Pell’s Weir substation. Forecasts come from our day-ahead model, run at 05:00 each morning. Share of supply = source output ÷ (all local generation + grid import). All times are valley time, UTC+11.</p>
+    </div>
+    <div class="foot__col foot__col--meters">
+      <h2 class="foot__h mono">Sources &amp; meters</h2>
+      <ul class="mono foot__ids">
+        <li>SOL-A</li><li>SOL-R</li><li>WND-01</li><li>WND-02</li><li>WND-03</li><li>HYD-01</li><li>BIO-01</li><li>GRD-PW</li><li>FCST-0500</li>
+      </ul>
+    </div>
+    <div class="foot__col foot__col--coop">
+      <h2 class="foot__h mono">Co-op</h2>
+      <p>Commonwatt Energy Co-operative Ltd<br>Mill Hall, Pell’s Weir Road, Wyrrall Valley<br><a class="tlink" href="mailto:hello@commonwatt.coop">hello@commonwatt.coop</a></p>
+    </div>
+  </div>
+  <p class="wrap foot__line mono" id="rendered">PAGE RENDERED 8 DEC 2026 13:40:00 UTC+11 · DATA SEED 20261208 · NO COOKIES</p>
+</footer>
+
+<!-- Instrument overlays (JS only) -->
+<div class="cursor" id="cursor" hidden aria-hidden="true"></div>
+<div class="rline" id="rline" hidden aria-hidden="true"><span class="mono">READING LINE</span></div>
+<div class="tags" id="tags" aria-hidden="true"></div>
+<div class="minimap" id="minimap" hidden>
+  <div class="minimap__strips js-strips" data-h="5" data-hs="4" data-gap="1" aria-hidden="true"><svg focusable="false"></svg></div>
+  <input class="scrub" type="range" id="scrub" min="0" max="1440" step="5" value="0" aria-label="Time of day">
+</div>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "Kelp Tide",
+  "client": "Kelpwright Sea Pantry",
+  "concept": "A dark sea-green page you read by descending: a fixed depth gauge counts 0 to 18 m while the water changes colour and each product sits where it grows.",
+  "palette": ["#07100F", "#13302D", "#EEF0E8", "#D9693B"],
+  "fonts": ["Libre Caslon Display", "Figtree"],
+  "tags": ["dark", "organic", "scroll-depth", "seaweed", "editorial", "svg"],
+  "techniques": [
+    "Piecewise scroll-to-depth mapping anchored to section centres",
+    "Scrolling SVG ruler past a fixed marker",
+    "Water colour interpolated by depth on a fixed layer",
+    "Catmull-Rom blob morphing between three states per product silhouette",
+    "Scroll-velocity frond sway via a lerped CSS custom property on an outer group",
+    "Single rAF loop gated by IntersectionObserver, visibility and a frame-time check",
+    "Circle clip-path menu overlay with focus trap and inert",
+    "Stroke-dashoffset line drawing for the coast map",
+    "Inline SVG feTurbulence grain",
+    "Full reduced-motion and no-JS fallbacks"
+  ]
+}

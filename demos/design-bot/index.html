@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Bot — live demo</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0c0d'/%3E%3Cpath d='M8 9h16M8 16h10M8 23h16' stroke='%23ff5a2c' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="rail" aria-label="Sidebar">
+      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"></span>Design Bot</a>
+      <p class="replay">Demo: real output, replayed. No agents run here.</p>
+      <section class="runpanel" id="runpanel" aria-live="polite"></section>
+      <nav class="tools" id="tools" aria-label="Tools"><a href="#/ask" data-view="ask">Ask</a><a href="#/library" data-view="library">Library</a><a href="#/graph" data-view="graph">Graph</a></nav>
+      <nav class="days" id="days" aria-label="Days"></nav>
+    </aside>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+  <aside class="logdrawer" id="logdrawer" hidden aria-label="Run log">
+    <header><span>Run log</span><button type="button" data-act="log">Close</button></header>
+    <pre id="logtext"></pre>
+  </aside>
+  <script src="mock.js"></script>
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Hot Bubble",
+  "client": "Soffiato Glassworks",
+  "concept": "A horizontal gallery of seven blown-glass vessels, each bending the giant word behind it as it drifts across.",
+  "palette": ["#0D0907", "#F4EBDD", "#FF7A1A", "#0B1B3F"],
+  "fonts": ["Gloock", "DM Sans"],
+  "tags": ["glass", "horizontal-scroll", "dark", "craft", "svg-filter", "kinetic-type"],
+  "techniques": [
+    "clone-in-clip refraction lens (word clone inside a vessel-shaped clipPath)",
+    "feDisplacementMap with a map rasterised once per silhouette on canvas",
+    "chroma-fringe triple displacement on the hero vessel",
+    "pinned vertical-to-horizontal scroll with lerp, native snap scroller on touch and reduced motion",
+    "one live filter at a time with frame-budget downgrade to a CSS magnifier",
+    "unique filter ids rebuilt on resize for Safari caching",
+    "scroll-linked process timeline with interpolated temperature readout"
+  ]
+}

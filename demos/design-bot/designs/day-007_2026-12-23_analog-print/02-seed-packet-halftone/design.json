@@ -1,0 +1,17 @@
+{
+  "name": "Seed Packet Halftone",
+  "client": "Odd Acre Heirloom Seeds",
+  "concept": "A kraft-paper shelf of die-cut seed packets whose two-ink halftone art swells from fine dots to solid colour as you turn an ink density dial.",
+  "palette": ["#C9A777", "#2F6B3A", "#D8402B", "#E5A823", "#1F1A12"],
+  "fonts": ["Gloock", "Public Sans"],
+  "tags": ["print", "halftone", "kraft", "seed packets", "two-ink", "editorial"],
+  "techniques": [
+    "Pure CSS halftone: greyscale SVG tone layers thresholded with filter contrast and a rotated radial-gradient dot screen",
+    "Registered @property --lift transition swells dots into solid ink on hover, focus and press",
+    "mix-blend-mode multiply overprint of leaf, tomato and spot inks per variety",
+    "Global ink density slider driving --cell, persisted to localStorage",
+    "Hash-routed native dialog plate with View Transitions packet morph and folding flap",
+    "Zigzag crimped packet tops via conic-gradient masks",
+    "Sowing calendar as a halftone dot matrix tied to the density control"
+  ]
+}

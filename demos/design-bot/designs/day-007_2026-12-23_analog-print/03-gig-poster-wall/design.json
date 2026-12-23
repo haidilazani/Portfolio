@@ -1,0 +1,18 @@
+{
+  "name": "Gig Poster Wall",
+  "client": "Basement Hours",
+  "concept": "A tilted paste-up wall of twelve two-ink gig posters whose orange layer peels off to show the blue underprint with the small print.",
+  "palette": ["#EFE6D2", "#E8441C", "#14204A", "#121212"],
+  "fonts": ["Alfa Slab One", "Rubik Mono One", "Archivo Narrow"],
+  "tags": ["risograph", "gig posters", "paste-up", "two-ink", "music venue", "peel reveal"],
+  "techniques": [
+    "Five-point clip-path polygon peel driven by one --peel custom property",
+    "mix-blend-mode multiply overprint with per-poster misregistration that locks to zero when pasted",
+    "JS-generated inline SVG posters in six compositions with a shared feTurbulence paper grain",
+    "CSS multi-column masonry with negative-margin overlap and deterministic tilt",
+    "FLIP-style paste flight from poster to a notched ticket stub strip",
+    "Inert, focus-trapped slide-in ticket drawer with localStorage persistence",
+    "Container-query units for poster small print",
+    "Reduced-motion crossfade fallback for the peel"
+  ]
+}

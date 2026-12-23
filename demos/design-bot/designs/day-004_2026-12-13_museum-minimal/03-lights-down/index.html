@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lights Down | Noor Photographic Archive</title>
+<meta name="description" content="Ten prints from the Noor Photographic Archive, street photography from one Mediterranean port, 1931 to 1978. The gallery lights are down. Bring your own.">
+<meta name="theme-color" content="#141210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the plates</a>
+
+<!-- ========== SHARED SCENE LIBRARY: ten prints drawn as SVG, referenced twice (dim + lit) with <use> ========== -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3aea1"/><stop offset="1" stop-color="#efeadc"/></linearGradient>
+  <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5951"/><stop offset="1" stop-color="#aaa598"/></linearGradient>
+  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#85806f"/><stop offset="1" stop-color="#26231f"/></linearGradient>
+  <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e8" stop-opacity=".42"/><stop offset="1" stop-color="#fff8e8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4cfc1"/><stop offset="1" stop-color="#4f4b43"/></linearGradient>
+  <linearGradient id="stairs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d4c7"/><stop offset="1" stop-color="#4a463f"/></linearGradient>
+  <radialGradient id="sun"><stop offset="0" stop-color="#fff8e8" stop-opacity=".92"/><stop offset=".35" stop-color="#fff8e8" stop-opacity=".35"/><stop offset="1" stop-color="#fff8e8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+  <pattern id="win" width="28" height="42" patternUnits="userSpaceOnUse"><rect x="6" y="8" width="13" height="22" fill="#1a1815" opacity=".55"/></pattern>
+  <pattern id="cob" width="48" height="32" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="20" height="13" rx="5" fill="#f0ebdd" opacity=".16"/><rect x="26" y="2" width="20" height="13" rx="5" fill="#f0ebdd" opacity=".12"/><rect x="14" y="18" width="20" height="12" rx="5" fill="#f0ebdd" opacity=".14"/></pattern>
+  <pattern id="brick" width="90" height="44" patternUnits="userSpaceOnUse"><path d="M0 0H90M0 22H90M45 0V22M0 22V44" fill="none" stroke="#2a2723" stroke-width="2.5" opacity=".55"/></pattern>
+  <pattern id="stripe" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="40" height="80" fill="#3d3933"/><rect x="40" width="40" height="80" fill="#d9d4c7"/></pattern>
+  <pattern id="slat" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#3d3933"/><rect y="12" width="20" height="4" fill="#0b0a09"/></pattern>
+  <pattern id="stripeD" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="20" height="40" fill="#d9d4c7"/><rect x="20" width="20" height="40" fill="#2a2723"/></pattern>
+  <pattern id="check" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#2a2723"/><rect x="40" width="40" height="40" fill="#9a958a"/></pattern>
+  <pattern id="rain" width="140" height="160" patternUnits="userSpaceOnUse"><path d="M20 0l-14 40M80 50l-14 40M130 20l-14 40M50 100l-14 40M110 120l-14 40M10 130l-10 28" stroke="#f0ebdd" stroke-width="1.6" opacity=".7" fill="none"/></pattern>
+  <g id="fig"><circle cx="0" cy="-93" r="9"/><path d="M-13 -82Q0 -88 13 -82L17 -44L12 -42L11 -30L9 0H1L0 -26L-1 0H-9L-11 -30L-12 -42L-17 -44Z"/></g>
+  <g id="wh" fill="none" stroke="#0b0a09" stroke-width="8"><circle r="70"/><circle r="8" fill="#0b0a09"/><path stroke-width="2.5" d="M-70 0H70M0 -70V70M-50 -50L50 50M50 -50L-50 50"/></g>
+</defs>
+
+<!-- 01 Tram Stop, Afternoon -->
+<g id="p01">
+  <defs><g id="bl1"><rect x="0" y="330" width="130" height="320"/><rect x="130" y="250" width="100" height="400"/><rect x="230" y="380" width="150" height="270"/><rect x="380" y="290" width="110" height="360"/><rect x="490" y="420" width="170" height="230"/><rect x="660" y="500" width="130" height="150"/></g></defs>
+  <rect width="1600" height="660" fill="url(#skyA)"/>
+  <circle cx="1220" cy="340" r="420" fill="url(#sun)"/>
+  <use href="#bl1" class="g6"/><use href="#bl1" fill="url(#win)"/>
+  <rect class="g3" x="1250" y="110" width="350" height="540"/><rect x="1250" y="110" width="350" height="540" fill="url(#win)"/><rect class="g1" x="1240" y="100" width="360" height="22"/>
+  <rect y="640" width="1600" height="360" fill="url(#road)"/><rect y="640" width="1600" height="360" fill="url(#cob)" opacity=".5"/>
+  <path d="M470 1000L732 640M930 1000L748 640" stroke="#d9d4c7" stroke-width="9" fill="none"/>
+  <rect class="g3" x="690" y="590" width="90" height="56"/><rect class="g1" x="684" y="582" width="102" height="10"/><path class="g9" d="M698 600h16v22h-16zM722 600h16v22h-16zM746 600h16v22h-16z"/>
+  <rect class="g6" x="930" y="722" width="500" height="20"/><rect class="g3" x="930" y="742" width="500" height="40"/>
+  <rect class="g1" x="950" y="520" width="460" height="24"/><rect class="g1" x="962" y="544" width="14" height="178"/><rect class="g1" x="1384" y="544" width="14" height="178"/>
+  <rect class="g2" x="976" y="544" width="408" height="178"/><rect class="g7" x="1010" y="580" width="150" height="110"/><rect class="g1" x="1190" y="672" width="170" height="12"/>
+  <path fill="url(#shaft)" d="M1180 0L1380 0L820 770L600 770Z"/>
+  <path fill="#000" opacity=".45" d="M1496 884L1516 884L330 1000L190 1000Z"/>
+  <path fill="#000" opacity=".42" d="M1050 724L1078 724L700 800L640 776ZM1100 724L1118 724L840 790L800 774ZM1228 724L1258 724L880 806L820 780Z"/>
+  <g class="g0"><use href="#fig" transform="translate(1062 722) scale(1.75)"/><use href="#fig" transform="translate(1108 722) scale(1.2)"/><use href="#fig" transform="translate(1242 722) scale(1.8)"/></g>
+  <rect class="g1" x="1496" y="0" width="14" height="900"/>
+  <path d="M1503 80L740 560M1503 130L740 580M1503 80L0 330" stroke="#1a1815" stroke-width="2.2" fill="none"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+
+<!-- 02 The Handcart -->
+<g id="p02">
+  <defs><g id="sack"><rect width="96" height="70" rx="22"/><path d="M14 22Q48 34 82 22" fill="none" stroke="#78736a" stroke-width="3"/></g></defs>
+  <rect width="1600" height="660" class="g6"/><rect width="1600" height="660" fill="url(#brick)" opacity=".6"/>
+  <circle cx="0" cy="360" r="760" fill="url(#sun)"/>
+  <path class="g1" d="M360 660V340Q360 210 480 210Q600 210 600 340V660Z"/><path class="g3" d="M404 660V350Q404 262 480 262Q556 262 556 350V660Z"/>
+  <circle cx="480" cy="360" r="90" fill="url(#sun)" opacity=".7"/><circle cx="480" cy="360" r="11" class="g9"/>
+  <path d="M820 120L1600 70V250H820Z" fill="url(#stripe)"/>
+  <path class="g3" d="M820 248q40 46 80 0q40 46 80 0q40 46 80 0q40 46 80 0q40 46 80 0q40 46 80 0q40 46 80 0q40 46 80 0q40 46 80 0q40 46 80 0L1620 240H820Z"/>
+  <rect class="g1" x="840" y="250" width="10" height="410"/>
+  <g class="g8" stroke="#78736a" stroke-width="2"><use href="#sack" x="1130" y="570"/><use href="#sack" x="1226" y="570"/><use href="#sack" x="1322" y="570"/><use href="#sack" x="1418" y="570"/><use href="#sack" x="1178" y="500"/><use href="#sack" x="1274" y="500"/><use href="#sack" x="1370" y="500"/><use href="#sack" x="1226" y="430"/><use href="#sack" x="1322" y="430"/></g>
+  <rect y="650" width="1600" height="350" fill="url(#road)"/><rect y="650" width="1600" height="350" fill="url(#cob)" opacity=".5"/>
+  <path fill="#000" opacity=".4" d="M285 832L322 832L880 905L790 930ZM560 832L980 832L1400 912L1010 935Z"/>
+  <g class="g8" stroke="#78736a" stroke-width="2"><use href="#sack" x="590" y="610"/><use href="#sack" x="690" y="610"/><use href="#sack" x="790" y="610"/><use href="#sack" x="640" y="542"/></g>
+  <rect class="g2" x="560" y="680" width="420" height="58"/><rect class="g1" x="560" y="734" width="420" height="10"/>
+  <path d="M560 700L338 706M560 722L338 724" stroke="#1a1815" stroke-width="10" stroke-linecap="round"/>
+  <use href="#wh" transform="translate(790 736) scale(1.34)"/>
+  <use href="#fig" class="g0" transform="translate(300 830) scale(2.4)"/>
+  <path d="M300 650L338 704" stroke="#0b0a09" stroke-width="16" stroke-linecap="round"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+
+<!-- 03 Shutters Down at the Cafe Zahir -->
+<g id="p03">
+  <rect width="1600" height="790" class="g6"/><rect class="g4" width="1600" height="110"/><rect class="g2" y="104" width="1600" height="14"/>
+  <path d="M0 0H1600V40H0Z" class="g3"/>
+  <rect class="g1" x="180" y="170" width="1200" height="96"/>
+  <text x="780" y="240" text-anchor="middle" class="g8" font-family="Bodoni Moda, serif" font-size="68" letter-spacing="26">CAFÉ ZAHIR</text>
+  <rect class="g1" x="150" y="316" width="400" height="464"/><rect x="162" y="346" width="376" height="422" fill="url(#slat)"/><rect class="g2" x="150" y="316" width="400" height="30"/>
+  <rect class="g1" x="840" y="316" width="580" height="464"/><rect x="852" y="346" width="556" height="422" fill="url(#slat)"/><rect class="g2" x="840" y="316" width="580" height="30"/>
+  <rect class="g1" x="610" y="316" width="190" height="464"/><rect class="g7" x="632" y="340" width="146" height="440"/><rect x="632" y="340" width="146" height="440" fill="url(#shaft)"/>
+  <path fill="url(#shaft)" d="M1600 0V260L700 790H430Z" opacity=".7"/>
+  <path fill="#000" opacity=".3" d="M860 346L1408 346L1408 470L860 590Z"/>
+  <rect y="780" width="1600" height="220" fill="url(#road)"/><rect y="780" width="1600" height="220" fill="url(#cob)" opacity=".45"/><rect class="g5" x="600" y="780" width="210" height="16"/>
+  <path fill="#000" opacity=".5" d="M668 790L742 790L370 965L240 925Z"/>
+  <use href="#fig" class="g0" transform="translate(704 780) scale(3.4)"/>
+  <g fill="none" stroke="#1a1815" stroke-width="7" stroke-linecap="round"><path d="M1480 790V650M1480 676H1556M1556 790V650M1480 720H1556"/><path d="M1432 706H1590M1510 706V792"/></g>
+  <path fill="#000" opacity=".4" d="M1440 796L1600 796L1600 900L1360 900Z"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+
+<!-- 04 Washing Line, Fourth Floor (portrait) -->
+<g id="p04">
+  <defs>
+    <path id="shirt" d="M-30 0H30L50 34L38 46L30 34V132H-30V34L-38 46L-50 34Z"/>
+    <path id="sheet" d="M0 0H120V200Q60 214 0 200Z"/>
+    <path id="trs" d="M-28 0H28L30 150H6L0 60L-6 150H-30Z"/>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#skyA)"/>
+  <rect class="g5" x="300" y="560" width="420" height="690"/><rect x="300" y="560" width="420" height="690" fill="url(#win)"/><rect class="g4" x="420" y="470" width="50" height="100"/><path class="g3" d="M290 570L720 540V582H290Z"/>
+  <rect class="g2" width="300" height="1250"/><rect class="g4" x="720" width="280" height="1250"/>
+  <g class="g1"><rect x="40" y="100" width="180" height="250"/><rect x="40" y="420" width="180" height="250"/><rect x="40" y="740" width="180" height="250"/><rect x="40" y="1060" width="180" height="190"/><rect x="770" y="100" width="170" height="250"/><rect x="770" y="420" width="170" height="250"/><rect x="770" y="1060" width="170" height="190"/></g>
+  <g class="g5"><rect x="30" y="350" width="200" height="12"/><rect x="30" y="670" width="200" height="12"/><rect x="30" y="990" width="200" height="12"/></g><g class="g7"><rect x="760" y="350" width="190" height="12"/><rect x="760" y="670" width="190" height="12"/><rect x="760" y="990" width="190" height="12"/></g>
+  <path class="g3" d="M222 100L276 120V330L222 350ZM222 420L276 440V650L222 670Z"/>
+  <rect class="g6" x="780" y="760" width="150" height="210"/><circle class="g0" cx="855" cy="846" r="26"/><path class="g0" d="M800 970Q805 890 855 884Q905 890 910 970Z"/><rect class="g1" x="770" y="740" width="170" height="22"/>
+  <path d="M300 330Q510 400 720 300M300 560Q510 640 720 520M300 850Q510 930 720 800" stroke="#1a1815" stroke-width="2.6" fill="none"/>
+  <g class="g2" stroke="#d9d4c7" stroke-width="2">
+    <use href="#shirt" transform="translate(345 343)"/><use href="#sheet" transform="translate(440 358)"/><use href="#shirt" transform="translate(610 341)"/><use href="#shirt" transform="translate(668 323) scale(.7)"/>
+    <use href="#trs" transform="translate(380 583)"/><use href="#sheet" transform="translate(470 590)"/><use href="#shirt" transform="translate(640 558)"/>
+    <use href="#sheet" transform="translate(330 870) scale(1.1)"/><use href="#shirt" transform="translate(520 878)"/><use href="#trs" transform="translate(610 858)"/>
+  </g>
+  <path fill="url(#shaft)" d="M700 0H1000L500 1250H200Z"/>
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</g>
+
+<!-- 05 The Barber's Window -->
+<g id="p05">
+  <defs><path id="opp" d="M204 484V300H340V240H520V320H700V210H900V300H1100V250H1396V484Z"/></defs>
+  <rect width="1600" height="1000" class="g5"/><rect x="200" y="100" width="1200" height="780" class="g3"/>
+  <rect class="g1" x="480" y="230" width="380" height="330"/><rect class="g7" x="494" y="244" width="352" height="302"/><rect x="494" y="244" width="352" height="302" fill="url(#shaft)"/><path class="g3" d="M600 546V430Q600 360 670 360Q740 360 740 430V546Z"/>
+  <rect class="g2" x="940" y="370" width="320" height="10"/><rect class="g2" x="940" y="520" width="320" height="10"/>
+  <g class="g6"><rect x="960" y="312" width="26" height="58"/><rect x="1000" y="326" width="30" height="44"/><rect x="1046" y="304" width="24" height="66"/><rect x="1090" y="322" width="34" height="48"/><rect x="1140" y="310" width="22" height="60"/><rect x="1180" y="330" width="40" height="40"/><rect x="970" y="466" width="40" height="54"/><rect x="1030" y="478" width="28" height="42"/><rect x="1090" y="462" width="34" height="58"/><rect x="1150" y="476" width="46" height="44"/></g>
+  <rect class="g2" x="200" y="810" width="1200" height="70"/><rect x="200" y="810" width="1200" height="70" fill="url(#check)" opacity=".75"/>
+  <path class="g1" d="M590 670V520Q590 490 620 490H740Q770 490 770 520V670Z"/><path class="g1" d="M560 770V700Q560 660 600 660H760Q800 660 800 700V770Z"/><rect class="g0" x="640" y="450" width="90" height="48" rx="14"/><rect class="g0" x="660" y="770" width="50" height="90"/><ellipse class="g0" cx="685" cy="868" rx="90" ry="12"/>
+  <g opacity=".55">
+    <rect x="204" y="104" width="1192" height="380" fill="url(#skyA)"/>
+    <use href="#opp" class="g4"/><use href="#opp" fill="url(#win)"/>
+    <path d="M204 160L1396 220M204 210L1396 130" stroke="#1a1815" stroke-width="3" fill="none"/>
+    <use href="#fig" class="g1" transform="translate(1100 880) scale(5.2)"/>
+  </g>
+  <path d="M420 100L620 100L360 880L160 880Z" fill="#fff" opacity=".07"/><path d="M700 100L760 100L500 880L440 880Z" fill="#fff" opacity=".06"/>
+  <text x="640" y="190" text-anchor="middle" class="g9" font-family="Bodoni Moda, serif" font-size="54" letter-spacing="22">BARBIER</text>
+  <rect x="200" y="100" width="1200" height="780" fill="none" stroke="#1a1815" stroke-width="28"/><path d="M1000 100V880" stroke="#1a1815" stroke-width="18"/><rect class="g2" x="170" y="880" width="1260" height="44"/>
+  <rect x="82" y="140" width="64" height="700" rx="32" fill="url(#stripeD)"/><rect class="g1" x="74" y="120" width="80" height="34" rx="8"/><rect class="g1" x="74" y="826" width="80" height="34" rx="8"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+
+<!-- 06 Under the Awning, Rain -->
+<g id="p06">
+  <defs><g id="umb"><path d="M-110 0Q0 -92 110 0Q55 -22 0 -16Q-55 -22 -110 0Z"/><path d="M0 -16V96" stroke="#0b0a09" stroke-width="4" fill="none"/></g></defs>
+  <rect width="1600" height="1000" class="g3"/><rect y="150" width="1600" height="560" class="g2"/>
+  <rect class="g9" x="820" y="270" width="660" height="420"/><rect x="760" y="210" width="780" height="540" fill="url(#sun)" opacity=".55"/>
+  <g class="g7"><rect x="880" y="540" width="120" height="150"/><rect x="1090" y="460" width="100" height="230"/><rect x="1300" y="500" width="130" height="190"/></g>
+  <path d="M1040 270V690M1260 270V690M820 480H1480" stroke="#3d3933" stroke-width="10"/>
+  <rect class="g1" x="140" y="300" width="300" height="410"/><rect class="g5" x="180" y="340" width="90" height="300"/>
+  <path d="M0 0H1600V200H0Z" fill="url(#stripe)"/>
+  <path fill="url(#stripe)" d="M0 198q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0q50 56 100 0V190H0Z"/>
+  <path d="M50 234v70M150 234v50M250 234v84M350 234v60M450 234v76M550 234v52M650 234v80M750 234v62M850 234v74M950 234v54M1050 234v86M1150 234v58M1250 234v72M1350 234v50M1450 234v78M1550 234v60" stroke="#f0ebdd" stroke-width="2" opacity=".6"/>
+  <rect y="710" width="1600" height="290" fill="url(#road)"/><rect x="800" y="710" width="700" height="290" fill="url(#shaft)"/>
+  <g class="g1"><use href="#fig" transform="translate(120 790) scale(3.1)"/><use href="#fig" transform="translate(230 790) scale(3.2)"/><use href="#fig" transform="translate(350 790) scale(3)"/><use href="#fig" transform="translate(440 790) scale(3.2)"/><use href="#fig" transform="translate(540 790) scale(3.1)"/><use href="#fig" transform="translate(640 790) scale(3.3)"/><use href="#fig" transform="translate(740 790) scale(3.1)"/><use href="#fig" transform="translate(860 790) scale(3.2)"/><use href="#fig" transform="translate(980 790) scale(3)"/><use href="#fig" transform="translate(1090 790) scale(3.3)"/><use href="#fig" transform="translate(1210 790) scale(3.1)"/><use href="#fig" transform="translate(1330 790) scale(3.2)"/><use href="#fig" transform="translate(1450 790) scale(3)"/><use href="#fig" transform="translate(1540 790) scale(3.2)"/></g>
+  <g class="g1"><use href="#umb" transform="translate(640 490)"/><use href="#umb" transform="translate(1130 470) rotate(-6)"/><use href="#umb" transform="translate(300 510) rotate(5)"/></g>
+  <g class="g0"><use href="#fig" transform="translate(90 960) scale(4.3)"/><use href="#fig" transform="translate(300 960) scale(4.4)"/><use href="#fig" transform="translate(520 960) scale(4.2)"/><use href="#fig" transform="translate(760 960) scale(4.5)"/><use href="#fig" transform="translate(1010 960) scale(4.3)"/><use href="#fig" transform="translate(1240 960) scale(4.4)"/><use href="#fig" transform="translate(1480 960) scale(4.2)"/></g>
+  <rect width="1600" height="1000" fill="url(#rain)" opacity=".6"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+
+<!-- 07 One Figure on the Stair (portrait) -->
+<g id="p07">
+  <rect width="1000" height="1250" class="g2"/>
+  <path d="M310 520V250Q310 90 500 90Q690 90 690 250V520Z" class="g9"/><circle cx="500" cy="380" r="440" fill="url(#sun)"/>
+  <path class="g1" d="M290 520V250Q290 70 500 70Q710 70 710 250V520H690V250Q690 90 500 90Q310 90 310 250V520Z"/>
+  <path class="g2" d="M0 0H310V520L120 1250H0Z"/><path class="g3" d="M1000 0H690V520L880 1250H1000Z"/>
+  <rect class="g1" x="190" y="0" width="62" height="600"/><rect class="g2" x="748" y="0" width="62" height="600"/>
+  <path d="M120 1250H880L690 520H310Z" fill="url(#stairs)"/>
+  <path d="M310 520H690L880 1250H120Z" fill="url(#shaft)" opacity=".55"/>
+  <path fill="none" stroke="#1a1815" stroke-width="5" d="M138 1180H862M162 1090H838M183 1010H817M201 940H799M216 880H784M231 825H769M243 778H757M254 737H746M263 702H737M270 672H730M277 646H723M283 624H717M288 604H712M293 586H707"/>
+  <path fill="none" stroke="#f0ebdd" stroke-width="3" opacity=".55" d="M138 1172H862M162 1082H838M183 1002H817M201 932H799M216 872H784M231 817H769M243 770H757M254 729H746M263 694H737M270 664H730M277 638H723M283 616H717M288 596H712M293 578H707"/>
+  <path d="M130 1130L305 570M870 1130L695 570" stroke="#0b0a09" stroke-width="10" fill="none"/>
+  <path fill="#000" opacity=".4" d="M270 600L300 600L190 1250L70 1250ZM330 600L350 600L420 1250L330 1250ZM720 600L750 600L880 1250L760 1250Z"/>
+  <use href="#fig" class="g0" transform="translate(500 790) scale(2.3)"/>
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+</g>
+
+<!-- 08 Crossing, Wet Cobbles -->
+<g id="p08">
+  <rect width="1600" height="440" fill="url(#skyB)"/>
+  <rect class="g5" x="560" y="300" width="480" height="142"/><rect x="560" y="300" width="480" height="142" fill="url(#win)" opacity=".7"/><path d="M700 300V140H900M700 160L800 140" stroke="#3d3933" stroke-width="8" fill="none"/>
+  <path class="g3" d="M0 20L560 307V493L0 640Z"/><path d="M0 20L560 307V493L0 640Z" fill="url(#win)" opacity=".35"/>
+  <path class="g4" d="M1600 0L1040 301V505L1600 680Z"/><path d="M1600 0L1040 301V505L1600 680Z" fill="url(#win)" opacity=".35"/>
+  <path fill="url(#road)" d="M0 640L560 493V440H1040V505L1600 680V1000H0Z"/><path fill="url(#cob)" opacity=".7" d="M0 640L560 493V440H1040V505L1600 680V1000H0Z"/>
+  <path d="M560 460H1040L1300 1000H300Z" fill="url(#shaft)" opacity=".4"/>
+  <path fill="#d9d4c7" opacity=".7" d="M300 1000L390 1000L678 600L651 600ZM450 1000L540 1000L723 600L696 600ZM600 1000L690 1000L768 600L741 600ZM750 1000L840 1000L812 600L785 600ZM900 1000L990 1000L857 600L830 600ZM1050 1000L1140 1000L901 600L874 600ZM1200 1000L1290 1000L946 600L919 600Z"/>
+  <rect class="g1" x="616" y="360" width="6" height="120"/><circle cx="619" cy="356" r="9" class="g9"/>
+  <circle cx="1100" cy="330" r="280" fill="url(#sun)"/><rect class="g1" x="1094" y="340" width="12" height="400"/><circle cx="1100" cy="330" r="16" class="g9"/>
+  <rect x="1066" y="742" width="68" height="258" fill="url(#shaft)" filter="url(#soft)"/><ellipse cx="1100" cy="870" rx="170" ry="24" fill="#f0ebdd" opacity=".13"/>
+  <g class="g0" opacity=".3" filter="url(#soft)"><use href="#fig" transform="translate(800 705) scale(2.4 -2.4)"/></g>
+  <use href="#fig" class="g0" transform="translate(800 705) scale(2.4)"/>
+  <g class="g0"><path d="M-120 0Q0 -96 120 0Q60 -22 0 -16Q-60 -22 -120 0Z" transform="translate(790 470)"/></g>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+
+<!-- 09 Oranges, Closing Time -->
+<g id="p09">
+  <defs><g id="or"><circle r="27"/><ellipse cx="-9" cy="-10" rx="10" ry="6" fill="#fff" opacity=".3"/><circle cx="2" cy="-25" r="3.5" fill="#1a1815"/></g></defs>
+  <rect width="1600" height="1000" class="g2"/>
+  <rect class="g4" x="1100" y="260" width="340" height="300"/><path d="M1270 260V560M1100 410H1440" stroke="#1a1815" stroke-width="10"/>
+  <circle cx="540" cy="390" r="400" fill="url(#sun)"/><circle cx="1080" cy="390" r="400" fill="url(#sun)"/>
+  <path class="g3" d="M120 0H1480V140L1300 230H300L120 140Z"/><path d="M400 0V210M800 0V230M1200 0V210" stroke="#1a1815" stroke-width="4" opacity=".6"/>
+  <path d="M540 220V366M1080 220V366" stroke="#0b0a09" stroke-width="3"/><circle cx="540" cy="380" r="16" class="g9"/><circle cx="1080" cy="380" r="16" class="g9"/>
+  <rect y="830" width="1600" height="170" class="g1"/>
+  <rect class="g3" x="360" y="640" width="880" height="190"/><path d="M360 700H1240M360 760H1240" stroke="#0b0a09" stroke-width="6"/><rect class="g1" x="340" y="630" width="920" height="16"/>
+  <g class="g7"><use href="#or" x="632" y="603"/><use href="#or" x="688" y="603"/><use href="#or" x="744" y="603"/><use href="#or" x="800" y="603"/><use href="#or" x="856" y="603"/><use href="#or" x="912" y="603"/><use href="#or" x="968" y="603"/><use href="#or" x="688" y="503"/><use href="#or" x="744" y="503"/><use href="#or" x="800" y="503"/><use href="#or" x="856" y="503"/><use href="#or" x="912" y="503"/><use href="#or" x="744" y="403"/><use href="#or" x="800" y="403"/><use href="#or" x="856" y="403"/><use href="#or" x="800" y="303"/><use href="#or" x="250" y="900"/><use href="#or" x="1440" y="884"/></g>
+  <g class="g8"><use href="#or" x="660" y="553"/><use href="#or" x="716" y="553"/><use href="#or" x="772" y="553"/><use href="#or" x="828" y="553"/><use href="#or" x="884" y="553"/><use href="#or" x="940" y="553"/><use href="#or" x="716" y="453"/><use href="#or" x="772" y="453"/><use href="#or" x="828" y="453"/><use href="#or" x="884" y="453"/><use href="#or" x="772" y="353"/><use href="#or" x="828" y="353"/><use href="#or" x="1312" y="906"/></g>
+  <path d="M1300 230L1338 560" stroke="#bcb7ab" stroke-width="3"/>
+  <use href="#fig" class="g0" transform="translate(1390 900) scale(3.4)"/>
+  <path d="M1384 640L1338 560" stroke="#0b0a09" stroke-width="16" stroke-linecap="round"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+
+<!-- 10 Cyclist at the Harbour Wall -->
+<g id="p10">
+  <rect width="1600" height="540" fill="url(#skyA)"/>
+  <circle cx="1120" cy="480" r="500" fill="url(#sun)"/><circle cx="1120" cy="470" r="34" fill="#fffdf4"/>
+  <path d="M300 160q14-16 28 0q14-16 28 0M520 100q10-12 20 0q10-12 20 0M420 230q8-9 16 0q8-9 16 0" stroke="#1a1815" stroke-width="3" fill="none"/>
+  <rect y="520" width="1600" height="200" fill="url(#seaG)"/>
+  <g fill="#fffdf4" opacity=".85"><rect x="1060" y="530" width="120" height="4"/><rect x="1030" y="548" width="170" height="5"/><rect x="1080" y="566" width="110" height="5"/><rect x="1000" y="588" width="210" height="6"/><rect x="1050" y="612" width="150" height="6"/><rect x="990" y="640" width="240" height="7"/><rect x="1040" y="672" width="160" height="7"/></g>
+  <rect class="g4" x="1260" y="500" width="340" height="20"/><path class="g3" d="M1480 500V420L1496 400L1512 420V500Z"/>
+  <path class="g2" d="M260 522l20 16h110l20-16ZM520 522l16 12h84l16-12Z"/><path d="M330 520V440M575 520V462" stroke="#2a2723" stroke-width="4"/>
+  <rect class="g5" x="0" y="690" width="1600" height="100"/><rect class="g7" x="0" y="676" width="1600" height="16"/>
+  <path d="M0 740H1600M140 692V740M330 692V740M520 692V740M710 692V740M900 692V740M1090 692V740M1280 692V740M1470 692V740M235 740V790M425 740V790M615 740V790M805 740V790M995 740V790M1185 740V790M1375 740V790M1565 740V790" stroke="#3d3933" stroke-width="3" fill="none"/>
+  <rect y="790" width="1600" height="210" fill="url(#road)"/><rect y="790" width="1600" height="210" fill="url(#cob)" opacity=".5"/>
+  <path class="g1" d="M180 810V750Q200 735 220 750V810ZM1300 810V750Q1320 735 1340 750V810Z"/>
+  <path fill="#000" opacity=".5" d="M600 958L860 958L560 1000L300 1000Z"/>
+  <g fill="none" stroke="#0b0a09" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#wh" transform="translate(620 890) scale(.95)"/><use href="#wh" transform="translate(840 890) scale(.95)"/>
+    <path stroke-width="9" d="M620 890L700 810L800 810L840 890M700 810L735 890L620 890M735 890L800 810M800 810L812 770L842 764"/>
+    <path stroke-width="12" d="M690 800H724"/><path stroke-width="22" d="M706 790L752 846L736 892"/><path stroke-width="34" d="M708 786L786 712"/><path stroke-width="14" d="M786 722L830 762"/>
+    <circle cx="806" cy="690" r="19" fill="#0b0a09" stroke="none"/>
+  </g>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</g>
+</svg>
+
+<!-- ========== HEADER ========== -->
+<header class="bar" data-component="nav:slim-bar">
+  <h1 class="wordmark"><span class="wm-long">Noor Photographic Archive</span><span class="wm-short">Noor Archive</span></h1>
+  <button class="index-btn" type="button" id="index-open" aria-haspopup="dialog">Index</button>
+</header>
+
+<!-- ========== PLATE COUNTER ========== -->
+<nav class="counter" aria-label="Plates" data-component="nav:plate-counter">
+  <p class="counter__num"><span class="sr-only">Plate </span><span id="cnum">01</span><span class="sr-only"> of 10</span></p>
+  <span class="counter__line" aria-hidden="true"></span>
+  <p class="counter__total" aria-hidden="true">10</p>
+  <ol class="counter__ticks">
+    <li><button class="counter__tick" type="button" data-go="0" aria-label="Plate 1" aria-current="true"></button></li>
+    <li><button class="counter__tick" type="button" data-go="1" aria-label="Plate 2"></button></li>
+    <li><button class="counter__tick" type="button" data-go="2" aria-label="Plate 3"></button></li>
+    <li><button class="counter__tick" type="button" data-go="3" aria-label="Plate 4"></button></li>
+    <li><button class="counter__tick" type="button" data-go="4" aria-label="Plate 5"></button></li>
+    <li><button class="counter__tick" type="button" data-go="5" aria-label="Plate 6"></button></li>
+    <li><button class="counter__tick" type="button" data-go="6" aria-label="Plate 7"></button></li>
+    <li><button class="counter__tick" type="button" data-go="7" aria-label="Plate 8"></button></li>
+    <li><button class="counter__tick" type="button" data-go="8" aria-label="Plate 9"></button></li>
+    <li><button class="counter__tick" type="button" data-go="9" aria-label="Plate 10"></button></li>
+  </ol>
+</nav>
+
+<div id="dot" class="dot" aria-hidden="true"></div>
+<p id="live" class="sr-only" aria-live="polite"></p>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== 01 ===== -->
+<section class="room is-active" id="plate-01" data-plate="01" aria-labelledby="t01" data-component="hero:first-plate">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 01, Tram Stop, Afternoon. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d01" data-plate="01">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p01"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p01"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d01">A tram stop on a wide street in low sun. Three people wait under a shelter on the right and a tram approaches in the distance. A pole casts a long shadow across the road.</p>
+    </div>
+    <figcaption class="label" data-component="section:wall-label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>01</span><h2 class="plate-title" id="t01">Tram Stop, Afternoon</h2></div>
+      <p class="label__note">The tram was late. Nobody in the frame is looking at it.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Harbour Road, 1936</p>
+        <p class="d-by">Samir Khoury</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1936-0417</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2001">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 02 ===== -->
+<section class="room" id="plate-02" data-plate="02" aria-labelledby="t02">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 02, The Handcart. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d02" data-plate="02">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p02"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p02"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d02">A boy leans into the handles of a handcart loaded with sacks of salt, in front of an archway. Long shadows fall to the right.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>02</span><h2 class="plate-title" id="t02">The Handcart</h2></div>
+      <p class="label__note">Forty kilos of salt, one boy, and the only slope on the street.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Salt Market, 1941</p>
+        <p class="d-by">Leila Mansour</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1941-0088</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2002">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 03 ===== -->
+<section class="room" id="plate-03" data-plate="03" aria-labelledby="t03">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 03, Shutters Down at the Café Zahir. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d03" data-plate="03">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p03"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p03"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d03">The shuttered front of a café at four in the afternoon. A man stands in the open doorway left of centre.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>03</span><h2 class="plate-title" id="t03">Shutters Down at the Café Zahir</h2></div>
+      <p class="label__note">Shot at 4 p.m. The owner is standing in the doorway, left of centre. Find him.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Old Quay, 1948</p>
+        <p class="d-by">Anwar Zeidan</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1948-0231</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2003">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 04 ===== -->
+<section class="room" id="plate-04" data-plate="04" aria-labelledby="t04">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--port" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 04, Washing Line, Fourth Floor. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d04" data-plate="04">
+        <svg class="layer base" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p04"/></svg>
+        <svg class="layer lit" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p04"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d04">Looking up between two buildings at laundry hung on lines across a courtyard. A woman is at a window on the right.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>04</span><h2 class="plate-title" id="t04">Washing Line, Fourth Floor</h2></div>
+      <p class="label__note">Someone hung this line who could reach it from two windows.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Tanners' Row, 1952</p>
+        <p class="d-by">Samir Khoury</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1952-0764</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2004">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 05 ===== -->
+<section class="room" id="plate-05" data-plate="05" aria-labelledby="t05">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 05, The Barber's Window. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d05" data-plate="05">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p05"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p05"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d05">A barber's shop window. Inside, a chair and a mirror. In the glass, the street opposite and a man walking past.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>05</span><h2 class="plate-title" id="t05">The Barber's Window</h2></div>
+      <p class="label__note">Two streets in one pane. The man outside is walking. The chair inside is empty.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Rue des Orfèvres, 1955</p>
+        <p class="d-by">Marta Veloso</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1955-0319</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2005">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 06 ===== -->
+<section class="room" id="plate-06" data-plate="06" aria-labelledby="t06">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 06, Under the Awning, Rain. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d06" data-plate="06">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p06"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p06"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d06">A crowd sheltering under a striped awning in heavy rain, with a lit shop window behind them.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>06</span><h2 class="plate-title" id="t06">Under the Awning, Rain</h2></div>
+      <p class="label__note">Twenty people, one awning, and nobody wants to leave first.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Market Hall, 1957</p>
+        <p class="d-by">Idris Barak</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1957-0522</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2006">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 07 ===== -->
+<section class="room" id="plate-07" data-plate="07" aria-labelledby="t07">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--port" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 07, One Figure on the Stair. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d07" data-plate="07">
+        <svg class="layer base" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p07"/></svg>
+        <svg class="layer lit" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p07"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d07">A single figure climbs a wide stone staircase toward a bright doorway. Columns throw long shadows on the steps. The figure casts none.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>07</span><h2 class="plate-title" id="t07">One Figure on the Stair</h2></div>
+      <p class="label__note">The only print in the archive with a figure and no shadow.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Customs House, 1961</p>
+        <p class="d-by">Leila Mansour</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1961-0146</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2007">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 08 ===== -->
+<section class="room" id="plate-08" data-plate="08" aria-labelledby="t08">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 08, Crossing, Wet Cobbles. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d08" data-plate="08">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p08"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p08"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d08">A pedestrian with an umbrella on a painted crossing over wet cobbles, with a street lamp and its reflection at the right.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>08</span><h2 class="plate-title" id="t08">Crossing, Wet Cobbles</h2></div>
+      <p class="label__note">The lamp is at the right of the frame. Its reflection runs down the middle.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Harbour Road, 1964</p>
+        <p class="d-by">Hana Qasim</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1964-0903</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2008">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 09 ===== -->
+<section class="room" id="plate-09" data-plate="09" aria-labelledby="t09">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 09, Oranges, Closing Time. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d09" data-plate="09">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p09"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p09"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d09">A fruit stall at closing time. A pyramid of oranges under two hanging bulbs, and the vendor reaching up to pull down the awning.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>09</span><h2 class="plate-title" id="t09">Oranges, Closing Time</h2></div>
+      <p class="label__note">The vendor is pulling the awning down. The oranges are the last thing still lit.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">Fruit Row, 1971</p>
+        <p class="d-by">Anwar Zeidan</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1971-0275</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2009">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 10 ===== -->
+<section class="room" id="plate-10" data-plate="10" aria-labelledby="t10">
+  <figure class="frame">
+    <div class="stage">
+      <div class="print print--land" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 10, Cyclist at the Harbour Wall. Move the pointer to light the print. Press Enter to hold the light." aria-describedby="d10" data-plate="10">
+        <svg class="layer base" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p10"/></svg>
+        <svg class="layer lit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p10"/></svg>
+        <span class="grain" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <p class="hint" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="d10">A cyclist rides along a harbour wall toward a low sun over the sea, throwing a long shadow behind.</p>
+    </div>
+    <figcaption class="label">
+      <div class="label__id"><span class="plate-no"><span class="sr-only">Plate </span>10</span><h2 class="plate-title" id="t10">Cyclist at the Harbour Wall</h2></div>
+      <p class="label__note">Last plate. The sun is in front of the camera and the shadow is behind the rider.</p>
+      <button class="light-toggle" type="button" title="Switch between the lamp and full exposure"><span class="lt-k">Light:</span> <span class="lt-v">Lamp</span></button>
+      <div class="label__data">
+        <p class="d-place">East Mole, 1978</p>
+        <p class="d-by">Marta Veloso</p>
+        <p class="d-medium">Gelatin silver print, 30 × 40 cm, edition of 12</p>
+        <p class="d-acc">Acc. NPA-1978-0610</p>
+        <p class="d-note">Printed from the original negative on fibre paper.</p>
+      </div>
+      <p class="label__act"><a class="enquire" href="mailto:archive@noor-photo.example?subject=Print%20enquiry%3A%20Plate%2010">Enquire about this print</a><span class="price">Print from £340</span></p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== 11 The Print Shop ===== -->
+<section class="shop" id="shop" aria-labelledby="shop-title" data-component="section:print-shop">
+  <div class="shop-copy" data-field="shop">
+    <div class="shop-base">
+      <h2 class="shop-title" id="shop-title">The Print Shop</h2>
+      <p class="shop-lede">Every print is made by hand from the original negative, in the room below this one. Fibre paper, selenium toned, dried flat for three days. We write the plate number on the back in pencil.</p>
+      <table class="sizes">
+        <caption class="sr-only">Print sizes and prices</caption>
+        <thead class="sr-only"><tr><th scope="col">Size</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">20 × 25 cm</th><td>£340</td></tr>
+          <tr><th scope="row">30 × 40 cm</th><td>£520</td></tr>
+          <tr><th scope="row">40 × 50 cm</th><td>£780</td></tr>
+          <tr><th scope="row">50 × 60 cm</th><td>£1,150</td></tr>
+        </tbody>
+      </table>
+      <p class="shop-act"><a class="btn" href="mailto:archive@noor-photo.example?subject=Request%20a%20print">Request a print</a></p>
+      <p class="shop-contact">14 Quay Lane. By appointment. <span class="nb">archive@noor-photo.example</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" data-component="footer:colophon">
+  <p class="footer__line"><span>Noor Photographic Archive</span><span>14 Quay Lane</span><span>By appointment</span><span>archive@noor-photo.example</span></p>
+  <p class="footer__sign">Lights down since 1931. Nothing on this page moves unless you do.</p>
+</footer>
+
+<!-- ========== INDEX DIALOG ========== -->
+<dialog class="index" id="index" aria-labelledby="index-title" data-component="gallery:plate-index">
+  <div class="index__bar">
+    <h2 class="index__title" id="index-title">Index</h2>
+    <button class="index__close" type="button" id="index-close">Close</button>
+  </div>
+  <ol class="index__list">
+    <li><button type="button" class="row" data-go="0"><span class="r-no">01</span><span class="r-title">Tram Stop, Afternoon</span><span class="r-place">Harbour Road</span><span class="r-year">1936</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p01"/></svg></button></li>
+    <li><button type="button" class="row" data-go="1"><span class="r-no">02</span><span class="r-title">The Handcart</span><span class="r-place">Salt Market</span><span class="r-year">1941</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p02"/></svg></button></li>
+    <li><button type="button" class="row" data-go="2"><span class="r-no">03</span><span class="r-title">Shutters Down at the Café Zahir</span><span class="r-place">Old Quay</span><span class="r-year">1948</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p03"/></svg></button></li>
+    <li><button type="button" class="row" data-go="3"><span class="r-no">04</span><span class="r-title">Washing Line, Fourth Floor</span><span class="r-place">Tanners' Row</span><span class="r-year">1952</span><svg class="thumb" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p04"/></svg></button></li>
+    <li><button type="button" class="row" data-go="4"><span class="r-no">05</span><span class="r-title">The Barber's Window</span><span class="r-place">Rue des Orfèvres</span><span class="r-year">1955</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p05"/></svg></button></li>
+    <li><button type="button" class="row" data-go="5"><span class="r-no">06</span><span class="r-title">Under the Awning, Rain</span><span class="r-place">Market Hall</span><span class="r-year">1957</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p06"/></svg></button></li>
+    <li><button type="button" class="row" data-go="6"><span class="r-no">07</span><span class="r-title">One Figure on the Stair</span><span class="r-place">Customs House</span><span class="r-year">1961</span><svg class="thumb" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p07"/></svg></button></li>
+    <li><button type="button" class="row" data-go="7"><span class="r-no">08</span><span class="r-title">Crossing, Wet Cobbles</span><span class="r-place">Harbour Road</span><span class="r-year">1964</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p08"/></svg></button></li>
+    <li><button type="button" class="row" data-go="8"><span class="r-no">09</span><span class="r-title">Oranges, Closing Time</span><span class="r-place">Fruit Row</span><span class="r-year">1971</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p09"/></svg></button></li>
+    <li><button type="button" class="row" data-go="9"><span class="r-no">10</span><span class="r-title">Cyclist at the Harbour Wall</span><span class="r-place">East Mole</span><span class="r-year">1978</span><svg class="thumb" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#p10"/></svg></button></li>
+    <li><button type="button" class="row row--shop" data-go="10"><span class="r-no">11</span><span class="r-title">The Print Shop</span><span class="r-place">14 Quay Lane</span><span class="r-year">By appointment</span></button></li>
+  </ol>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Dispatch — live demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #eceae5; color: #1c2420; font: 14px/1.45 system-ui, sans-serif; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; }
+  .top h1 { margin: 0; font-size: 17px; }
+  .top p { margin: 0; color: #5f6a64; flex: 1 1 260px; }
+  .cols { display: grid; grid-template-columns: 280px minmax(0, 1fr) 280px; gap: 14px; padding: 0 16px 16px; align-items: start; }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  section { background: #fff; border-radius: 20px; padding: 14px; box-shadow: 0 1px 0 rgb(0 0 0 / 0.06); }
+  .phone { border: 8px solid #15181a; border-radius: 34px; min-height: 480px; }
+  h2 { margin: 0 0 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5f6a64; }
+  button { font: 600 13px system-ui, sans-serif; border: 1px solid #d4d8d5; background: #fff; border-radius: 10px; padding: 8px 12px; cursor: pointer; color: inherit; }
+  button.go { background: #1f6f4a; border-color: #1f6f4a; color: #fff; width: 100%; padding: 13px; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button:focus-visible, select:focus-visible { outline: 3px solid #d79a3c; outline-offset: 2px; }
+  select { width: 100%; font: 600 16px system-ui, sans-serif; border: 0; background: #f4f5f3; border-radius: 10px; padding: 9px; margin-bottom: 12px; }
+  .card { text-align: center; background: #f4f5f3; border-radius: 16px; padding: 18px 12px; margin-bottom: 12px; }
+  .card strong { display: block; font-size: 19px; line-height: 1.25; margin-bottom: 4px; }
+  .card span { color: #5f6a64; }
+  .counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .counts div { border: 1px solid #e3e6e4; border-radius: 12px; padding: 8px 10px; font-size: 12px; color: #5f6a64; }
+  .counts b { display: block; font-size: 24px; color: #1c2420; }
+  svg { display: block; width: 100%; border-radius: 14px; background: #e9ebe4; margin-bottom: 12px; }
+  #car { transition: transform 1.4s ease-in-out; }
+  @media (prefers-reduced-motion: reduce) { #car { transition: none; } }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 2px; border-top: 1px solid #eef0ee; }
+  li small { display: block; color: #5f6a64; }
+  .tag { flex: none; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px; background: #eef0ee; color: #5f6a64; }
+  .tag.ready { background: #dcefe4; color: #1f6f4a; } .tag.aboard { background: #dde8f8; color: #2456a8; } .tag.pending { background: #f8edd6; color: #8a621a; }
+  #feed { margin-top: 10px; font-size: 12.5px; color: #5f6a64; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Dispatch</h1>
+  <p>Press “I'm ready” on the worker's phone, then drive the route on the right. The office board follows. Demo with made-up data.</p>
+  <button type="button" id="reset">Start over</button>
+</div>
+<div class="cols">
+  <section class="phone" aria-label="Worker's phone">
+    <h2>Worker</h2>
+    <select id="who" aria-label="Choose a worker"></select>
+    <div class="card" id="mine" role="status" aria-live="polite"></div>
+    <button type="button" class="go" id="ready">I'm ready</button>
+  </section>
+
+  <section aria-label="Office live board">
+    <h2>Office · Live board</h2>
+    <div class="counts" id="counts"></div>
+    <svg viewBox="0 0 520 280" role="img" aria-label="Map of the driver and today's stops">
+      <g stroke="#fff" stroke-width="9" fill="none"><path d="M0 60H520M0 150H520M0 230H520M70 0V280M190 0V280M320 0V280M440 0V280"/><path d="M0 250 520 90" stroke="#f3df9a" stroke-width="12"/></g>
+      <path d="M40 0C120 90 90 190 200 280" stroke="#bcd5e0" stroke-width="16" fill="none"/>
+      <g id="stops"></g>
+      <g id="car"><circle r="14" fill="#15181a" stroke="#fff" stroke-width="3"/><path d="M-7 3v-4l2-5h10l2 5v4z" fill="#fff"/></g>
+    </svg>
+    <ul id="rides"></ul>
+    <div id="feed" aria-live="polite"></div>
+  </section>
+
+  <section class="phone" aria-label="Driver's phone">
+    <h2>Driver · Route</h2>
+    <div class="card" id="next"></div>
+    <button type="button" class="go" id="act"></button>
+    <ul id="route" style="margin-top:12px"></ul>
+  </section>
+</div>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const START = [260, 150];
+  const fresh = () => [
+    { who: 'Siti', from: 'Mr Lim', to: 'Mrs Tan', at: [190, 60], drop: [440, 60], state: 'pending' },
+    { who: 'Aisyah', from: 'Mrs Wong', to: 'Home', at: [320, 230], drop: [70, 230], state: 'pending' },
+    { who: 'Nurul', from: 'Puan Zainab', to: 'Home', at: [70, 150], drop: [190, 230], state: 'pending' },
+    { who: 'Mei Ling', from: 'Mr Chan', to: 'Home', at: [440, 150], drop: [320, 60], state: 'pending' },
+  ];
+  let rides = fresh(), queue = [], car = START;
+  const LABEL = { pending: 'Pending', ready: 'Ready', aboard: 'On board', done: 'Done' };
+  const say = (t) => { $('#feed').textContent = t; };
+
+  // the driver finishes a drop before the next pick-up, in the order people said they were ready
+  const current = () => queue.find((r) => r.state === 'aboard') || queue.find((r) => r.state === 'ready');
+
+  function paint() {
+    const me = rides.find((r) => r.who === $('#who').value);
+    const ahead = queue.filter((r) => r.state !== 'done').indexOf(me);
+    $('#mine').innerHTML = {
+      pending: `<strong>Finished at ${me.from}?</strong><span>Tell the driver when you're ready.</span>`,
+      ready: `<strong>Driver is coming</strong><span>${ahead > 0 ? `${ahead} pick-up${ahead > 1 ? 's' : ''} before you` : 'You are next'}</span>`,
+      aboard: `<strong>On the way to ${me.to}</strong><span>Sit tight.</span>`,
+      done: `<strong>Arrived at ${me.to}</strong><span>See you tomorrow.</span>`,
+    }[me.state];
+    $('#ready').disabled = me.state !== 'pending';
+
+    $('#counts').innerHTML = Object.entries(LABEL).map(([k, l]) => `<div><b>${rides.filter((r) => r.state === k).length}</b>${l}</div>`).join('');
+    const rank = { ready: 0, aboard: 1, pending: 2, done: 3 };
+    $('#rides').innerHTML = [...rides].sort((a, b) => rank[a.state] - rank[b.state]).map((r) => `<li><div><b>${r.who}</b><small>${r.from} → ${r.to}</small></div><span class="tag ${r.state}">${LABEL[r.state]}</span></li>`).join('');
+
+    const job = current();
+    $('#next').innerHTML = job
+      ? `<strong>${job.state === 'aboard' ? 'Drop off' : 'Pick up'} ${job.who}</strong><span>${job.state === 'aboard' ? job.to : job.from}</span>`
+      : `<strong>No one waiting</strong><span>${rides.every((r) => r.state === 'done') ? 'All rides done.' : 'You will be told when someone is ready.'}</span>`;
+    $('#act').textContent = job?.state === 'aboard' ? 'Dropped off' : 'Picked up';
+    $('#act').disabled = !job;
+    $('#route').innerHTML = queue.map((r, i) => `<li><div><b>${i + 1}. ${r.who}</b><small>${r.from} → ${r.to}</small></div><span class="tag ${r.state}">${LABEL[r.state]}</span></li>`).join('');
+
+    $('#stops').innerHTML = rides.filter((r) => r.state !== 'done').map((r) => {
+      const [x, y] = r.state === 'aboard' ? r.drop : r.at;
+      const fill = { ready: '#1f6f4a', pending: '#d09a2c', aboard: '#2456a8' }[r.state];
+      return `<circle cx="${x}" cy="${y}" r="12" fill="${fill}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${r.who[0]}</text>`;
+    }).join('');
+    $('#car').style.transform = `translate(${car[0]}px, ${car[1]}px)`;
+  }
+
+  $('#who').innerHTML = rides.map((r) => `<option>${r.who}</option>`).join('');
+  $('#who').addEventListener('change', paint);
+  $('#ready').addEventListener('click', () => {
+    const me = rides.find((r) => r.who === $('#who').value);
+    me.state = 'ready'; queue.push(me);
+    say(`${me.who} is ready at ${me.from}. The driver's route updated.`);
+    paint();
+  });
+  $('#act').addEventListener('click', () => {
+    const job = current();
+    if (job.state === 'ready') { car = job.at; job.state = 'aboard'; say(`${job.who} is on board.`); }
+    else { car = job.drop; job.state = 'done'; say(`${job.who} arrived at ${job.to}.`); }
+    paint();
+  });
+  $('#reset').addEventListener('click', () => { rides = fresh(); queue = []; car = START; say(''); paint(); });
+  paint();
+</script>
+</body>
+</html>

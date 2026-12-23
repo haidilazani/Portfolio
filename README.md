@@ -20,6 +20,14 @@ gritty halftone cloudscape in the footer, and every project in a mini browser yo
 | `assets/projects/`, `assets/images/` | Earlier processed screenshots and the portrait |
 | `DESIGN.md` | The design record: every version so far and what was learned |
 
+## Live demos
+
+Pages under `demos/` run entirely in the browser; a project gets a "Try it live" button when it has a
+`demo` entry in `js/projects.js`. `design-bot/` is the real dashboard with a stand-in for its local
+server (`mock.js`) that replays real output, `florist/` is the real app, `studio/` is the real castle
+scene, and `relay/`, `attendance/` and `dispatch/` are small rebuilds with made-up data. Client
+websites have no demo, so no client code or branding is published.
+
 ## Contact form
 
 The form posts to [Web3Forms](https://web3forms.com), which emails each message to the address the

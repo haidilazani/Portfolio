@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rope Line | Marrow Street Sculpture Park</title>
+<meta name="description" content="Eight works on loan at Marrow Street Sculpture Park. One path, walked in order. Scroll and the dot walks the rope line.">
+<meta name="theme-color" content="#E9E7E1">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#plates">Skip to the works</a>
+
+<!-- Shared drawing defs: grain, horizon, cube. Not displayed. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.09  0.14 0 0 0 0"/>
+    </filter>
+    <pattern id="treeline" width="60" height="30" patternUnits="userSpaceOnUse" patternTransform="translate(0 440)">
+      <path d="M0 30V18Q15 -4 30 18Q45 -4 60 18V30Z" fill="#B7BEAE"/>
+    </pattern>
+    <g id="horizon">
+      <path d="M0 470V425C110 402 190 436 270 420C350 404 430 384 530 414C610 436 700 404 800 416C900 428 1000 398 1100 414C1200 430 1300 408 1400 420V470Z" fill="#CBD0C6"/>
+      <rect y="440" width="1400" height="30" fill="url(#treeline)"/>
+    </g>
+    <g id="cube">
+      <rect width="60" height="60" fill="#DAD6C9"/>
+      <polygon points="0,0 14,-12 74,-12 60,0" fill="#EAE7DD"/>
+      <polygon points="60,0 74,-12 74,48 60,60" fill="#BDB8A9"/>
+    </g>
+    <polygon id="cubeShadow" points="0,0 74,0 190,56 116,56"/>
+  </defs>
+</svg>
+
+<header class="site-header" data-component="nav:rope-header">
+  <a class="wordmark" href="#top" aria-label="Marrow Street Sculpture Park, top of page">
+    <b>Marrow Street</b><span>Sculpture Park</span>
+  </a>
+  <div class="site-header__right">
+    <nav class="nav" aria-label="Primary">
+      <a href="#plan">Plan</a>
+      <a href="#loans">Loans 2026-27</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <p class="status">Rope line open until 16:30</p>
+    <button class="plan-btn" type="button" data-plan-open aria-haspopup="dialog">Plan</button>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <p class="strip__label"><b id="strip-num">Gate</b><span id="strip-title">Marrow Street</span></p>
+  <div class="strip__rope" id="strip-rope">
+    <span class="strip__line"></span>
+    <span class="strip__walked" id="strip-walked"></span>
+    <span class="strip__tick" style="--i:0"></span><span class="strip__tick" style="--i:1"></span><span class="strip__tick" style="--i:2"></span><span class="strip__tick" style="--i:3"></span><span class="strip__tick" style="--i:4"></span><span class="strip__tick" style="--i:5"></span><span class="strip__tick" style="--i:6"></span><span class="strip__tick" style="--i:7"></span>
+    <span class="strip__dot" id="strip-dot"></span>
+  </div>
+</div>
+
+<main id="top">
+  <div class="walk">
+
+    <aside class="plan-col" id="plan-slot" aria-label="Site plan">
+      <div class="plan" id="plan" data-component="scene:site-plan">
+        <p class="sr-only">Site plan of the eleven acre park. A dotted rope line leaves the gate and passes eight numbered plinths in order. The line turns green as you walk it.</p>
+        <div class="plan__map">
+          <svg class="plan__svg" viewBox="0 0 440 780" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="stipple" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#9AA08E"/>
+                <circle cx="6" cy="5.5" r="1" fill="#9AA08E"/>
+              </pattern>
+            </defs>
+
+            <!-- grid ticks -->
+            <g class="plan__grid">
+              <path d="M110 6V14M220 6V14M330 6V14M6 205V215M6 400V410M6 595V605" fill="none"/>
+              <text x="55" y="11" text-anchor="middle">A</text>
+              <text x="165" y="11" text-anchor="middle">B</text>
+              <text x="275" y="11" text-anchor="middle">C</text>
+              <text x="385" y="11" text-anchor="middle">D</text>
+              <text x="7" y="110" text-anchor="middle">1</text>
+              <text x="7" y="305" text-anchor="middle">2</text>
+              <text x="7" y="500" text-anchor="middle">3</text>
+              <text x="7" y="695" text-anchor="middle">4</text>
+            </g>
+
+            <!-- site wall -->
+            <rect class="plan__wall" x="14" y="14" width="412" height="752" fill="none"/>
+
+            <!-- contours -->
+            <g class="plan__contours" fill="none">
+              <path d="M300 40C340 20 420 30 430 80C440 130 380 150 340 130C300 110 270 70 300 40Z"/>
+              <path d="M330 60C360 45 405 55 410 85C412 112 375 122 350 108C325 95 315 75 330 60Z"/>
+              <path d="M20 250C60 240 110 290 90 340C70 390 30 380 20 360Z"/>
+              <path d="M30 500C80 480 150 520 140 580C130 640 60 650 30 620Z"/>
+              <path d="M40 530C80 520 115 545 108 580C100 615 65 620 42 600Z"/>
+              <path d="M426 440C400 450 380 490 395 530C405 555 426 560 426 560Z"/>
+              <path d="M426 470C415 478 405 500 412 525C418 540 426 545 426 545Z"/>
+            </g>
+
+            <!-- pond, tree belts, car park -->
+            <path class="plan__pond" d="M310 414C305 389 340 386 370 390C405 394 420 409 413 432C406 456 370 464 340 456C315 449 312 432 310 414Z"/>
+            <path d="M398 190C422 198 422 300 414 330H426V190Z" fill="url(#stipple)"/>
+            <path d="M15 700C60 690 100 718 130 740V765H15Z" fill="url(#stipple)"/>
+            <rect class="plan__lot" x="26" y="24" width="38" height="28" fill="none"/>
+            <path class="plan__lot" d="M26 38H64M26 24L64 52M26 52L64 24" fill="none" opacity=".5"/>
+            <path class="plan__gate" d="M66 36V44M74 36V44" fill="none"/>
+
+            <!-- rope line and walked stretch -->
+            <path id="rope" class="plan__rope" fill="none" d="M70 40C60 70 80 110 110 120C150 130 230 120 300 170C370 220 230 250 170 260C110 270 260 320 330 340C400 360 190 420 120 440C50 460 170 500 240 520C310 540 370 580 350 610C340 640 240 660 160 700"/>
+            <path id="walked" class="plan__walked" fill="none" d="M70 40C60 70 80 110 110 120C150 130 230 120 300 170C370 220 230 250 170 260C110 270 260 320 330 340C400 360 190 420 120 440C50 460 170 500 240 520C310 540 370 580 350 610C340 640 240 660 160 700"/>
+
+            <!-- plinths -->
+            <g class="plinth" data-x="110" data-y="120" transform="translate(110 120)">
+              <a href="#p01" tabindex="-1" aria-hidden="true"><rect class="hit" x="-34" y="-26" width="62" height="58"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="-9" y="19" text-anchor="end">01</text></a>
+            </g>
+            <g class="plinth" data-x="300" data-y="170" transform="translate(300 170)">
+              <a href="#p02" tabindex="-1" aria-hidden="true"><rect class="hit" x="-30" y="-26" width="64" height="56"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="9" y="-9">02</text></a>
+            </g>
+            <g class="plinth" data-x="170" data-y="260" transform="translate(170 260)">
+              <a href="#p03" tabindex="-1" aria-hidden="true"><rect class="hit" x="-34" y="-26" width="62" height="56"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="-9" y="-9" text-anchor="end">03</text></a>
+            </g>
+            <g class="plinth" data-x="330" data-y="340" transform="translate(330 340)">
+              <a href="#p04" tabindex="-1" aria-hidden="true"><rect class="hit" x="-30" y="-26" width="64" height="56"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="9" y="-9">04</text></a>
+            </g>
+            <g class="plinth" data-x="120" data-y="440" transform="translate(120 440)">
+              <a href="#p05" tabindex="-1" aria-hidden="true"><rect class="hit" x="-34" y="-26" width="62" height="56"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="-9" y="-9" text-anchor="end">05</text></a>
+            </g>
+            <g class="plinth" data-x="240" data-y="520" transform="translate(240 520)">
+              <a href="#p06" tabindex="-1" aria-hidden="true"><rect class="hit" x="-34" y="-26" width="62" height="58"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="-9" y="19" text-anchor="end">06</text></a>
+            </g>
+            <g class="plinth" data-x="350" data-y="610" transform="translate(350 610)">
+              <a href="#p07" tabindex="-1" aria-hidden="true"><rect class="hit" x="-26" y="-26" width="68" height="56"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="12" y="5">07</text></a>
+            </g>
+            <g class="plinth" data-x="160" data-y="700" transform="translate(160 700)">
+              <a href="#p08" tabindex="-1" aria-hidden="true"><rect class="hit" x="-30" y="-26" width="60" height="62"/><circle class="ring" r="10"/><rect class="sq" x="-3.5" y="-3.5" width="7" height="7"/><text class="num" x="0" y="26" text-anchor="middle">08</text></a>
+            </g>
+
+            <!-- north arrow, scale bar -->
+            <g class="plan__furniture">
+              <path d="M404 742L410 722L416 742L410 737Z"/>
+              <text x="410" y="716" text-anchor="middle">N</text>
+              <path d="M250 750H383M250 745V755M316 747V753M383 745V755" fill="none"/>
+              <text x="250" y="767" text-anchor="middle">0</text>
+              <text x="383" y="767" text-anchor="middle">50 m</text>
+            </g>
+
+            <circle id="dot" class="plan__dot" cx="70" cy="40" r="5"/>
+          </svg>
+        </div>
+        <p class="plan__readout" id="readout" aria-live="off">You are at: Gate · 0 m of 610 m</p>
+        <nav class="plan__index" aria-label="Plinths">
+          <ol>
+            <li><a href="#p01" data-index-link>01<span class="sr-only"> Threshold Weight</span></a></li>
+            <li><a href="#p02" data-index-link>02<span class="sr-only"> Eleven Breaths</span></a></li>
+            <li><a href="#p03" data-index-link>03<span class="sr-only"> Slow Gate</span></a></li>
+            <li><a href="#p04" data-index-link>04<span class="sr-only"> Pond Instrument</span></a></li>
+            <li><a href="#p05" data-index-link>05<span class="sr-only"> Hedge Study (Cut)</span></a></li>
+            <li><a href="#p06" data-index-link>06<span class="sr-only"> Ladder for a Short Winter</span></a></li>
+            <li><a href="#p07" data-index-link>07<span class="sr-only"> Mass No. 4</span></a></li>
+            <li><a href="#p08" data-index-link>08<span class="sr-only"> Last Bench</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="column">
+
+      <section class="title-sheet" data-component="hero:title-sheet" aria-labelledby="h1">
+        <p class="title-sheet__kicker">Winter loan programme, 12 Dec 2026 to 14 Mar 2027</p>
+        <div class="title-sheet__body">
+          <p class="display-num" aria-hidden="true">08</p>
+          <div class="title-sheet__text">
+            <h1 id="h1">Eight works on loan. One path, walked in order.</h1>
+            <p class="standfirst">Marrow Street is eleven acres of former brickworks clay pit. Each winter we hand the plinths to other people's sculpture. Scroll and the dot walks the rope line; the number lights when you arrive.</p>
+            <a class="start-link" href="#p01">Start at plinth 01 &darr;</a>
+          </div>
+        </div>
+      </section>
+
+      <div id="plates" data-component="gallery:plate-column">
+
+        <article class="plate" id="p01" data-title="Threshold Weight" aria-labelledby="t01">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Threshold Weight: a doorway of two rust-brown steel posts and a heavy lintel, with a dark block hanging in the gap.">
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-120"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="626" width="1000" height="154" fill="#CDCEC1"/>
+                <g class="shadow" fill="#1B1C1A" fill-opacity=".2"><polygon points="410,626 604,626 940,704 740,704"/></g>
+                <rect x="360" y="600" width="280" height="26" fill="#A9AA9C"/><rect x="360" y="600" width="280" height="4" fill="#BDBEB0"/>
+                <rect x="410" y="250" width="60" height="350" fill="#8C5E40"/><rect x="410" y="250" width="6" height="350" fill="#A87556"/><rect x="462" y="250" width="8" height="350" fill="#5F3F2B"/>
+                <rect x="530" y="250" width="60" height="350" fill="#8C5E40"/><rect x="530" y="250" width="6" height="350" fill="#A87556"/><rect x="582" y="250" width="8" height="350" fill="#5F3F2B"/>
+                <rect x="396" y="206" width="208" height="64" fill="#7D543A"/><rect x="396" y="206" width="208" height="8" fill="#A87556"/>
+                <rect x="498" y="270" width="4" height="70" fill="#4E3524"/>
+                <rect x="476" y="340" width="48" height="76" fill="#4E3524"/>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">01</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t01"><span class="sr-only">Plinth 01, </span><i>Threshold Weight</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Ines Calloway</dd></div>
+                  <div><dt>Year</dt><dd>2019</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>weathered steel</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>310 &times; 140 &times; 140 cm</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Lent by the artist</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>14 Mar 2027</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate" id="p02" data-title="Eleven Breaths" aria-labelledby="t02">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Eleven Breaths: eleven pale limestone cubes in a row on a low plinth, spaced wider apart then closer together.">
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-300"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="626" width="1000" height="154" fill="#CDCEC1"/>
+                <g class="shadow" fill="#1B1C1A" fill-opacity=".2">
+                  <use href="#cubeShadow" x="30" y="626"/><use href="#cubeShadow" x="95" y="626"/><use href="#cubeShadow" x="165" y="626"/><use href="#cubeShadow" x="245" y="626"/><use href="#cubeShadow" x="335" y="626"/><use href="#cubeShadow" x="430" y="626"/><use href="#cubeShadow" x="525" y="626"/><use href="#cubeShadow" x="615" y="626"/><use href="#cubeShadow" x="695" y="626"/><use href="#cubeShadow" x="765" y="626"/><use href="#cubeShadow" x="830" y="626"/>
+                </g>
+                <rect x="14" y="600" width="920" height="26" fill="#A9AA9C"/><rect x="14" y="600" width="920" height="4" fill="#BDBEB0"/>
+                <use href="#cube" x="30" y="540"/><use href="#cube" x="95" y="540"/><use href="#cube" x="165" y="540"/><use href="#cube" x="245" y="540"/><use href="#cube" x="335" y="540"/><use href="#cube" x="430" y="540"/><use href="#cube" x="525" y="540"/><use href="#cube" x="615" y="540"/><use href="#cube" x="695" y="540"/><use href="#cube" x="765" y="540"/><use href="#cube" x="830" y="540"/>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">02</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t02"><span class="sr-only">Plinth 02, </span><i>Eleven Breaths</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Tomasz Hale</dd></div>
+                  <div><dt>Year</dt><dd>2021</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>Portland limestone, 11 blocks</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>each 60 &times; 60 &times; 60 cm</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Lent by a private collection</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>14 Mar 2027</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate" id="p03" data-title="Slow Gate" aria-labelledby="t03">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Slow Gate: a large rust-coloured steel ring standing on a small plinth, the sky and horizon visible through it.">
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-60"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="626" width="1000" height="154" fill="#CDCEC1"/>
+                <g class="shadow"><ellipse cx="780" cy="676" rx="230" ry="40" fill="none" stroke="#1B1C1A" stroke-opacity=".2" stroke-width="40" transform="rotate(-6 780 676)"/></g>
+                <rect x="430" y="600" width="140" height="26" fill="#A9AA9C"/><rect x="430" y="600" width="140" height="4" fill="#BDBEB0"/>
+                <circle cx="500" cy="395" r="190" fill="none" stroke="#8C5E40" stroke-width="46"/>
+                <circle cx="500" cy="395" r="209" fill="none" stroke="#B5825F" stroke-width="8" pathLength="360" stroke-dasharray="70 290" stroke-dashoffset="-190"/>
+                <circle cx="500" cy="395" r="209" fill="none" stroke="#4B3322" stroke-width="8" pathLength="360" stroke-dasharray="90 270" stroke-dashoffset="-10"/>
+                <circle cx="500" cy="395" r="171" fill="none" stroke="#5F3F2B" stroke-width="6" pathLength="360" stroke-dasharray="110 250" stroke-dashoffset="-200"/>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">03</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t03"><span class="sr-only">Plinth 03, </span><i>Slow Gate</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Adaeze Lindqvist</dd></div>
+                  <div><dt>Year</dt><dd>2022</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>Corten steel ring</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>420 cm diameter</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Lent by Ferrand Foundation</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>14 Mar 2027</dd></div>
+                </dl>
+                <p class="plate__text">A ring you can walk through, but not at the speed you arrived at. The steel was left outside for fourteen months before it was moved here, and the rust you see is that wait.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate" id="p04" data-title="Pond Instrument" aria-labelledby="t04">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Pond Instrument: a tall bronze fork with two prongs standing in still water, its reflection below.">
+                <defs>
+                  <g id="fork" fill="none">
+                    <path d="M500 613V480C500 440 450 440 450 395V232M500 480C500 440 550 440 550 395V232" stroke="#7A6034" stroke-width="26"/>
+                    <path d="M494 613V480C494 440 444 440 444 395V232M494 480C494 440 544 440 544 395V232" stroke="#B49A62" stroke-width="5"/>
+                  </g>
+                </defs>
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-200"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="500" width="1000" height="280" fill="#B7C2BF"/>
+                <rect y="500" width="1000" height="2" fill="#1B1C1A" fill-opacity=".18"/>
+                <g stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2" fill="none">
+                  <path d="M80 540H220M300 570H460M640 548H800M720 600H900M120 640H280M560 660H720M820 700H960M40 720H200"/>
+                </g>
+                <g opacity=".3"><use href="#fork" transform="translate(0 1226) scale(1 -1)"/></g>
+                <g class="shadow" fill="#1B1C1A" fill-opacity=".14"><polygon points="440,618 560,618 920,652 790,652"/></g>
+                <use href="#fork"/>
+                <g fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"><ellipse cx="500" cy="616" rx="46" ry="7"/><ellipse cx="500" cy="618" rx="90" ry="13"/><ellipse cx="500" cy="620" rx="150" ry="20" stroke-opacity=".35"/></g>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">04</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t04"><span class="sr-only">Plinth 04, </span><i>Pond Instrument</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Peter Vass</dd></div>
+                  <div><dt>Year</dt><dd>2017</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>bronze, in water</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>190 &times; 90 &times; 90 cm</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Lent by the artist</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>14 Mar 2027</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate" id="p05" data-title="Hedge Study (Cut)" aria-labelledby="t05">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Hedge Study (Cut): a long dark green yew hedge clipped into stepped blocks with an arched opening.">
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-420"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="626" width="1000" height="154" fill="#CDCEC1"/>
+                <g class="shadow" fill="#1B1C1A" fill-opacity=".2"><polygon points="180,626 820,626 970,700 540,700"/></g>
+                <path d="M180 626V420H300V330H460V262H620V350H820V626Z" fill="#56663F"/>
+                <path d="M180 626V420H300V330H460V262H620V350H820V626Z" fill="none" stroke="#3E4B2E" stroke-width="2"/>
+                <rect x="180" y="420" width="120" height="12" fill="#7A8A58"/>
+                <rect x="300" y="330" width="160" height="12" fill="#7A8A58"/>
+                <rect x="460" y="262" width="160" height="12" fill="#7A8A58"/>
+                <rect x="620" y="350" width="200" height="12" fill="#7A8A58"/>
+                <rect x="660" y="362" width="160" height="264" fill="#3E4B2E" fill-opacity=".3"/>
+                <path d="M500 626V520a40 40 0 0 1 80 0V626Z" fill="#CDCEC1"/>
+                <path d="M500 626V520a40 40 0 0 1 80 0V626" fill="none" stroke="#2F3A23" stroke-width="6"/>
+                <g stroke="#3E4B2E" stroke-opacity=".4" stroke-width="2"><path d="M200 470H260M214 520H284M196 570H250M330 380H400M360 430H440M320 490H390M340 560H420M480 310H540M520 350H590M640 400H720M700 450H780M660 520H740M720 580H800"/></g>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">05</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t05"><span class="sr-only">Plinth 05, </span><i>Hedge Study (Cut)</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Mina Ortolan</dd></div>
+                  <div><dt>Year</dt><dd>2024</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>yew, living</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>240 &times; 400 &times; 120 cm</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Commissioned by Marrow Street</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>14 Mar 2027</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate" id="p06" data-title="Ladder for a Short Winter" aria-labelledby="t06">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Ladder for a Short Winter: a tall pale aluminium ladder standing upright, leaning very slightly, with eight rungs.">
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-90"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="626" width="1000" height="154" fill="#CDCEC1"/>
+                <g class="shadow" fill="#1B1C1A" fill-opacity=".2"><polygon points="418,626 486,626 1000,694 930,712"/></g>
+                <rect x="396" y="600" width="116" height="26" fill="#A9AA9C"/><rect x="396" y="600" width="116" height="4" fill="#BDBEB0"/>
+                <g stroke-linecap="butt">
+                  <line x1="420" y1="610" x2="452" y2="100" stroke="#BFC4C3" stroke-width="14"/>
+                  <line x1="416" y1="610" x2="448" y2="100" stroke="#EEF0EF" stroke-width="3"/>
+                  <line x1="425" y1="610" x2="457" y2="100" stroke="#8E9594" stroke-width="3"/>
+                  <line x1="484" y1="610" x2="516" y2="100" stroke="#BFC4C3" stroke-width="14"/>
+                  <line x1="480" y1="610" x2="512" y2="100" stroke="#EEF0EF" stroke-width="3"/>
+                  <line x1="489" y1="610" x2="521" y2="100" stroke="#8E9594" stroke-width="3"/>
+                  <g stroke="#A9AEAD" stroke-width="8">
+                    <line x1="423" y1="560" x2="487" y2="560"/><line x1="427" y1="500" x2="491" y2="500"/><line x1="431" y1="440" x2="495" y2="440"/><line x1="434" y1="380" x2="498" y2="380"/><line x1="438" y1="320" x2="502" y2="320"/><line x1="442" y1="260" x2="506" y2="260"/><line x1="446" y1="200" x2="510" y2="200"/><line x1="450" y1="140" x2="514" y2="140"/>
+                  </g>
+                  <g stroke="#EEF0EF" stroke-width="2">
+                    <line x1="423" y1="556" x2="487" y2="556"/><line x1="427" y1="496" x2="491" y2="496"/><line x1="431" y1="436" x2="495" y2="436"/><line x1="434" y1="376" x2="498" y2="376"/><line x1="438" y1="316" x2="502" y2="316"/><line x1="442" y1="256" x2="506" y2="256"/><line x1="446" y1="196" x2="510" y2="196"/><line x1="450" y1="136" x2="514" y2="136"/>
+                  </g>
+                </g>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">06</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t06"><span class="sr-only">Plinth 06, </span><i>Ladder for a Short Winter</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Jun Abeyta</dd></div>
+                  <div><dt>Year</dt><dd>2020</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>cast aluminium</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>520 &times; 60 &times; 40 cm</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Lent by Calder &amp; Moss</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>25 Jan 2027</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate" id="p07" data-title="Mass No. 4" aria-labelledby="t07">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Mass No. 4: a grey poured concrete cube with horizontal formwork seams and small tie holes.">
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-250"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="626" width="1000" height="154" fill="#CDCEC1"/>
+                <g class="shadow" fill="#1B1C1A" fill-opacity=".2"><polygon points="380,626 670,626 970,700 720,700"/></g>
+                <rect x="330" y="600" width="340" height="26" fill="#A9AA9C"/><rect x="330" y="600" width="340" height="4" fill="#BDBEB0"/>
+                <rect x="380" y="340" width="240" height="260" fill="#A9A8A0"/>
+                <polygon points="380,340 430,300 670,300 620,340" fill="#C3C2BA"/>
+                <polygon points="620,340 670,300 670,560 620,600" fill="#8C8B84"/>
+                <path d="M380 410H620M380 480H620M380 550H620" stroke="#8C8B84" stroke-width="1.5" fill="none"/>
+                <g fill="#6F6E68"><circle cx="410" cy="375" r="4"/><circle cx="590" cy="375" r="4"/><circle cx="410" cy="445" r="4"/><circle cx="590" cy="445" r="4"/><circle cx="410" cy="515" r="4"/><circle cx="590" cy="515" r="4"/><circle cx="410" cy="575" r="4"/><circle cx="590" cy="575" r="4"/></g>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">07</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t07"><span class="sr-only">Plinth 07, </span><i>Mass No. 4</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Corinne Dray</dd></div>
+                  <div><dt>Year</dt><dd>2018</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>poured concrete</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>150 &times; 150 &times; 150 cm</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Lent by the artist</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>14 Mar 2027</dd></div>
+                </dl>
+                <p class="plate__text">Cast in a single pour on the clay pit's old loading floor. The formwork seams are left on. Touch it; the north face is always cold.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate" id="p08" data-title="Last Bench" aria-labelledby="t08">
+          <div class="plate__inner">
+            <figure class="plate__frame">
+              <svg class="plate__art" viewBox="0 0 1000 780" role="img" aria-label="Drawing of Last Bench: a long backless green oak bench on two chunky legs with a stretcher between them.">
+                <rect width="1000" height="470" fill="#D8DCD6"/>
+                <use href="#horizon" x="-380"/>
+                <rect y="470" width="1000" height="310" fill="#C3C4B5"/>
+                <rect y="470" width="1000" height="2" fill="#1B1C1A" fill-opacity=".25"/>
+                <rect y="626" width="1000" height="154" fill="#CDCEC1"/>
+                <g class="shadow" fill="#1B1C1A" fill-opacity=".2"><polygon points="300,626 700,626 950,696 560,696"/></g>
+                <rect x="260" y="600" width="480" height="26" fill="#A9AA9C"/><rect x="260" y="600" width="480" height="4" fill="#BDBEB0"/>
+                <rect x="326" y="526" width="40" height="74" fill="#6B6746"/><rect x="360" y="526" width="6" height="74" fill="#5E5A3D"/>
+                <rect x="634" y="526" width="40" height="74" fill="#6B6746"/><rect x="668" y="526" width="6" height="74" fill="#5E5A3D"/>
+                <rect x="366" y="556" width="268" height="14" fill="#6B6746"/>
+                <polygon points="300,496 348,482 748,482 700,496" fill="#A39D70"/>
+                <rect x="300" y="496" width="400" height="30" fill="#7A7552"/>
+                <polygon points="700,496 748,482 748,512 700,526" fill="#5E5A3D"/>
+                <path d="M300 510H700" stroke="#5E5A3D" stroke-opacity=".5" stroke-width="1.5"/>
+                <rect width="1000" height="780" fill="transparent" filter="url(#grain)"/>
+              </svg>
+            </figure>
+            <div class="plate__label">
+              <p class="plate__num" aria-hidden="true">08</p>
+              <div class="plate__meta">
+                <h2 class="plate__title" id="t08"><span class="sr-only">Plinth 08, </span><i>Last Bench</i></h2>
+                <dl>
+                  <div class="w2"><dt>Artist</dt><dd>Ewan Strand</dd></div>
+                  <div><dt>Year</dt><dd>2023</dd></div>
+                  <div><dt>Plinth</dt><dd>40 cm, gravel</dd></div>
+                  <div class="w2"><dt>Material</dt><dd>green oak</dd></div>
+                  <div class="w2"><dt>Size</dt><dd>45 &times; 300 &times; 70 cm</dd></div>
+                  <div class="w2"><dt>Lent by</dt><dd>Lent by a private collection</dd></div>
+                  <div class="w2"><dt>On loan until</dt><dd>14 Mar 2027</dd></div>
+                </dl>
+                <p class="plate__text">The only work in the park you are expected to use. Sit down. It faces the other seven.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <section class="loans" id="loans" data-component="timeline:loan-rota" aria-labelledby="loans-h">
+        <h2 id="loans-h">Coming and going</h2>
+        <ol class="loans__list">
+          <li><span class="loans__name">Opening</span><time class="loans__date" datetime="2026-12-12">12 Dec 2026</time><span class="loans__what">Eight works in</span></li>
+          <li><span class="loans__name">Midwinter swap</span><time class="loans__date" datetime="2027-01-25">25 Jan 2027</time><span class="loans__what">06 out, new work in</span></li>
+          <li><span class="loans__name">Closing</span><time class="loans__date" datetime="2027-03-14">14 Mar 2027</time><span class="loans__what">All eight out</span></li>
+        </ol>
+      </section>
+
+      <section class="rules" id="visit" data-component="section:rope-rules" aria-labelledby="rules-h">
+        <h2 id="rules-h">Rope line rules</h2>
+        <ul class="rules__list">
+          <li>Stay on the gravel.</li>
+          <li>Do not climb <a href="#p03">03</a>.</li>
+          <li>Do touch <a href="#p07">07</a>.</li>
+          <li>Dogs on leads.</li>
+          <li>Rope line closes at 16:30 in winter.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" data-component="footer:gate-band">
+  <div class="site-footer__grid">
+    <section aria-labelledby="f-hours">
+      <h2 id="f-hours">Hours</h2>
+      <p>Open Wed-Sun<br>10:00-16:30</p>
+      <p>Rope line closes at 16:30 in winter.</p>
+    </section>
+    <section aria-labelledby="f-here">
+      <h2 id="f-here">Getting here</h2>
+      <p>Marrow Street<br>Hallam Bridge</p>
+      <p>Free entry; plinth guide &pound;3.</p>
+    </section>
+    <section aria-labelledby="f-rules">
+      <h2 id="f-rules">Rope line rules</h2>
+      <p>Stay on the gravel. Dogs on leads.</p>
+      <p><a href="#visit">Read all the rules</a></p>
+    </section>
+    <section aria-labelledby="f-colophon">
+      <h2 id="f-colophon">Colophon</h2>
+      <p>Plan drawn by hand in SVG. Works shown are drawn, not photographed.</p>
+      <p><a href="#top">Back to the plan</a></p>
+    </section>
+  </div>
+  <p class="site-footer__line">Marrow Street Sculpture Park, Marrow Street, Hallam Bridge. Open Wed-Sun, 10:00-16:30. Free entry; plinth guide &pound;3.</p>
+</footer>
+
+<dialog class="plan-dialog" id="plan-dialog" aria-label="Site plan">
+  <div class="plan-dialog__inner">
+    <div class="plan-dialog__bar">
+      <p>Site plan</p>
+      <button class="plan-btn" type="button" data-plan-close>Close plan</button>
+    </div>
+    <div class="plan-dialog__slot" id="dialog-slot"></div>
+  </div>
+</dialog>
+
+</body>
+</html>

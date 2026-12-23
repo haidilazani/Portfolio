@@ -1,0 +1,20 @@
+{
+  "name": "Pane by Pane",
+  "client": "Clerestory Facade Engineering Ltd",
+  "concept": "A drafting-table site where you drag one real glass pane across cyanotype drawings and watch the linework kink under each glass spec.",
+  "palette": ["#F4F1E8", "#12356B", "#FFD400", "#8E9FA0"],
+  "fonts": ["Bricolage Grotesque", "IBM Plex Mono"],
+  "tags": ["drafting", "glass", "blueprint", "interactive", "engineering", "light"],
+  "techniques": [
+    "feDisplacementMap on a live clone of the linework, with a bevel map built on canvas from one mirrored quadrant",
+    "Chromatic fringe from three displacement passes split by feColorMatrix and screen-blended",
+    "Fresh filter id on every spec or size change for Safari",
+    "Pointer Events drag with transform-only updates and rAF readout",
+    "Pane re-parents between sheets on drop; only one clone is ever live",
+    "Keyboard, nudge buttons and per-sheet placement buttons as alternatives to dragging",
+    "Generated SVG drawings with non-scaling strokes and scalloped revision clouds",
+    "Millimetre grid from stacked repeating-linear-gradients",
+    "Ruled hairline title-block footer built with a 1px grid gap",
+    "Fallback to a flat tinted pane with a ghost offset line"
+  ]
+}

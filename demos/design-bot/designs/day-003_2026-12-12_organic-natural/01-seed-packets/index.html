@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollin Lane Seed Library | Borrow a packet. Grow it out. Bring back the seed.</title>
+<meta name="description" content="Hollin Lane is a community seed library in a converted parcel office. 212 open-pollinated varieties, free to join, borrow up to six packets a year and return seed.">
+<meta name="theme-color" content="#F3EBDA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400..800;1,7..72,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    var r = document.documentElement;
+    r.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('motion');
+  })();
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the catalogue</a>
+
+<!-- seed sketches used on the packets -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sk-oval" viewBox="0 0 40 40"><path d="M20 6C28 6 33 17 30 27C27 35 14 35 11 27C8 17 12 6 20 6Z"/><path d="M16 11C20 9 25 12 26 19"/></symbol>
+    <symbol id="sk-bean" viewBox="0 0 40 40"><path d="M7 22C6 13 16 8 26 11C34 14 34 27 26 31C20 33 15 29 15 25C15 22 8 26 7 22Z"/><path d="M24 14C27 15 29 18 29 22"/></symbol>
+    <symbol id="sk-round" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M13 14C17 10 22 10 25 13"/></symbol>
+    <symbol id="sk-crescent" viewBox="0 0 40 40"><path d="M9 9C27 5 35 20 31 33C27 24 20 17 9 9Z"/><path d="M14 13C22 14 27 20 29 28"/></symbol>
+    <symbol id="sk-flat" viewBox="0 0 40 40"><path d="M20 5C27 9 28 28 20 35C12 28 13 9 20 5Z"/><path d="M20 8V32M16 14C17 20 17 26 17 30M24 14C23 20 23 26 23 30"/></symbol>
+    <symbol id="sk-bur" viewBox="0 0 40 40"><path d="M20 7C26 7 32 13 31 21C30 29 22 34 15 31C8 28 7 17 12 11C14 9 17 7 20 7Z"/><path d="M14 14C18 17 22 17 27 14M13 22C18 25 24 25 29 22"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" data-component="nav:index-tabs">
+  <div class="nav__in">
+    <a class="brand" href="#top" aria-label="Hollin Lane Seed Library, back to top">
+      <svg class="brand__seed" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C23 3 27 12 25 20C23 28 9 28 7 20C5 12 9 3 16 3Z"/><path d="M12 9C15 7 19 9 20 14"/></svg>
+      <span class="brand__txt"><b>Hollin Lane</b><span>Seed Library</span></span>
+    </a>
+    <nav class="tabs" aria-label="Primary">
+      <ul>
+        <li><a class="tab" href="#catalogue">Catalogue</a></li>
+        <li><a class="tab" href="#borrow">Borrow</a></li>
+        <li><a class="tab" href="#catalogue" data-filter="now">Sow by month</a></li>
+        <li><a class="tab" href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">Menu</button>
+  </div>
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu__in">
+      <div class="menu__bar">
+        <span class="label-s">Hollin Lane Seed Library</span>
+        <button class="menu__close" type="button" data-close>Close</button>
+      </div>
+      <nav aria-label="Menu links" class="menu__links">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#borrow">Borrow</a>
+        <a href="#catalogue" data-filter="now">Sow by month</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="menu__join">
+        <a class="btn" href="#visit">Join free</a>
+        <p>Open Tue, Thu, Sat. Bring a jar.</p>
+      </div>
+    </div>
+  </dialog>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" data-component="hero:drawer-front" aria-labelledby="hero-title">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow label-s">Drawer 1 of 1 · Open Tue, Thu, Sat</p>
+      <h1 id="hero-title">Borrow a packet. Grow it out. Bring back the seed.</h1>
+      <p class="hero__sub">Hollin Lane is a seed library in a converted parcel office. 212 varieties, none of them hybrids, all of them saved by neighbours within eight miles. Join free, borrow up to six packets a year, and return seed from the plants that did best.</p>
+      <p class="live"><time datetime="2026-12-12">12 December</time> Sow now: tomatoes (under glass), sweet peas, broad beans. 41 packets out on loan.</p>
+      <div class="cta-row">
+        <a class="btn" href="#catalogue">Open the drawer</a>
+        <a class="link-under" href="#borrow">How borrowing works</a>
+      </div>
+    </div>
+    <div class="drawer">
+      <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMin slice" role="img" aria-label="The front of a wooden seed drawer with a brass pull and a paper label reading Seeds A to Z">
+        <rect class="wood" x="8" y="8" width="504" height="404" rx="3"/>
+        <g class="grain" aria-hidden="true">
+          <path d="M20 70C120 62 220 80 330 68S470 60 500 66"/>
+          <path d="M20 190C110 184 190 198 300 188S440 182 500 190"/>
+          <path d="M20 300C130 306 230 292 340 302S460 306 500 298"/>
+          <path d="M20 360C100 352 220 366 320 358S440 354 500 362"/>
+          <path d="M20 128C90 124 170 134 240 126"/>
+        </g>
+        <path class="ln" pathLength="1" d="M8 8H512V412H8Z"/>
+        <path class="ln" pathLength="1" d="M36 36H484V384H36Z"/>
+        <path class="ln" pathLength="1" d="M166 82H354V154H166Z"/>
+        <path class="ln" pathLength="1" d="M178 94H342V142H178Z"/>
+        <rect class="paper" x="179" y="95" width="162" height="46"/>
+        <text class="drawer__label" x="260" y="126" text-anchor="middle">SEEDS A-Z</text>
+        <path class="brass" d="M200 246H320A14 14 0 0 1 320 276H200A14 14 0 0 1 200 246Z"/>
+        <circle class="screw" cx="214" cy="261" r="5"/>
+        <circle class="screw" cx="306" cy="261" r="5"/>
+        <path class="ln" pathLength="1" d="M200 246H320A14 14 0 0 1 320 276H200A14 14 0 0 1 200 246Z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="peek" aria-hidden="true">
+    <span style="--r:-1.6;--dy:6px"><b>Hollin Red</b></span>
+    <span style="--r:1.2;--dy:0px"><b>Ash Lane</b></span>
+    <span style="--r:-.8;--dy:14px"><b>Marrow Cottage</b></span>
+    <span style="--r:2.1;--dy:4px"><b>Dunmore</b></span>
+    <span style="--r:.9;--dy:18px"><b>Old Pond</b></span>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section class="catalogue" id="catalogue" data-component="gallery:packet-index" aria-labelledby="cat-title">
+  <div class="wrap">
+    <div class="cat__head">
+      <h2 id="cat-title">The drawer, A to Z</h2>
+      <p>Pick a packet to unfold it. Each one comes with a planting sheet and the story of who saved it first.</p>
+    </div>
+    <div class="cat__fold">
+      <div class="cat__fold-in">
+        <div class="filters" role="group" aria-label="Filter the packets">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="now" aria-pressed="false">Sow now</button>
+          <button class="filter" type="button" data-filter="easy" aria-pressed="false">Easy first year</button>
+          <button class="filter" type="button" data-filter="space" aria-pressed="false">Needs space</button>
+          <p class="cat__count" role="status" aria-live="polite">12 of 12 packets</p>
+        </div>
+        <ul class="grid" aria-label="Seed packets">
+
+          <li class="pk" style="--r:-1.6;--dy:8px" data-plant="tomato" data-tags="now easy" data-lot="61-A">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-oval"/></svg><span class="brand-n">Hollin Red</span><span class="crop">Tomato</span></span>
+              <span class="sticker strip"><span>Sow Mar-Apr</span><span>85 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Hollin Red tomato. Sow March to April, 85 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:1.2;--dy:0px" data-plant="runner" data-tags="easy space" data-lot="74-C">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-bean"/></svg><span class="brand-n">Ash Lane</span><span class="crop">Runner bean</span></span>
+              <span class="sticker strip"><span>Sow May</span><span>70 d</span></span>
+              <span class="sticker chip chip--out">Out, back Oct</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Ash Lane runner bean. Sow May, 70 days. Out on loan, back in October. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:-.8;--dy:18px" data-plant="calendula" data-tags="easy" data-lot="88-B">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-crescent"/></svg><span class="brand-n">Marrow Cottage</span><span class="crop">Calendula</span></span>
+              <span class="sticker strip"><span>Sow Apr-Jun</span><span>60 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Marrow Cottage calendula. Sow April to June, 60 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:2.1;--dy:4px" data-plant="beetroot" data-tags="easy" data-lot="03-F">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-bur"/></svg><span class="brand-n">Dunmore</span><span class="crop">Beetroot</span></span>
+              <span class="sticker strip"><span>Sow Apr-Jul</span><span>70 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Dunmore beetroot. Sow April to July, 70 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:.9;--dy:22px" data-plant="lettuce" data-tags="now easy" data-lot="19-A">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-oval"/></svg><span class="brand-n">Old Pond</span><span class="crop">Lettuce</span></span>
+              <span class="sticker strip"><span>Sow Mar-Aug</span><span>50 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Old Pond lettuce. Sow March to August, 50 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:-2.2;--dy:6px" data-plant="sweetpea" data-tags="now space" data-lot="12-D">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-round"/></svg><span class="brand-n">Penny Bridge</span><span class="crop">Sweet pea</span></span>
+              <span class="sticker strip"><span>Sow Feb-Apr</span><span>110 d</span></span>
+              <span class="sticker chip chip--out">Out, back Oct</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Penny Bridge sweet pea. Sow February to April, 110 days. Out on loan, back in October. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:1.5;--dy:0px" data-plant="kale" data-tags="easy space" data-lot="96-B">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-round"/></svg><span class="brand-n">Kettle Green</span><span class="crop">Kale</span></span>
+              <span class="sticker strip"><span>Sow Apr-Jun</span><span>75 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Kettle Green kale. Sow April to June, 75 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:-1.1;--dy:14px" data-plant="carrot" data-tags="" data-lot="57-E">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-flat"/></svg><span class="brand-n">Orchard Gate</span><span class="crop">Carrot</span></span>
+              <span class="sticker strip"><span>Sow Apr-Jul</span><span>90 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Orchard Gate carrot. Sow April to July, 90 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:2.4;--dy:4px" data-plant="pea" data-tags="now easy" data-lot="08-C">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-round"/></svg><span class="brand-n">Blackthorn Gate</span><span class="crop">Pea</span></span>
+              <span class="sticker strip"><span>Sow Mar-Jun</span><span>75 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Blackthorn Gate pea. Sow March to June, 75 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:-1.9;--dy:16px" data-plant="sunflower" data-tags="easy space" data-lot="22-A">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-flat"/></svg><span class="brand-n">Sunday Market</span><span class="crop">Sunflower</span></span>
+              <span class="sticker strip"><span>Sow Apr-May</span><span>100 d</span></span>
+              <span class="sticker chip chip--out">Out, back Oct</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Sunday Market sunflower. Sow April to May, 100 days. Out on loan, back in October. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:.6;--dy:2px" data-plant="borage" data-tags="easy" data-lot="81-D">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-bur"/></svg><span class="brand-n">Tallow</span><span class="crop">Borage</span></span>
+              <span class="sticker strip"><span>Sow Apr-Jun</span><span>55 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Tallow borage. Sow April to June, 55 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+          <li class="pk" style="--r:-.4;--dy:10px" data-plant="parsnip" data-tags="space" data-lot="49-F">
+            <div class="persp"><div class="env" aria-hidden="true">
+              <span class="body"><span class="inside"></span></span>
+              <span class="sticker label"><svg class="sk" viewBox="0 0 40 40"><use href="#sk-flat"/></svg><span class="brand-n">Millstone</span><span class="crop">Parsnip</span></span>
+              <span class="sticker strip"><span>Sow Mar-May</span><span>120 d</span></span>
+              <span class="sticker chip chip--in">In drawer</span>
+            </div></div>
+            <button class="pk-hit" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Millstone parsnip. Sow March to May, 120 days. In drawer. Open the planting sheet."></button>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANTING SHEET -->
+<section class="sheet" id="sheet" data-component="scene:planting-sheet" aria-labelledby="sheet-title" tabindex="-1">
+  <div class="wrap">
+    <div class="sheet__bar">
+      <a class="back" href="#catalogue" data-back>Back to the drawer</a>
+      <div class="tray" role="group" aria-label="Switch to another packet" data-tray></div>
+    </div>
+
+    <div class="sheet__body">
+      <div class="sheet__head">
+        <h2 id="sheet-title" tabindex="-1" data-title>Hollin Red. A tomato that forgives you.</h2>
+        <p class="lede" data-lede>Saved on Hollin Lane since 1961 by a retired signalman who didn't believe in feeding them. Fat, ribbed, a little lopsided, and sweeter than anything in a shop.</p>
+        <dl class="facts" data-facts>
+          <div><dt>Sow depth</dt><dd>5 mm</dd></div>
+          <div><dt>Spacing</dt><dd>45 cm</dd></div>
+          <div><dt>Height</dt><dd>1.6 m</dd></div>
+          <div><dt>Sun</dt><dd>Full</dd></div>
+        </dl>
+      </div>
+
+      <div class="track" data-track>
+        <div class="stick" data-stick>
+          <div class="panel">
+            <p class="day"><small>Day</small><output data-day>0</output></p>
+            <ol class="ruler" data-ruler aria-hidden="true">
+              <li class="is-on">Seed</li><li>Sprout</li><li>Seedling</li><li>Flower and fruit</li><li>Seed saved</li>
+            </ol>
+            <ol class="cards" data-cards>
+              <li class="card is-on" data-i="0"><p class="card__k">Day 0</p><h3>Seed</h3><p>Sow 5 mm deep in a pot of seed compost. Keep it at 18-21 °C. Label it, because you will forget.</p></li>
+              <li class="card" data-i="1"><p class="card__k">Day 8</p><h3>Sprout</h3><p>Two seed leaves, a pale root. Don't water from above. Let the tray drink from below.</p></li>
+              <li class="card" data-i="2"><p class="card__k">Day 28</p><h3>Seedling</h3><p>First true leaves, which smell like tomatoes. Pot on, burying the stem to the first leaf.</p></li>
+              <li class="card" data-i="3"><p class="card__k">Day 70-85</p><h3>Flower and fruit</h3><p>Pinch the side shoots. Yellow flowers on the truss, then green fruit, then red. Harvest when it gives under your thumb.</p></li>
+              <li class="card" data-i="4"><p class="card__k">Day 95</p><h3>Seed saved</h3><p>Scoop the seed from your best fruit. Ferment three days in a jar, rinse, dry on a plate, and write the name on the envelope. That's the return.</p></li>
+            </ol>
+          </div>
+
+          <figure class="fig">
+            <svg class="plant" data-plant-svg viewBox="0 0 600 760" role="img" aria-label="Ink drawing of a Hollin Red tomato plant in five stages: seed, sprout, seedling, flower and fruit, and the seed saved onto a drying sheet and into an envelope.">
+              <g class="st" data-st="1">
+                <path class="dr" pathLength="1" d="M60 470C140 466 210 474 290 470S460 466 540 471"/>
+                <path class="dr fade" d="M84 488h.1M118 494h.1M152 486h.1M192 493h.1M232 487h.1M344 492h.1M384 486h.1M424 494h.1M466 488h.1M508 492h.1"/>
+                <path class="dr" pathLength="1" d="M290 522C308 522 318 546 312 566C306 584 276 586 268 566C262 546 272 522 290 522Z"/>
+                <path class="dr" pathLength="1" d="M284 528q4 5 9 3M281 543C290 538 300 541 304 552"/>
+                <path class="dr" pathLength="1" d="M392 470V522M384 470h16M384 522h16"/>
+                <text class="dr fade lab" x="406" y="502">5 mm</text>
+              </g>
+              <g class="st" data-st="2">
+                <path class="dr" pathLength="1" d="M289 568C282 600 296 630 286 662C281 680 276 696 272 712"/>
+                <path class="dr" pathLength="1" d="M287 596C268 604 252 618 240 640"/>
+                <path class="dr" pathLength="1" d="M291 626C312 632 328 648 338 670"/>
+                <path class="dr" pathLength="1" d="M285 652C268 660 256 676 250 698"/>
+                <path class="dr" pathLength="1" d="M281 680C296 686 304 700 308 716"/>
+                <path class="dr" pathLength="1" d="M291 522C296 506 288 488 292 470C296 446 291 424 294 400"/>
+                <path class="dr" pathLength="1" d="M294 402C264 380 212 376 170 390C212 416 264 418 294 402ZM294 402C250 396 210 392 178 391"/>
+                <path class="dr" pathLength="1" d="M295 402C326 382 378 378 422 392C380 416 328 418 295 402ZM295 402C340 396 380 393 414 392"/>
+              </g>
+              <g class="st" data-st="3">
+                <path class="dr" pathLength="1" d="M294 400C298 372 290 340 296 292"/>
+                <path class="dr" pathLength="1" d="M295 352C268 348 240 349 212 356"/>
+                <path class="dr" pathLength="1" d="M268 349c-10 -14 -30 -18 -44 -6c8 14 30 18 44 6z l-40 -6"/>
+                <path class="dr" pathLength="1" d="M246 351c-10 14 -30 18 -44 6c8 -14 30 -18 44 -6z l-40 6"/>
+                <path class="dr" pathLength="1" d="M214 356c-10 -14 -30 -18 -44 -6c8 14 30 18 44 6z l-40 -6"/>
+                <path class="dr" pathLength="1" d="M295 320C322 314 350 314 380 322"/>
+                <path class="dr" pathLength="1" d="M322 316c10 -14 30 -18 44 -6c-8 14 -30 18 -44 6z l40 -6"/>
+                <path class="dr" pathLength="1" d="M346 317c10 14 30 18 44 6c-8 -14 -30 -18 -44 -6z l40 6"/>
+                <path class="dr" pathLength="1" d="M378 322c10 -14 30 -18 44 -6c-8 14 -30 18 -44 6z l40 -6"/>
+              </g>
+              <g class="st" data-st="4">
+                <path class="dr" pathLength="1" d="M296 292C292 252 300 212 296 172C294 150 298 134 300 120"/>
+                <path class="dr" pathLength="1" d="M294 262C262 254 232 254 204 262"/>
+                <path class="dr" pathLength="1" d="M262 255c-10 -14 -30 -18 -44 -6c8 14 30 18 44 6z l-40 -6"/>
+                <path class="dr" pathLength="1" d="M240 257c-10 14 -30 18 -44 6c8 -14 30 -18 44 -6z l-40 6"/>
+                <path class="dr" pathLength="1" d="M206 262c-10 -14 -30 -18 -44 -6c8 14 30 18 44 6z l-40 -6"/>
+                <path class="dr" pathLength="1" d="M297 190C268 182 242 182 214 190"/>
+                <path class="dr" pathLength="1" d="M268 184c-10 -14 -30 -18 -44 -6c8 14 30 18 44 6z l-40 -6"/>
+                <path class="dr" pathLength="1" d="M246 186c-10 14 -30 18 -44 6c8 -14 30 -18 44 -6z l-40 6"/>
+                <path class="dr" pathLength="1" d="M216 190c-10 -14 -30 -18 -44 -6c8 14 30 18 44 6z l-40 -6"/>
+                <path class="dr" pathLength="1" d="M300 124c10 -14 30 -18 44 -6c-8 14 -30 18 -44 6z l40 -6"/>
+                <path class="dr" pathLength="1" d="M300 124c-10 -14 -30 -18 -44 -6c8 14 30 18 44 6z l-40 -6"/>
+                <path class="dr" pathLength="1" d="M298 152C336 138 382 142 418 166C436 178 444 196 444 214"/>
+                <path class="dr" pathLength="1" d="M397 152L409 144M352 141L352 131"/>
+                <g transform="translate(410 130)"><path class="dr" pathLength="1" d="M0 0C-7 -5 -6 -12 0 -15C6 -12 7 -5 0 0M0 0C2.6 -8.2 9.6 -9.4 14.3 -4.6C13.3 2 6.9 5.1 0 0M0 0C8.6 -.1 11.9 6.2 8.8 12.1C2.2 13.2 -2.7 8.2 0 0M0 0C-8.6 -.1 -11.9 6.2 -8.8 12.1C-2.2 13.2 2.7 8.2 0 0M0 0C-2.6 -8.2 -9.6 -9.4 -14.3 -4.6C-13.3 2 -6.9 5.1 0 0"/></g>
+                <g transform="translate(352 116)"><path class="dr" pathLength="1" d="M0 0C-7 -5 -6 -12 0 -15C6 -12 7 -5 0 0M0 0C2.6 -8.2 9.6 -9.4 14.3 -4.6C13.3 2 6.9 5.1 0 0M0 0C8.6 -.1 11.9 6.2 8.8 12.1C2.2 13.2 -2.7 8.2 0 0M0 0C-8.6 -.1 -11.9 6.2 -8.8 12.1C-2.2 13.2 2.7 8.2 0 0M0 0C-2.6 -8.2 -9.6 -9.4 -14.3 -4.6C-13.3 2 -6.9 5.1 0 0"/></g>
+                <path class="dr" pathLength="1" d="M386 148C388 158 392 164 392 173"/>
+                <path class="dr fruit" pathLength="1" d="M369 196a23 23 0 1 0 46 0a23 23 0 1 0 -46 0z"/>
+                <path class="dr" pathLength="1" d="M382 176C376 190 376 204 382 216M402 176C408 190 408 204 402 216M392 173l-9 -7M392 173l9 -7M392 173l0 -10M392 173l-13 3M392 173l13 3"/>
+                <path class="dr fruit" pathLength="1" d="M415 246a29 29 0 1 0 58 0a29 29 0 1 0 -58 0z"/>
+                <path class="dr" pathLength="1" d="M430 220C422 238 422 256 430 272M458 220C466 238 466 256 458 272M444 217l-11 -8M444 217l11 -8M444 217l0 -12M444 217l-15 3M444 217l15 3"/>
+              </g>
+              <g class="st" data-st="5">
+                <path class="dr fruit" pathLength="1" d="M379 585a56 56 0 1 0 112 0a56 56 0 1 0 -112 0z"/>
+                <path class="dr" pathLength="1" d="M416 556C398 556 392 574 400 588C410 590 424 582 428 570C428 560 424 556 416 556ZM454 556C472 556 478 574 470 588C460 590 446 582 442 570C442 560 446 556 454 556ZM424 600C420 618 430 630 435 630C440 630 450 618 446 600C440 596 430 596 424 600Z"/>
+                <path class="dr" pathLength="1" d="M408 570c2 -4 8 -4 9 0c-2 4 -7 4 -9 0zM414 579c2 -4 8 -4 9 0c-2 4 -7 4 -9 0zM450 570c2 -4 8 -4 9 0c-2 4 -7 4 -9 0zM456 579c2 -4 8 -4 9 0c-2 4 -7 4 -9 0zM431 612c2 -4 8 -4 9 0c-2 4 -7 4 -9 0z"/>
+                <path class="dr sheetline" pathLength="1" d="M380 672H580V740H380Z"/>
+                <path class="dr" pathLength="1" d="M396 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM414 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM432 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM450 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM468 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM486 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM504 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM522 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM540 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0zM558 706c2 -5 8 -5 10 0c-2 5 -8 5 -10 0z"/>
+                <text class="dr fade lab" x="480" y="662" text-anchor="middle">counted and dried</text>
+                <path class="dr" pathLength="1" d="M30 650H182V736H30ZM30 650L106 700L182 650M30 736L80 696M182 736L132 696"/>
+                <text class="dr fade lab" x="106" y="726" text-anchor="middle">Hollin Red</text>
+                <path class="dr" pathLength="1" d="M376 730C340 754 238 754 196 724M196 724l10 0M196 724l3 9"/>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+
+      <div class="borrow-bar">
+        <div>
+          <h3>Borrow this packet</h3>
+          <p>Sign your card, take the packet home, and bring back seed from your best plant.</p>
+          <a class="btn btn--stamp" href="#join" data-borrow>Borrow this packet</a>
+        </div>
+        <dl class="loan" data-loan>
+          <div><dt>Packet holds</dt><dd>About 30 seeds</dd></div>
+          <div><dt>Return by</dt><dd>31 October</dd></div>
+          <div><dt>Loan status</dt><dd>In drawer</dd></div>
+          <div><dt>Saved first by</dt><dd>A retired signalman, 1961</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW BORROWING WORKS -->
+<section class="how" id="borrow" data-component="timeline:ledger-steps" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="how__head">
+      <h2 id="how-title">Three steps. One of them is waiting.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__n" aria-hidden="true">1</span>
+        <h3>Borrow</h3>
+        <p>Pick up to six packets. Sign the card. Each packet has enough for a short row.</p>
+        <div class="fig2"><div class="stamp-card" aria-hidden="true"><b>Borrowed</b><small>up to six packets</small></div></div>
+      </li>
+      <li class="step">
+        <span class="step__n" aria-hidden="true">2</span>
+        <h3>Grow</h3>
+        <p>We'll text you a sowing reminder, and the librarian is on the lane on Saturdays if something goes wrong.</p>
+        <div class="fig2">
+          <svg class="sk2" viewBox="0 0 300 100" aria-hidden="true">
+            <path class="dr2" pathLength="1" d="M10 90H290"/>
+            <path class="dr2" pathLength="1" d="M30 84c3 -6 9 -6 11 0c-3 5 -8 5 -11 0z"/>
+            <path class="dr2" pathLength="1" d="M90 90V68M90 68c-10 -12 -22 -8 -26 -2c10 6 20 5 26 2M90 68c10 -12 22 -8 26 -2c-10 6 -20 5 -26 2"/>
+            <path class="dr2" pathLength="1" d="M150 90V44M150 70c-18 -4 -28 -16 -30 -22c16 0 26 8 30 22M150 56c16 -4 26 -14 28 -20c-14 0 -24 6 -28 20"/>
+            <path class="dr2" pathLength="1" d="M210 90V30M210 66c-18 -4 -28 -14 -30 -20c16 0 26 8 30 20M204 30a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z"/>
+            <path class="dr2" pathLength="1" d="M268 90V30M268 70c18 -4 26 -14 28 -20c-14 0 -24 6 -28 20M256 42a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/>
+          </svg>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step__n" aria-hidden="true">3</span>
+        <h3>Return</h3>
+        <p>At the end of the season, bring back seed from your best plant. If it failed, bring back the story. That helps too.</p>
+        <div class="fig2">
+          <svg class="sk2" viewBox="0 0 180 100" aria-hidden="true">
+            <path class="dr2" pathLength="1" d="M20 36H160V94H20ZM20 36L90 70L160 36"/>
+            <path class="dr2" pathLength="1" d="M20 94L62 64M160 94L118 64"/>
+            <path class="dr2" pathLength="1" d="M82 12c4 -9 14 -9 16 0c-4 9 -14 9 -16 0z"/>
+            <path class="dr2" pathLength="1" d="M90 22V32M86 28L90 33L94 28"/>
+          </svg>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- RETURN LEDGER -->
+<section class="returns" data-component="section:return-ledger" aria-labelledby="ret-title">
+  <div class="wrap returns__in">
+    <h2 id="ret-title">Returned this autumn</h2>
+    <div class="rtable" role="table" aria-label="Seed returned this autumn">
+      <div class="rhead" role="row">
+        <span role="columnheader">Date</span><span role="columnheader">Variety</span><span role="columnheader">Seed</span><span role="columnheader">Grower</span>
+      </div>
+      <div class="row" role="row"><span class="stampd" role="cell">12 Oct</span><span class="var" role="cell">Hollin Red</span><span class="g" role="cell">14 g</span><span class="who" role="cell">Maren</span></div>
+      <div class="row" role="row"><span class="stampd" role="cell">9 Oct</span><span class="var" role="cell">Ash Lane runner</span><span class="g" role="cell">60 g</span><span class="who" role="cell">Devi</span></div>
+      <div class="row" role="row"><span class="stampd" role="cell">7 Oct</span><span class="var" role="cell">Calendula</span><span class="g" role="cell">8 g</span><span class="who" role="cell">Joss</span></div>
+      <div class="row" role="row"><span class="stampd" role="cell">5 Oct</span><span class="var" role="cell">Dunmore beetroot</span><span class="g" role="cell">22 g</span><span class="who" role="cell">Ines</span></div>
+      <div class="row" role="row"><span class="stampd" role="cell">3 Oct</span><span class="var" role="cell">Kettle Green kale</span><span class="g" role="cell">5 g</span><span class="who" role="cell">Tomasz</span></div>
+      <div class="row" role="row"><span class="stampd" role="cell">1 Oct</span><span class="var" role="cell">Sweet pea</span><span class="g" role="cell">30 g</span><span class="who" role="cell">Priya</span></div>
+      <p class="rnote">All first names are used with permission.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT AND JOIN -->
+<section class="visit" id="visit" data-component="form:sign-my-card" aria-labelledby="visit-title">
+  <div class="wrap visit__in">
+    <div class="visit__copy">
+      <h2 id="visit-title">Come and take a look.</h2>
+      <address>Old Parcel Office,<br>4 Hollin Lane</address>
+      <p>Tue and Thu 4-7 pm, Sat 10-2. Bring a jar if you've got one.</p>
+      <dl class="hours">
+        <div><dt>Tue</dt><dd>4-7 pm</dd></div>
+        <div><dt>Thu</dt><dd>4-7 pm</dd></div>
+        <div><dt>Sat</dt><dd>10-2</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="join" novalidate>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+        <p class="err" id="f-name-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-hint f-email-err">
+        <p class="hint" id="f-email-hint">For sowing reminders only.</p>
+        <p class="err" id="f-email-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-grow">What will you grow?</label>
+        <input id="f-grow" name="grow" type="text" aria-describedby="f-grow-hint">
+        <p class="hint" id="f-grow-hint">A packet name, or just "something red".</p>
+      </div>
+      <button class="btn btn--stamp" type="submit">Sign my card</button>
+      <p class="status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-component="footer:drawer-bottom">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <p class="foot__big">Seeds are <em>saved</em>, not sold.</p>
+        <p class="foot__note">Hollin Lane Seed Library is run by volunteers and funded by a dozen very patient neighbours.</p>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <ul>
+          <li>Tue 4-7 pm</li>
+          <li>Thu 4-7 pm</li>
+          <li>Sat 10-2</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Library</h2>
+        <ul>
+          <li><a href="#catalogue">Catalogue</a></li>
+          <li><a href="#borrow">Return seed</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__seeds" data-seeds aria-hidden="true">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="xMidYMid meet">
+        <path d="M40 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M136 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M232 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M328 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M424 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M520 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M616 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M712 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M808 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M904 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M1000 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+        <path d="M1096 30c6 -18 26 -18 32 0c-6 18 -26 18 -32 0z"/>
+      </svg>
+    </div>
+    <p class="foot__credit">© 2026 Hollin Lane. Invented for a design study.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Proof Sheet Ledger",
+  "client": "Greenhithe Mutual Savings",
+  "concept": "A credit union annual report set as a press proof: three inks, crop marks, and charts you re-pull by switching between black, blue and overprint plates.",
+  "palette": ["#F2F1ED", "#16181F", "#1F3FA0", "#D1402B"],
+  "fonts": ["Newsreader", "IBM Plex Mono"],
+  "tags": ["editorial", "print", "riso", "annual-report", "data-viz", "finance"],
+  "techniques": [
+    "Plate toggle radiogroup that re-seeds SVG feTurbulence grain on every change",
+    "mix-blend-mode multiply overprint so shared amounts turn dark navy and growth stays pure blue",
+    "Misregistration nudge as a one-off event that settles, disabled under reduced motion",
+    "Charts built as inline SVG at two viewBox sizes so no label can widen the page",
+    "CSS crop marks from layered gradients and a sticky margin rail with IntersectionObserver index",
+    "45 degree halftone dot screen from radial-gradient with mask",
+    "Three-column letter with proofreader marks styled in CSS (stet, delete, insert)",
+    "Sticky first-column ledger table with sparkline footer and no-JS data tables"
+  ]
+}

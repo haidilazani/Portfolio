@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plate Book | Tide Tables by Noemí Aranda | Studio Ibarra Editions</title>
+<meta name="description" content="A sixteen-folio sampler of Tide Tables, a monograph by Noemí Aranda, published by Studio Ibarra Editions, Porto. Turn the pages with the arrow keys or drag.">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#stage">Skip to the book</a>
+
+<!-- Shared SVG definitions: filters run once on static plates, never animated -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wet" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.6" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.22  0 0 0 0 0.2  0 0 0 0 0.16  1.3 0 0 0 -0.45"/>
+    </filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1" result="g"/>
+      <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1" k3="0.09" k4="0" result="m"/>
+      <feComposite in="m" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <g id="contours" fill="none" stroke="#0A0A0A" stroke-width="1" stroke-linecap="round">
+      <path d="M0 40 C200 20 400 60 600 40 S1000 80 1200 40"/>
+      <path d="M0 63 C200 35 400 91 600 63 S1000 95 1200 63"/>
+      <path d="M0 86 C200 50 400 122 600 86 S1000 110 1200 86"/>
+      <path d="M0 109 C200 65 400 153 600 109 S1000 127 1200 109"/>
+      <path d="M0 132 C200 80 400 184 600 132 S1000 146 1200 132"/>
+      <path d="M0 155 C200 97 400 213 600 155 S1000 171 1200 155"/>
+      <path d="M0 178 C200 118 400 238 600 178 S1000 202 1200 178"/>
+      <path d="M0 201 C200 145 400 257 600 201 S1000 235 1200 201"/>
+      <path d="M0 224 C200 176 400 272 600 224 S1000 268 1200 224"/>
+      <path d="M0 247 C200 207 400 287 600 247 S1000 299 1200 247"/>
+      <path d="M0 270 C200 240 400 300 600 270 S1000 326 1200 270"/>
+      <path d="M0 293 C200 271 400 315 600 293 S1000 345 1200 293"/>
+      <path d="M0 316 C200 300 400 332 600 316 S1000 360 1200 316"/>
+      <path d="M0 339 C200 325 400 353 600 339 S1000 373 1200 339"/>
+      <path d="M0 362 C200 344 400 380 600 362 S1000 388 1200 362"/>
+      <path d="M0 385 C200 359 400 411 600 385 S1000 405 1200 385"/>
+      <path d="M0 408 C200 372 400 444 600 408 S1000 426 1200 408"/>
+      <path d="M0 431 C200 385 400 477 600 431 S1000 453 1200 431"/>
+      <path d="M0 454 C200 400 400 508 600 454 S1000 484 1200 454"/>
+      <path d="M0 477 C200 419 400 535 600 477 S1000 517 1200 477"/>
+      <path d="M0 500 C200 446 400 554 600 500 S1000 550 1200 500"/>
+      <path d="M0 523 C200 477 400 569 600 523 S1000 579 1200 523"/>
+      <path d="M0 546 C200 510 400 582 600 546 S1000 604 1200 546"/>
+      <path d="M0 569 C200 543 400 595 600 569 S1000 621 1200 569"/>
+      <path d="M0 592 C200 574 400 610 600 592 S1000 634 1200 592"/>
+      <path d="M0 615 C200 603 400 627 600 615 S1000 647 1200 615"/>
+      <path d="M0 638 C200 628 400 648 600 638 S1000 662 1200 638"/>
+      <path d="M0 661 C200 647 400 675 600 661 S1000 679 1200 661"/>
+      <path d="M0 684 C200 664 400 704 600 684 S1000 698 1200 684"/>
+      <path d="M0 707 C200 681 400 733 600 707 S1000 719 1200 707"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="runhead" data-component="nav:running-head">
+  <p class="runhead__title">
+    <span class="rh-long">Tide Tables · Aranda</span>
+    <span class="rh-short">Ibarra</span>
+  </p>
+  <nav class="runhead__nav" aria-label="Jump in the book">
+    <button type="button" class="runhead__btn js-only" data-goto="2">Contents</button>
+    <button type="button" class="runhead__btn js-only" data-goto="15">Order</button>
+  </nav>
+</header>
+
+<div class="gutter" aria-hidden="true"></div>
+
+<main id="stage" class="stage" role="region" aria-roledescription="book" aria-label="Tide Tables, sixteen folio sampler" tabindex="-1">
+  <div id="track" class="track">
+
+    <!-- S0: pp. 0 and 1, cover -->
+    <div class="spread" data-spread="0" data-component="hero:cover-spread">
+      <section class="page page--l page--blank" id="p0" data-page="0" aria-label="Page 0, blank">
+        <p class="colophon-line">Studio Ibarra Editions, Porto</p>
+      </section>
+      <section class="page page--r cover" id="p1" data-page="1" aria-label="Page 1, cover">
+        <p class="label">Monograph, 96 pages, 24 × 32 cm</p>
+        <h1 class="cover__title">Tide Tables</h1>
+        <p class="cover__author">Noemí Aranda</p>
+        <svg class="cover__plate" viewBox="0 0 600 400" preserveAspectRatio="none" role="img" aria-label="Plate: twenty-four black bars of varied height rising from a baseline, like a column of tide heights.">
+          <rect width="600" height="400" fill="#E6E1D3"/>
+          <g fill="#0A0A0A">
+            <rect x="12" y="280" width="18" height="120"/><rect x="37" y="220" width="18" height="180"/>
+            <rect x="62" y="150" width="18" height="250"/><rect x="87" y="90" width="18" height="310"/>
+            <rect x="112" y="50" width="18" height="350"/><rect x="137" y="70" width="18" height="330"/>
+            <rect x="162" y="130" width="18" height="270"/><rect x="187" y="200" width="18" height="200"/>
+            <rect x="212" y="260" width="18" height="140"/><rect x="237" y="300" width="18" height="100"/>
+            <rect x="262" y="320" width="18" height="80"/><rect x="287" y="290" width="18" height="110"/>
+            <rect x="312" y="230" width="18" height="170"/><rect x="337" y="160" width="18" height="240"/>
+            <rect x="362" y="100" width="18" height="300"/><rect x="387" y="60" width="18" height="340"/>
+            <rect x="412" y="50" width="18" height="350"/><rect x="437" y="90" width="18" height="310"/>
+            <rect x="462" y="150" width="18" height="250"/><rect x="487" y="220" width="18" height="180"/>
+            <rect x="512" y="280" width="18" height="120"/><rect x="537" y="310" width="18" height="90"/>
+            <rect x="562" y="330" width="18" height="70"/>
+          </g>
+        </svg>
+        <p class="hint js-only">Press → or drag to open.</p>
+      </section>
+    </div>
+
+    <!-- S1: pp. 2 and 3, contents and note -->
+    <div class="spread" data-spread="1">
+      <section class="page page--l" id="p2" data-page="2" aria-labelledby="h-print" data-component="section:contents-list">
+        <h2 class="title" id="h-print">In print</h2>
+        <ol class="toc">
+          <li class="toc__item">
+            <a class="toc__row" href="#p4" data-goto="4">
+              <span class="toc__n">01</span>
+              <span class="toc__main"><span class="toc__t">Tide Tables</span><span class="toc__a">Noemí Aranda</span></span>
+              <span class="toc__meta"><span>2026</span><span class="toc__f">p.4</span></span>
+            </a>
+          </li>
+          <li class="toc__item">
+            <button type="button" class="toc__row" aria-expanded="false" aria-controls="d02">
+              <span class="toc__n">02</span>
+              <span class="toc__main"><span class="toc__t">Forty Doors</span><span class="toc__a">Ilse Vermeulen</span></span>
+              <span class="toc__meta"><span>2025</span><span class="toc__f">Catalogue only</span></span>
+            </button>
+            <p class="toc__desc" id="d02" hidden>Forty doors photographed over one Rotterdam winter, printed at full size with the street numbers cut away.</p>
+          </li>
+          <li class="toc__item">
+            <button type="button" class="toc__row" aria-expanded="false" aria-controls="d03">
+              <span class="toc__n">03</span>
+              <span class="toc__main"><span class="toc__t">The Grey Index</span><span class="toc__a">Tomás Quiroga</span></span>
+              <span class="toc__meta"><span>2025</span><span class="toc__f">Catalogue only</span></span>
+            </button>
+            <p class="toc__desc" id="d03" hidden>Every grey in a municipal paint archive, set as a single index with no images and no commentary.</p>
+          </li>
+          <li class="toc__item">
+            <button type="button" class="toc__row" aria-expanded="false" aria-controls="d04">
+              <span class="toc__n">04</span>
+              <span class="toc__main"><span class="toc__t">Lamp Black</span><span class="toc__a">Yoo-jin Seo</span></span>
+              <span class="toc__meta"><span>2024</span><span class="toc__f">Catalogue only</span></span>
+            </button>
+            <p class="toc__desc" id="d04" hidden>Soot drawings made over six years with one oil lamp, printed in a single black ink on uncoated stock.</p>
+          </li>
+          <li class="toc__item">
+            <button type="button" class="toc__row" aria-expanded="false" aria-controls="d05">
+              <span class="toc__n">05</span>
+              <span class="toc__main"><span class="toc__t">Notes for a Wall</span><span class="toc__a">Ibarra &amp; Ndlovu</span></span>
+              <span class="toc__meta"><span>2023</span><span class="toc__f">Out of print</span></span>
+            </button>
+            <p class="toc__desc" id="d05" hidden>Fifty wall texts written for an exhibition. The first printing sold out within a season.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="page page--r note" id="p3" data-page="3" aria-labelledby="h-note">
+        <h2 class="label" id="h-note">A note from the publisher</h2>
+        <p class="note__text">Noemí Aranda spent eleven winters photographing and then inking the tide tables posted at the harbour in Aveiro. The book prints 44 of the sheets at the size she made them, on uncoated cotton stock, with nothing laid over the ink. We have kept the captions in the margin so the pages can stay quiet.</p>
+      </section>
+    </div>
+
+    <!-- S2: pp. 4 and 5, two plates -->
+    <div class="spread" data-spread="2">
+      <section class="page page--l" id="p4" data-page="4" aria-label="Page 4, plate 1">
+        <figure class="plate-wrap">
+          <figcaption class="cap">Pl. 1. Tide Table, Ría de Aveiro, 2019. Ink on cotton rag, 76 × 61 cm.</figcaption>
+          <div class="slot">
+            <svg class="plate" viewBox="0 0 600 750" role="img" aria-label="Plate 1: thirty-one horizontal bands of black and slate ink of varying length and thickness, stacked like rows of a table, with softly uneven edges.">
+              <rect width="600" height="750" fill="#E6E1D3"/>
+              <g filter="url(#wet)">
+                <g fill="#0A0A0A">
+                  <rect x="36" y="3" width="520" height="14"/><rect x="36" y="51" width="540" height="18"/>
+                  <rect x="36" y="75" width="430" height="10"/><rect x="36" y="123" width="300" height="6"/>
+                  <rect x="36" y="147" width="510" height="16"/><rect x="36" y="171" width="540" height="20"/>
+                  <rect x="36" y="219" width="500" height="12"/><rect x="36" y="243" width="528" height="18"/>
+                  <rect x="36" y="291" width="540" height="22"/><rect x="36" y="315" width="470" height="14"/>
+                  <rect x="36" y="363" width="534" height="20"/><rect x="36" y="387" width="260" height="6"/>
+                  <rect x="36" y="435" width="490" height="12"/><rect x="36" y="459" width="540" height="22"/>
+                  <rect x="36" y="507" width="520" height="18"/><rect x="36" y="555" width="500" height="14"/>
+                  <rect x="36" y="579" width="536" height="20"/><rect x="36" y="627" width="510" height="16"/>
+                  <rect x="36" y="651" width="470" height="12"/><rect x="36" y="699" width="400" height="9"/>
+                  <rect x="36" y="723" width="480" height="14"/>
+                </g>
+                <g fill="#5B6770">
+                  <rect x="36" y="27" width="486" height="8"/><rect x="36" y="99" width="528" height="22"/>
+                  <rect x="36" y="195" width="460" height="9"/><rect x="36" y="267" width="380" height="7"/>
+                  <rect x="36" y="339" width="420" height="10"/><rect x="36" y="411" width="510" height="16"/>
+                  <rect x="36" y="483" width="350" height="8"/><rect x="36" y="531" width="440" height="10"/>
+                  <rect x="36" y="603" width="300" height="7"/><rect x="36" y="675" width="540" height="12"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </figure>
+      </section>
+      <section class="page page--r" id="p5" data-page="5" aria-label="Page 5, plate 2">
+        <figure class="plate-wrap">
+          <div class="slot">
+            <svg class="plate" viewBox="0 0 600 750" role="img" aria-label="Plate 2: an ochre disc with a roughened edge on a bone-coloured ground, finely grained like cotton rag.">
+              <rect width="600" height="750" fill="#E6E1D3"/>
+              <circle cx="300" cy="340" r="186" fill="#B8892F" filter="url(#rough)"/>
+              <rect width="600" height="750" filter="url(#grain)" opacity=".55" style="mix-blend-mode:multiply"/>
+            </svg>
+          </div>
+          <figcaption class="cap">Pl. 2. Low Water (Ochre), 2021. Gouache on rag, 61 × 61 cm.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- S3: pp. 6 and 7, double-page plate -->
+    <div class="spread" data-spread="3" data-component="gallery:double-plate">
+      <section class="page page--l page--bleed" id="p6" data-page="6" aria-label="Page 6, plates 3 and 4, left half">
+        <figure class="plate-wrap plate-wrap--dbl">
+          <div class="slot slot--dbl">
+            <svg class="dbl" viewBox="0 0 600 750" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Plates 3 and 4, left half: about thirty fine black contour lines swell and settle across the sheet and continue over the gutter.">
+              <rect width="1200" height="750" fill="#E6E1D3"/>
+              <use href="#contours"/>
+            </svg>
+          </div>
+        </figure>
+      </section>
+      <section class="page page--r page--bleed" id="p7" data-page="7" aria-label="Page 7, plates 3 and 4, right half">
+        <figure class="plate-wrap plate-wrap--dbl">
+          <div class="slot slot--dbl">
+            <svg class="dbl" viewBox="600 0 600 750" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Plates 3 and 4, right half: the contour lines continue from the gutter and flatten toward the outer edge.">
+              <rect width="1200" height="750" fill="#E6E1D3"/>
+              <use href="#contours"/>
+            </svg>
+          </div>
+          <figcaption class="cap">Pl. 3-4. Contour Field, 2022. Pen on vellum, two sheets, 61 × 91 cm each.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- S4: pp. 8 and 9, essay and small plate -->
+    <div class="spread" data-spread="4">
+      <section class="page page--l essay" id="p8" data-page="8" aria-labelledby="h-pull" data-component="manifesto:essay-pull">
+        <h2 class="pull" id="h-pull">The sea does not repeat itself. The table says it will.</h2>
+        <div class="essay__body">
+          <p>Each sheet begins as a column of numbers. Aranda keeps the columns and lets the numbers go, so what stays is the rhythm: a high, a low, a long pause at slack water.</p>
+          <p>Look at the black plate on <a class="xref" href="#p13" data-goto="13">p.13</a> for a long time.</p>
+          <p>It is the pause.</p>
+        </div>
+      </section>
+      <section class="page page--r" id="p9" data-page="9" aria-label="Page 9, plate 5">
+        <figure class="plate-wrap plate-wrap--small">
+          <div class="slot">
+            <svg class="plate" viewBox="0 0 320 400" role="img" aria-label="Plate 5: a grid of seven by nine black dots whose size grows steadily from tiny at top left to large at bottom right, like a halftone screen.">
+              <rect width="320" height="400" fill="#E6E1D3"/>
+              <g fill="#0A0A0A">
+                <circle cx="40" cy="40" r="2"/><circle cx="80" cy="40" r="3.1"/><circle cx="120" cy="40" r="4.2"/><circle cx="160" cy="40" r="5.3"/><circle cx="200" cy="40" r="6.4"/><circle cx="240" cy="40" r="7.5"/><circle cx="280" cy="40" r="8.6"/>
+                <circle cx="40" cy="80" r="3.1"/><circle cx="80" cy="80" r="4.2"/><circle cx="120" cy="80" r="5.3"/><circle cx="160" cy="80" r="6.4"/><circle cx="200" cy="80" r="7.5"/><circle cx="240" cy="80" r="8.6"/><circle cx="280" cy="80" r="9.7"/>
+                <circle cx="40" cy="120" r="4.2"/><circle cx="80" cy="120" r="5.3"/><circle cx="120" cy="120" r="6.4"/><circle cx="160" cy="120" r="7.5"/><circle cx="200" cy="120" r="8.6"/><circle cx="240" cy="120" r="9.7"/><circle cx="280" cy="120" r="10.8"/>
+                <circle cx="40" cy="160" r="5.3"/><circle cx="80" cy="160" r="6.4"/><circle cx="120" cy="160" r="7.5"/><circle cx="160" cy="160" r="8.6"/><circle cx="200" cy="160" r="9.7"/><circle cx="240" cy="160" r="10.8"/><circle cx="280" cy="160" r="11.9"/>
+                <circle cx="40" cy="200" r="6.4"/><circle cx="80" cy="200" r="7.5"/><circle cx="120" cy="200" r="8.6"/><circle cx="160" cy="200" r="9.7"/><circle cx="200" cy="200" r="10.8"/><circle cx="240" cy="200" r="11.9"/><circle cx="280" cy="200" r="13"/>
+                <circle cx="40" cy="240" r="7.5"/><circle cx="80" cy="240" r="8.6"/><circle cx="120" cy="240" r="9.7"/><circle cx="160" cy="240" r="10.8"/><circle cx="200" cy="240" r="11.9"/><circle cx="240" cy="240" r="13"/><circle cx="280" cy="240" r="14.1"/>
+                <circle cx="40" cy="280" r="8.6"/><circle cx="80" cy="280" r="9.7"/><circle cx="120" cy="280" r="10.8"/><circle cx="160" cy="280" r="11.9"/><circle cx="200" cy="280" r="13"/><circle cx="240" cy="280" r="14.1"/><circle cx="280" cy="280" r="15.2"/>
+                <circle cx="40" cy="320" r="9.7"/><circle cx="80" cy="320" r="10.8"/><circle cx="120" cy="320" r="11.9"/><circle cx="160" cy="320" r="13"/><circle cx="200" cy="320" r="14.1"/><circle cx="240" cy="320" r="15.2"/><circle cx="280" cy="320" r="16.3"/>
+                <circle cx="40" cy="360" r="10.8"/><circle cx="80" cy="360" r="11.9"/><circle cx="120" cy="360" r="13"/><circle cx="160" cy="360" r="14.1"/><circle cx="200" cy="360" r="15.2"/><circle cx="240" cy="360" r="16.3"/><circle cx="280" cy="360" r="17.4"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="cap">Pl. 5. Ledger, 2023. Ink on rag, 40 × 51 cm.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- S5: pp. 10 and 11, two plates -->
+    <div class="spread" data-spread="5">
+      <section class="page page--l" id="p10" data-page="10" aria-label="Page 10, plate 6">
+        <figure class="plate-wrap">
+          <figcaption class="cap">Pl. 6. Strips, 2023. Torn paper on board, 64 × 50 cm.</figcaption>
+          <div class="slot">
+            <svg class="plate" viewBox="0 0 600 750" role="img" aria-label="Plate 6: nine torn strips of black, slate and darker bone paper laid one above another with ragged ends.">
+              <rect width="600" height="750" fill="#E6E1D3"/>
+              <polygon fill="#0A0A0A" points="30,40 150,34 270,44 390,36 510,42 570,38 566,96 440,102 320,94 190,104 70,98 34,102"/>
+              <polygon fill="#5B6770" points="54,112 170,118 300,108 420,116 540,110 580,114 584,170 470,176 340,168 210,178 90,170 44,174"/>
+              <polygon fill="#C2BAA3" points="20,190 140,184 260,194 400,186 520,192 560,188 556,246 430,252 300,244 170,254 60,248 24,252"/>
+              <polygon fill="#0A0A0A" points="70,268 200,262 330,272 450,264 566,270 570,324 460,330 330,322 200,332 100,326 62,330"/>
+              <polygon fill="#5B6770" points="24,340 160,346 280,336 410,344 530,338 576,342 572,404 440,398 310,408 180,400 60,406 28,402"/>
+              <polygon fill="#0A0A0A" points="40,420 170,414 300,424 430,416 550,422 580,418 576,472 450,478 320,470 190,480 80,474 44,478"/>
+              <polygon fill="#C2BAA3" points="14,490 120,496 260,486 380,494 500,488 566,492 560,548 430,554 300,546 160,556 50,550 18,552"/>
+              <polygon fill="#5B6770" points="60,566 190,560 320,570 440,562 560,568 584,564 580,624 460,630 330,622 200,632 90,626 56,628"/>
+              <polygon fill="#0A0A0A" points="30,642 160,648 290,638 420,646 540,640 574,644 570,708 440,714 310,706 180,716 70,710 34,712"/>
+            </svg>
+          </div>
+        </figure>
+      </section>
+      <section class="page page--r" id="p11" data-page="11" aria-label="Page 11, plate 7">
+        <figure class="plate-wrap">
+          <div class="slot">
+            <svg class="plate" viewBox="0 0 600 750" role="img" aria-label="Plate 7: a slate panel beside a pale bone panel, a close crop of a two-sheet work.">
+              <rect width="600" height="750" fill="#E6E1D3"/>
+              <rect x="60" y="70" width="236" height="610" fill="#5B6770"/>
+              <rect x="304" y="70" width="236" height="610" fill="#D2CCBA"/>
+              <rect x="304.5" y="70.5" width="235" height="609" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+              <rect width="600" height="750" filter="url(#grain)" opacity=".4" style="mix-blend-mode:multiply"/>
+            </svg>
+          </div>
+          <figcaption class="cap">Pl. 7. Slate and Bone, 2024. Gouache on rag, two sheets, 40 × 51 cm each.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- S6: pp. 12 and 13, specification and last plate -->
+    <div class="spread" data-spread="6">
+      <section class="page page--l" id="p12" data-page="12" aria-labelledby="h-spec" data-component="section:spec-sheet">
+        <h2 class="title" id="h-spec">Specification</h2>
+        <div class="spec">
+          <dl class="spec__group">
+            <dt>Format</dt><dd>24 × 32 cm, portrait</dd>
+            <dt>Extent</dt><dd>96 pp, 44 plates</dd>
+            <dt>Paper</dt><dd>Munken Pure 150 g, uncoated</dd>
+            <dt>Binding</dt><dd>Sewn, exposed spine</dd>
+          </dl>
+          <dl class="spec__group">
+            <dt>Edition</dt><dd>1,200, numbered</dd>
+            <dt>Language</dt><dd>English and Portuguese</dd>
+          </dl>
+        </div>
+      </section>
+      <section class="page page--r" id="p13" data-page="13" aria-label="Page 13, plate 8">
+        <figure class="plate-wrap">
+          <div class="slot">
+            <svg class="plate" viewBox="0 0 600 750" role="img" aria-label="Plate 8: a single black rectangle with fine grain, centred on a bone mat.">
+              <rect width="600" height="750" fill="#E6E1D3"/>
+              <rect x="70" y="90" width="460" height="570" fill="#0A0A0A" filter="url(#noise)"/>
+            </svg>
+          </div>
+          <figcaption class="cap">Pl. 8. Slack Water (Black), 2024. Ink on rag, 76 × 61 cm.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- S7: pp. 14 and 15, colophon and order -->
+    <div class="spread" data-spread="7">
+      <section class="page page--l colophon" id="p14" data-page="14" aria-labelledby="h-colophon">
+        <h2 class="title" id="h-colophon">Colophon</h2>
+        <p class="colophon__text">Set in Hanken Grotesk and Libre Caslon Text. Printed in Porto on uncoated stock. Plates were scanned at 1,200 dpi.</p>
+        <footer class="foot" data-component="footer:colophon-line">
+          <p>© 2026 Studio Ibarra Editions · Rua das Flores 41, Porto</p>
+          <p><a href="mailto:info@ibarra-editions.example">info@ibarra-editions.example</a></p>
+        </footer>
+      </section>
+      <section class="page page--r order" id="p15" data-page="15" aria-labelledby="h-order" data-component="pricing:edition-order">
+        <h2 class="label" id="h-order">Tide Tables, order</h2>
+        <p class="price">€68</p>
+        <p class="order__ed" id="h-edition">Edition of 1,200.</p>
+        <a class="btn" href="mailto:info@ibarra-editions.example?subject=Reserve%20a%20copy%20of%20Tide%20Tables">Reserve a copy</a>
+        <p class="order__ship">Ships from Porto in the first week of March. Payment by invoice.</p>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<button type="button" class="folio folio--l js-only" id="folio-l" aria-label="Turn back"><span class="folio__n">0</span></button>
+<span class="folio-now js-only" id="folio-now" aria-hidden="true"><span class="folio__n">1</span></span>
+<button type="button" class="folio folio--r js-only" id="folio-r" aria-label="Turn forward"><span class="folio__n">1</span></button>
+
+<p class="vh" id="live" role="status" aria-live="polite"></p>
+
+<script src="js/book.js"></script>
+</body>
+</html>

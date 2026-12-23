@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-grid="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tallow &amp; Tint: risograph print co-op</title>
+  <meta name="description" content="Tallow &amp; Tint is a three-drum risograph co-op. Zines, posters, small editions and Saturday workshops where you learn to run the press.">
+  <meta name="theme-color" content="#F4EBD6">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Work+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- shared halftone and line screens for the SVG artwork -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="dots-p" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="5" cy="5" r="2.8" fill="#FF48B0"/></pattern>
+      <pattern id="dots-t" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(75)"><circle cx="5" cy="5" r="2.6" fill="#00A7A0"/></pattern>
+      <pattern id="dots-y" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#FFE600"/></pattern>
+      <pattern id="lines-t" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" fill="#00A7A0"/></pattern>
+      <pattern id="lines-p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="3" height="8" fill="#FF48B0"/></pattern>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <!-- ================= TICKET / NAV ================= -->
+    <header class="ticket" id="ticket" data-component="nav:job-ticket">
+      <div class="ticket-bar">
+        <div>
+          <p class="job mono">Job 0412 / Sheet 1 of 1</p>
+          <a class="mark" href="#top" aria-label="Tallow and Tint, back to top"><span>Tallow</span><span class="amp" aria-hidden="true"><span class="a-p">&amp;</span><span class="a-t">&amp;</span></span><span>Tint</span></a>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="ticket-body">Menu</button>
+      </div>
+      <p class="ticket-mini mono" aria-hidden="true"><span>Job 0412</span><b data-reg-readout>REG &plusmn;2.2px</b></p>
+
+      <div class="ticket-body" id="ticket-body">
+        <nav class="tnav" aria-label="Primary">
+          <ul>
+            <li><a href="#run" data-sec="run"><span class="n">01</span>Run</a></li>
+            <li><a href="#shelf" data-sec="shelf"><span class="n">02</span>Zines</a></li>
+            <li><a href="#prints" data-sec="prints"><span class="n">03</span>Prints</a></li>
+            <li><a href="#workshops" data-sec="workshops"><span class="n">04</span>Workshops</a></li>
+            <li><a href="#studio" data-sec="studio"><span class="n">05</span>Studio</a></li>
+            <li><a href="#visit" data-sec="visit"><span class="n">06</span>Visit</a></li>
+          </ul>
+        </nav>
+
+        <div class="meter" role="group" aria-label="Registration meter">
+          <div class="meter-row mono"><span>Pink</span><span class="bar"><i data-bar="p"></i></span></div>
+          <div class="meter-row mono"><span>Teal</span><span class="bar"><i data-bar="t"></i></span></div>
+          <div class="meter-row mono"><span>Yellow</span><span class="bar"><i data-bar="y"></i></span></div>
+          <p class="meter-read mono" aria-hidden="true" data-reg-readout>REG &plusmn;2.2px</p>
+        </div>
+
+        <details class="nudge">
+          <summary class="mono">Nudge plate</summary>
+          <div class="nudge-grid">
+            <fieldset>
+              <legend class="mono">Pink X / Y</legend>
+              <div class="slide mono"><label for="n-p-0">X</label><input type="range" id="n-p-0" min="-8" max="8" step="0.5" value="0" data-ink="p" data-axis="0"><output for="n-p-0">0</output></div>
+              <div class="slide mono"><label for="n-p-1">Y</label><input type="range" id="n-p-1" min="-8" max="8" step="0.5" value="0" data-ink="p" data-axis="1"><output for="n-p-1">0</output></div>
+            </fieldset>
+            <fieldset>
+              <legend class="mono">Teal X / Y</legend>
+              <div class="slide mono"><label for="n-t-0">X</label><input type="range" id="n-t-0" min="-8" max="8" step="0.5" value="0" data-ink="t" data-axis="0"><output for="n-t-0">0</output></div>
+              <div class="slide mono"><label for="n-t-1">Y</label><input type="range" id="n-t-1" min="-8" max="8" step="0.5" value="0" data-ink="t" data-axis="1"><output for="n-t-1">0</output></div>
+            </fieldset>
+            <fieldset>
+              <legend class="mono">Yellow X / Y</legend>
+              <div class="slide mono"><label for="n-y-0">X</label><input type="range" id="n-y-0" min="-8" max="8" step="0.5" value="0" data-ink="y" data-axis="0"><output for="n-y-0">0</output></div>
+              <div class="slide mono"><label for="n-y-1">Y</label><input type="range" id="n-y-1" min="-8" max="8" step="0.5" value="0" data-ink="y" data-axis="1"><output for="n-y-1">0</output></div>
+            </fieldset>
+          </div>
+        </details>
+
+        <div class="tools">
+          <button class="tool" type="button" role="switch" aria-checked="true" data-grid-toggle>Grid on</button>
+          <button class="tool" type="button" data-reset>Reset</button>
+        </div>
+        <p class="bag" role="status" data-bag>Run: 0 items</p>
+
+        <a class="btn btn-yellow" href="#workshops">Book a slot</a>
+      </div>
+    </header>
+
+    <div class="col">
+      <div class="reg-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+      <main id="main">
+        <!-- ================= HERO ================= -->
+        <section class="hero crop" id="top" data-component="hero:drift-poster" aria-labelledby="h1">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="slab" aria-hidden="true"></div>
+          <div class="stamp" aria-hidden="true"><span class="stamp-l i-p">Registered</span><span class="stamp-l i-t">Registered</span></div>
+
+          <div class="hero-grid">
+            <p class="hero-status mono"><span>Run status</span> <b data-reg-readout>REG &plusmn;2.2px</b></p>
+
+            <h1 class="hero-h1 display" id="h1">
+              <span class="ln ln-1 ink-stack"><span class="i i-y">Register</span><span class="i i-p" aria-hidden="true">Register</span></span>
+              <span class="ln ln-2 ink-stack"><span class="i i-y">your</span><span class="i i-t" aria-hidden="true">your</span></span>
+              <span class="ln ln-3 ink-stack"><span class="i i-t">weekend.</span><span class="i i-p" aria-hidden="true">weekend.</span></span>
+            </h1>
+
+            <div class="hero-bottom">
+              <p class="hero-sub">Tallow &amp; Tint is a three-drum risograph co-op. We print zines, posters and small editions, and teach you to run the press on Saturdays.</p>
+              <div class="hero-cta">
+                <a class="btn btn-pink" href="#workshops">Book a workshop</a>
+                <a class="btn btn-ghost" href="#shelf">See the shelf</a>
+              </div>
+              <p class="hero-cap mono">Pink / Teal / Yellow. Misregistration is part of the charm. Until you book.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= RUN ================= -->
+        <section class="sec crop" id="run" data-component="manifesto:three-drums" aria-labelledby="run-h">
+          <div class="g12 run-grid">
+            <h2 class="display head ink-stack run-head" id="run-h"><span class="i i-t">Three drums. Zero shortcuts.</span><span class="i i-p" aria-hidden="true">Three drums. Zero shortcuts.</span></h2>
+            <div class="run-body">
+              <p>Every colour on this page is a separate pass through the press. Where two inks cross, they make a third.</p>
+              <p>We don't use black, we don't use photos, and we leave the paper warm. A3 maximum, 120gsm uncoated, soy-based inks, dry in an hour.</p>
+            </div>
+            <figure class="cbar" role="img" aria-label="Overprint legend: pink, teal, yellow, pink with teal, teal with yellow, pink with yellow, and all three together" style="margin-inline:0">
+              <div class="cbar-strip" aria-hidden="true">
+                <span class="cbar-cell"><i class="cp"></i></span>
+                <span class="cbar-cell"><i class="ct"></i></span>
+                <span class="cbar-cell"><i class="cy"></i></span>
+                <span class="cbar-cell"><i class="cp half"></i><i class="ct half-r"></i></span>
+                <span class="cbar-cell"><i class="ct half"></i><i class="cy half-r"></i></span>
+                <span class="cbar-cell"><i class="cp half"></i><i class="cy half-r"></i></span>
+                <span class="cbar-cell"><i class="cp" style="right:34%"></i><i class="ct" style="left:17%;right:17%"></i><i class="cy" style="left:34%"></i></span>
+              </div>
+              <div class="cbar-labels mono" aria-hidden="true"><span>Pink</span><span>Teal</span><span>Yellow</span><span>P+T</span><span>T+Y</span><span>P+Y</span><span>P+T+Y</span></div>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ================= INK ORDER ================= -->
+        <section class="sec crop" id="inks" data-component="section:ink-lab" aria-labelledby="inks-h">
+          <div class="g12 lab" id="lab">
+            <div class="lab-copy">
+              <h2 class="display head ink-stack" id="inks-h"><span class="i i-p">Pick your inks.</span><span class="i i-y" aria-hidden="true">Pick your inks.</span></h2>
+              <p class="lead">Switch drums on and off. Notice what pink over yellow makes. That's a job you can't get from a desktop printer.</p>
+              <fieldset class="chips">
+                <legend class="sr-only">Drums</legend>
+                <label class="chip chip-p"><input type="checkbox" checked data-ink-toggle="p"><span>Pink</span></label>
+                <label class="chip chip-t"><input type="checkbox" checked data-ink-toggle="t"><span>Teal</span></label>
+                <label class="chip chip-y"><input type="checkbox" checked data-ink-toggle="y"><span>Yellow</span></label>
+              </fieldset>
+              <p class="result" role="status" id="result">All three drums<small>Where all three cross, the sheet goes almost black. We still don't use black.</small></p>
+              <p class="lab-note">Multiply is order-blind, as riso inks are translucent. What changes is which inks overlap.</p>
+            </div>
+            <div class="poster-wrap">
+              <svg class="poster" viewBox="0 0 480 600" role="img" aria-label="Sample poster printed in three inks: a yellow disc and triangle, a pink circle and bar, and a teal screened slab and wave. Switch drums above to remove an ink.">
+                <g class="g-y ly">
+                  <circle cx="260" cy="270" r="170" fill="#FFE600"/>
+                  <polygon points="40,560 190,440 340,560" fill="#FFE600"/>
+                  <rect x="40" y="40" width="210" height="26" fill="#FFE600"/>
+                </g>
+                <g class="g-p lp">
+                  <circle cx="170" cy="230" r="120" fill="#FF48B0"/>
+                  <rect x="60" y="478" width="380" height="34" fill="#FF48B0"/>
+                  <rect x="310" y="60" width="130" height="130" fill="url(#dots-p)"/>
+                </g>
+                <g class="g-t lt">
+                  <rect x="230" y="300" width="210" height="170" fill="url(#lines-t)" transform="rotate(-8 335 385)"/>
+                  <circle cx="340" cy="150" r="54" fill="#00A7A0"/>
+                  <path d="M40 410 q30 -30 60 0 t60 0 t60 0" stroke="#00A7A0" stroke-width="10" fill="none"/>
+                </g>
+                <text x="40" y="584">A3 / 3 INKS / ED. 60</text>
+              </svg>
+              <p class="poster-cap mono"><span>Sample sheet, three passes</span><span>120gsm uncoated</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SHELF ================= -->
+        <section class="sec crop" id="shelf" data-component="gallery:shelf-covers" aria-labelledby="shelf-h">
+          <div class="shelf-head">
+            <h2 class="display head ink-stack" id="shelf-h"><span class="i i-t">On the shelf.</span><span class="i i-y" aria-hidden="true">On the shelf.</span></h2>
+          </div>
+          <div class="g12 shelf">
+            <article class="it it-1">
+              <svg class="cover" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+                <g class="g-p"><circle cx="268" cy="176" r="112" fill="#FF48B0"/><rect x="36" y="330" width="170" height="14" fill="#FF48B0"/></g>
+                <g class="g-t"><rect x="0" y="260" width="400" height="240" fill="url(#lines-t)"/><text x="34" y="96" font-size="70" fill="#00A7A0">FIELD</text><text x="34" y="164" font-size="70" fill="#00A7A0">NOTES</text></g>
+              </svg>
+              <div class="it-meta">
+                <p class="it-kind mono">Zine</p>
+                <h3 class="it-title">Field Notes for Bad Weather</h3>
+                <p class="it-spec mono">32pp zine, 2 inks, edition of 150</p>
+                <div class="it-buy"><span class="price">&pound;7</span><button class="linkbtn" type="button" data-add aria-pressed="false" data-name="Field Notes for Bad Weather">Add to run</button></div>
+              </div>
+            </article>
+
+            <article class="it it-2" id="prints">
+              <svg class="cover" viewBox="0 0 360 480" aria-hidden="true" focusable="false">
+                <g class="g-y"><circle cx="180" cy="190" r="104" fill="#FFE600"/></g>
+                <g class="g-t">
+                  <text x="30" y="84" font-size="64" fill="#00A7A0">TIDE</text><text x="30" y="148" font-size="64" fill="#00A7A0">TABLE</text>
+                  <path d="M0 300 q45 -30 90 0 t90 0 t90 0 t90 0" stroke="#00A7A0" stroke-width="10" fill="none"/>
+                  <path d="M0 344 q45 -30 90 0 t90 0 t90 0 t90 0" stroke="#00A7A0" stroke-width="10" fill="none"/>
+                  <path d="M0 388 q45 -30 90 0 t90 0 t90 0 t90 0" stroke="#00A7A0" stroke-width="10" fill="none"/>
+                  <path d="M0 432 q45 -30 90 0 t90 0 t90 0 t90 0" stroke="#00A7A0" stroke-width="10" fill="none"/>
+                </g>
+              </svg>
+              <div class="it-meta">
+                <p class="it-kind mono">Print</p>
+                <h3 class="it-title">Tide Table</h3>
+                <p class="it-spec mono">A3 print, teal + yellow, ed. 60</p>
+                <div class="it-buy"><span class="price">&pound;22</span><button class="linkbtn" type="button" data-add aria-pressed="false" data-name="Tide Table">Add to run</button></div>
+              </div>
+            </article>
+
+            <article class="it it-3">
+              <svg class="cover" viewBox="0 0 300 400" aria-hidden="true" focusable="false">
+                <g class="g-y"><rect x="0" y="230" width="300" height="70" fill="#FFE600"/><rect x="180" y="0" width="70" height="400" fill="#FFE600"/></g>
+                <g class="g-p"><path d="M30 360 L30 200 L130 120 L260 120 L260 60" stroke="#FF48B0" stroke-width="14" fill="none"/></g>
+                <g class="g-t"><circle cx="30" cy="200" r="16" fill="#00A7A0"/><circle cx="130" cy="120" r="16" fill="#00A7A0"/><circle cx="260" cy="60" r="16" fill="#00A7A0"/><text x="28" y="48" font-size="40" fill="#00A7A0">NIGHTBUS</text><text x="28" y="394" font-size="40" fill="#00A7A0">VOL.3</text></g>
+              </svg>
+              <div class="it-meta">
+                <p class="it-kind mono">Zine</p>
+                <h3 class="it-title">Nightbus Maps vol. 3</h3>
+                <p class="it-spec mono">24pp zine, 3 inks, ed. 120</p>
+                <div class="it-buy"><span class="price">&pound;8</span><button class="linkbtn" type="button" data-add aria-pressed="false" data-name="Nightbus Maps vol. 3">Add to run</button></div>
+              </div>
+            </article>
+
+            <article class="it it-4">
+              <svg class="cover" viewBox="0 0 340 520" aria-hidden="true" focusable="false">
+                <g class="g-p"><rect x="30" y="170" width="280" height="260" fill="url(#dots-p)"/><circle cx="170" cy="100" r="46" fill="#FF48B0"/></g>
+                <g class="g-t"><path d="M30 170 H310 M30 256 H310 M30 342 H310 M30 430 H310 M30 170 V430 M123 170 V430 M217 170 V430 M310 170 V430" stroke="#00A7A0" stroke-width="3" fill="none"/><text x="30" y="494" font-size="46" fill="#00A7A0">ALMANAC</text></g>
+              </svg>
+              <div class="it-meta">
+                <p class="it-kind mono">Poster</p>
+                <h3 class="it-title">Allotment Almanac</h3>
+                <p class="it-spec mono">A2 poster, pink + teal, ed. 40</p>
+                <div class="it-buy"><span class="price">&pound;34</span><button class="linkbtn" type="button" data-add aria-pressed="false" data-name="Allotment Almanac">Add to run</button></div>
+              </div>
+            </article>
+
+            <article class="it it-5">
+              <svg class="cover" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+                <g class="g-y"><circle cx="150" cy="170" r="84" fill="#FFE600"/><polygon points="300,40 400,230 200,230" fill="#FFE600" transform="translate(70 40)"/></g>
+                <g class="g-p"><circle cx="230" cy="190" r="70" fill="#FF48B0"/><rect x="360" y="40" width="80" height="80" fill="#FF48B0" transform="rotate(12 400 80)"/></g>
+                <g class="g-t"><circle cx="360" cy="270" r="52" fill="none" stroke="#00A7A0" stroke-width="12"/><rect x="40" y="260" width="120" height="60" fill="url(#dots-t)"/><text x="40" y="76" font-size="44" fill="#00A7A0">SMALL LOUD</text></g>
+              </svg>
+              <div class="it-meta">
+                <p class="it-kind mono">Stickers</p>
+                <h3 class="it-title">Small Loud Things</h3>
+                <p class="it-spec mono">Risograph sticker sheet</p>
+                <div class="it-buy"><span class="price">&pound;4</span><button class="linkbtn" type="button" data-add aria-pressed="false" data-name="Small Loud Things">Add to run</button></div>
+              </div>
+            </article>
+
+            <article class="it it-6">
+              <svg class="cover" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
+                <g class="g-y"><rect x="30" y="200" width="100" height="70" fill="#FFE600"/><rect x="150" y="270" width="100" height="70" fill="#FFE600"/><rect x="270" y="340" width="100" height="70" fill="#FFE600"/></g>
+                <g class="g-p"><rect x="150" y="200" width="100" height="70" fill="#FF48B0"/><rect x="270" y="270" width="100" height="70" fill="#FF48B0"/><rect x="30" y="340" width="100" height="70" fill="#FF48B0"/></g>
+                <g class="g-t"><text x="26" y="170" font-size="150" fill="#00A7A0">2027</text><rect x="270" y="200" width="100" height="70" fill="url(#lines-t)"/><rect x="30" y="270" width="100" height="70" fill="url(#lines-t)"/><rect x="150" y="340" width="100" height="70" fill="url(#lines-t)"/></g>
+              </svg>
+              <div class="it-meta">
+                <p class="it-kind mono">Calendar</p>
+                <h3 class="it-title">Co-op Calendar 2027</h3>
+                <p class="it-spec mono">13 sheets, 3 inks</p>
+                <div class="it-buy"><span class="price">&pound;18</span><button class="linkbtn" type="button" data-add aria-pressed="false" data-name="Co-op Calendar 2027">Add to run</button></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= WORKSHOPS ================= -->
+        <section class="sec crop" id="workshops" data-component="timeline:press-time" aria-labelledby="ws-h">
+          <div class="ws-head">
+            <h2 class="display head ink-stack" id="ws-h"><span class="i i-t">Learn the drums.</span><span class="i i-p" aria-hidden="true">Learn the drums.</span></h2>
+            <p class="ws-intro">Pick a session, give us a name and an email, and your seat is held. Booking registers the plates, so watch the headline.</p>
+          </div>
+
+          <ul class="sessions" id="sessions">
+            <li class="session-item">
+              <button class="session" type="button" aria-expanded="false" aria-controls="booking" data-date="Sat 9 Jan" data-title="Riso 101: Your first two-colour print" data-left="3" data-cap="10" data-price="48">
+                <span class="s-date">Sat 9 Jan</span>
+                <span class="s-title">Riso 101: Your first two-colour print</span>
+                <span class="s-seats"><span class="sq" aria-hidden="true"></span><span class="mono s-left">3 seats left</span></span>
+                <span class="s-price">&pound;48</span>
+                <span class="s-book">Book</span>
+              </button>
+            </li>
+            <li class="session-item">
+              <button class="session" type="button" aria-expanded="false" aria-controls="booking" data-date="Sat 16 Jan" data-title="Zine in a Day" data-left="5" data-cap="10" data-price="62">
+                <span class="s-date">Sat 16 Jan</span>
+                <span class="s-title">Zine in a Day</span>
+                <span class="s-seats"><span class="sq" aria-hidden="true"></span><span class="mono s-left">5 seats left</span></span>
+                <span class="s-price">&pound;62</span>
+                <span class="s-book">Book</span>
+              </button>
+            </li>
+            <li class="session-item">
+              <button class="session" type="button" aria-expanded="false" aria-controls="booking" data-date="Wed 20 Jan" data-title="Layer Separation for Beginners (evening)" data-left="2" data-cap="10" data-price="35">
+                <span class="s-date">Wed 20 Jan</span>
+                <span class="s-title">Layer Separation for Beginners (evening)</span>
+                <span class="s-seats"><span class="sq" aria-hidden="true"></span><span class="mono s-left">2 seats left</span></span>
+                <span class="s-price">&pound;35</span>
+                <span class="s-book">Book</span>
+              </button>
+            </li>
+            <li class="session-item">
+              <button class="session" type="button" aria-expanded="false" aria-controls="booking" data-date="Sat 30 Jan" data-title="Overprint Lab" data-left="4" data-cap="10" data-price="54">
+                <span class="s-date">Sat 30 Jan</span>
+                <span class="s-title">Overprint Lab</span>
+                <span class="s-seats"><span class="sq" aria-hidden="true"></span><span class="mono s-left">4 seats left</span></span>
+                <span class="s-price">&pound;54</span>
+                <span class="s-book">Book</span>
+              </button>
+            </li>
+            <li class="session-item">
+              <button class="session" type="button" aria-expanded="false" aria-controls="booking" data-date="Sat 6 Feb" data-title="Posters at A2" data-left="6" data-cap="10" data-price="58">
+                <span class="s-date">Sat 6 Feb</span>
+                <span class="s-title">Posters at A2</span>
+                <span class="s-seats"><span class="sq" aria-hidden="true"></span><span class="mono s-left">6 seats left</span></span>
+                <span class="s-price">&pound;58</span>
+                <span class="s-book">Book</span>
+              </button>
+            </li>
+            <li class="session-item">
+              <button class="session" type="button" aria-expanded="false" aria-controls="booking" data-date="Sun 14 Feb" data-title="Print your own valentines (adults only, we mean it)" data-left="8" data-cap="10" data-price="30">
+                <span class="s-date">Sun 14 Feb</span>
+                <span class="s-title">Print your own valentines (adults only, we mean it)</span>
+                <span class="s-seats"><span class="sq" aria-hidden="true"></span><span class="mono s-left">8 seats left</span></span>
+                <span class="s-price">&pound;30</span>
+                <span class="s-book">Book</span>
+              </button>
+            </li>
+          </ul>
+
+          <form class="booking" id="booking" novalidate method="get" action="#workshops" aria-label="Booking form">
+            <p class="booking-sum" data-sum>Choose a session above to hold a seat.</p>
+            <input type="hidden" name="session" value="">
+            <div class="fields" data-fields>
+              <div class="field">
+                <label for="b-name">Name</label>
+                <input id="b-name" name="name" type="text" autocomplete="name" required aria-describedby="b-name-err">
+                <p class="err" id="b-name-err"></p>
+              </div>
+              <div class="field">
+                <label for="b-email">Email</label>
+                <input id="b-email" name="email" type="email" autocomplete="email" required aria-describedby="b-email-err">
+                <p class="err" id="b-email-err"></p>
+              </div>
+              <button class="btn btn-pink" type="submit">Confirm booking</button>
+            </div>
+            <div class="booking-ok" data-ok hidden>
+              Booked. Plates registered.
+              <small>We'll email you the studio door code.</small>
+              <button class="btn btn-ghost booking-actions" type="button" data-close>Close</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ================= STUDIO ================= -->
+        <section class="sec crop" id="studio" data-component="section:three-drums-spec" aria-labelledby="studio-h">
+          <div class="g12 studio-grid">
+            <h2 class="display head ink-stack studio-head" id="studio-h"><span class="i i-p">Who runs the press.</span><span class="i i-t" aria-hidden="true">Who runs the press.</span></h2>
+            <p class="studio-body">Eleven members, one landlord who likes us, and a 1998 machine named Doreen. Members get drum time at &pound;6 an hour. Everyone else gets a workshop and a lot of ink on their sleeves.</p>
+
+            <div class="drums">
+              <div class="drum d1"><span class="drum-bar"></span><span class="drum-n">Drum 1</span><span class="drum-name">Fluoro Pink</span><span class="drum-note mono">First pass, warmest colour</span></div>
+              <div class="drum d2"><span class="drum-bar"></span><span class="drum-n">Drum 2</span><span class="drum-name">Teal</span><span class="drum-note mono">Second pass, cools the sheet</span></div>
+              <div class="drum d3"><span class="drum-bar"></span><span class="drum-n">Drum 3</span><span class="drum-name">Sunshine Yellow</span><span class="drum-note mono">Third pass, makes the greens</span></div>
+            </div>
+
+            <dl class="specs">
+              <div><dt class="mono">Max sheet</dt><dd>A3</dd></div>
+              <div><dt class="mono">Stock</dt><dd>120 gsm uncoated</dd></div>
+              <div><dt class="mono">Inks</dt><dd>Soy-based, dry in an hour</dd></div>
+              <div><dt class="mono">Member drum time</dt><dd>&pound;6 an hour</dd></div>
+            </dl>
+
+            <figure class="charter" style="margin-inline:0">
+              <blockquote>&ldquo;Nothing leaves the studio that someone here wouldn't hang on their own wall.&rdquo;</blockquote>
+              <figcaption class="mono">Co-op charter, clause 3</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <!-- ================= VISIT / FOOTER ================= -->
+      <footer class="sec crop visit" id="visit" data-component="footer:trim-here">
+        <h2 class="display trim-head"><span class="ink-stack"><span class="i i-p">Trim here.</span><span class="i i-t" aria-hidden="true">Trim here.</span></span></h2>
+        <div class="trim-line" aria-hidden="true">
+          <svg viewBox="0 0 44 28" fill="none" stroke="#1A1A2E" stroke-width="1.5"><circle cx="7" cy="6" r="4.5"/><circle cx="7" cy="22" r="4.5"/><path d="M11 8 L42 20 M11 20 L42 8"/></svg>
+        </div>
+        <div class="g12 visit-grid">
+          <div class="visit-addr">
+            <address>Unit 4, Candle Yard,<br>Greenhithe Road.</address>
+            <p class="mono">Open Thu-Sat, 11-6.</p>
+          </div>
+          <form class="visit-form" id="notice" novalidate>
+            <div class="visit-row">
+              <div class="field">
+                <label for="n-email">Next run notice</label>
+                <input id="n-email" name="email" type="email" autocomplete="email" required aria-describedby="n-err">
+                <p class="err" id="n-err"></p>
+              </div>
+              <button class="btn btn-pink" type="submit">Send me the proof</button>
+            </div>
+            <p class="visit-ok" role="status" data-notice-ok></p>
+          </form>
+          <p class="fine mono"><span>&copy; 2027 Tallow &amp; Tint Print Co-op.</span><span>Printed by hand, coded by less hand.</span></p>
+        </div>
+        <div class="footer-bar" aria-hidden="true">
+          <span><i class="cp"></i></span><span><i class="ct"></i></span><span><i class="cy"></i></span>
+          <span><i class="cp half"></i><i class="ct half-r"></i></span><span><i class="ct half"></i><i class="cy half-r"></i></span><span><i class="cp half"></i><i class="cy half-r"></i></span>
+          <span><i class="cp" style="right:34%"></i><i class="ct" style="left:17%;right:17%"></i><i class="cy" style="left:34%"></i></span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="bookbar"><a class="btn btn-yellow" href="#workshops">Book a slot</a></div>
+  <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Site attendance — live demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #f4f3ee; color: #22323d; font: 15px/1.45 system-ui, sans-serif; }
+  .app { max-width: 430px; margin: 0 auto; padding: 18px 18px 90px; }
+  .demo { margin: 0 0 14px; font-size: 12px; color: #6d777d; }
+  header { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 14px; }
+  header i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #253c4e; color: #e0b366; font-style: normal; }
+  h1 { font-size: 23px; letter-spacing: -0.02em; margin: 0 0 12px; }
+  svg.map { display: block; width: 100%; aspect-ratio: 6 / 5; border-radius: 22px; border: 1px solid #d9d6cc; background: #e9e6dc; touch-action: none; cursor: crosshair; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 14px; font-size: 12.5px; color: #6d777d; }
+  .legend b { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .state { border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; }
+  .state strong { display: block; font-size: 16px; }
+  .state.in { background: #d9e6db; color: #1f6b4a; }
+  .state.out { background: #f3e1d8; color: #9a3f22; }
+  label { display: block; margin: 0 0 12px; font-size: 13px; color: #6d777d; }
+  select, input[type=range] { width: 100%; margin-top: 4px; accent-color: #253c4e; }
+  select { height: 46px; border-radius: 14px; border: 1px solid #d9d6cc; background: #fff; padding: 0 12px; font: inherit; color: #22323d; }
+  .big { width: 100%; height: 56px; border: 0; border-radius: 30px; background: #253c4e; color: #fff; font: 700 17px system-ui, sans-serif; cursor: pointer; }
+  .big:disabled { background: #c9ccca; cursor: not-allowed; }
+  .stat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .stat div { background: #fff; border-radius: 16px; padding: 14px; font-size: 12.5px; color: #6d777d; }
+  .stat b { display: block; font-size: 30px; color: #22323d; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  li { display: flex; justify-content: space-between; gap: 10px; background: #fff; border-radius: 14px; padding: 11px 14px; }
+  li span { color: #6d777d; font-size: 13px; text-align: right; }
+  li.new { outline: 2px solid #1f6b4a; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 6px; padding: 10px; background: #fff; border-top: 1px solid #d9d6cc; }
+  nav button { flex: 1; max-width: 140px; height: 40px; border: 0; border-radius: 20px; background: none; font: 600 13px system-ui, sans-serif; color: #6d777d; cursor: pointer; }
+  nav button[aria-selected=true] { background: #253c4e; color: #fff; }
+  button:focus-visible, select:focus-visible, input:focus-visible, svg:focus-visible { outline: 3px solid #d79a3c; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="app">
+  <p class="demo">Demo with made-up data. Nothing uses your real location.</p>
+  <header><i aria-hidden="true">⚑</i><span id="screen">Clock in</span></header>
+  <h1>Ampang Tower, Block A</h1>
+  <div id="mapwrap">
+    <svg class="map" id="map" viewBox="0 0 360 300" tabindex="0" role="application" aria-label="Site map. Tap to move, or use the arrow keys.">
+      <path d="M-10 70 C90 40 190 100 370 46" fill="none" stroke="#bcd5e0" stroke-width="26"/>
+      <g stroke="#fff" stroke-width="13" fill="none"><path d="M-10 132H370M-10 296H370M70 -10V370M292 -10V370"/><path d="M-10 250 180 214 370 228" stroke="#f6e3a1" stroke-width="16"/></g>
+      <g fill="#dbd6c7"><rect x="12" y="150" width="42" height="72" rx="4"/><rect x="92" y="150" width="62" height="46" rx="4"/><rect x="210" y="146" width="62" height="56" rx="4"/><rect x="94" y="312" width="80" height="38" rx="4"/><rect x="206" y="314" width="64" height="34" rx="4"/><rect x="310" y="150" width="38" height="60" rx="4"/><rect x="10" y="312" width="44" height="36" rx="4"/></g>
+      <circle id="area" fill="#e0b366" fill-opacity="0.3" stroke="#b9852f" stroke-width="2"/>
+      <g id="flag"><path d="M0 0V-34" stroke="#253c4e" stroke-width="3"/><path d="M1 -34h22l-6 7 6 7H1z" fill="#e0b366" stroke="#253c4e" stroke-width="1.5"/></g>
+      <circle id="gps" fill="#2f6fed" fill-opacity="0.16"/>
+      <circle id="me" r="8" fill="#2f6fed" stroke="#fff" stroke-width="3"/>
+    </svg>
+    <div class="legend"><span><b style="background:#e0b366"></b>Allowed area around the flag</span><span><b style="background:#2f6fed"></b>You (halo = GPS accuracy)</span></div>
+  </div>
+
+  <section id="clock">
+    <div class="state" id="state" role="status" aria-live="polite"></div>
+    <label>Who are you?<select id="who"></select></label>
+    <button class="big" id="go">Clock in</button>
+    <label style="margin-top:14px">GPS accuracy: ±<span id="accv"></span> m<input type="range" id="acc" min="5" max="60" value="12"></label>
+  </section>
+  <section id="setflag" hidden>
+    <p style="margin:0 0 12px;color:#6d777d">Tap the map to drop the flag, then set how far from it counts as on site.</p>
+    <label>Radius: <span id="radv"></span> m<input type="range" id="rad" min="20" max="120" value="50"></label>
+  </section>
+  <section id="dash" hidden>
+    <div class="stat"><div><b id="onsite"></b>on site today</div><div><b id="total"></b>workers</div></div>
+    <ul id="list"></ul>
+  </section>
+</main>
+<nav role="tablist">
+  <button role="tab" data-tab="clock" aria-selected="true">Clock in</button>
+  <button role="tab" data-tab="setflag" aria-selected="false">Drop a flag</button>
+  <button role="tab" data-tab="dash" aria-selected="false">Dashboard</button>
+</nav>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const names = ['Nasir Ahmad', 'Farah Izzati', 'Kumar Raj', 'Tan Wei Jie', 'Aminah Yusof', 'Daniel Lee', 'Ravi Menon', 'Siti Hajar', 'Joseph Ak', 'Nurul Ain', 'Hafiz Omar', 'Mei Ling', 'Imran Shah', 'Grace Lim'];
+  const TOTAL = names.length;
+  const inLog = names.slice(4).map((n, i) => ({ n, at: `0${7 + (i > 6)}:${String((i * 7 + 41) % 60).padStart(2, '0')}`, d: 6 + ((i * 11) % 38) }));
+  const flag = { x: 180, y: 160 }, me = { x: 268, y: 250 }; // 1 map unit = 1 metre
+  let tab = 'clock';
+
+  const dist = () => Math.round(Math.hypot(me.x - flag.x, me.y - flag.y));
+  const done = (n) => inLog.find((x) => x.n === n);
+
+  function paint() {
+    const r = +$('#rad').value, acc = +$('#acc').value, d = dist(), ok = d - acc <= r;
+    for (const [id, p, rr] of [['#area', flag, r], ['#gps', me, acc], ['#me', me]]) {
+      $(id).setAttribute('cx', p.x); $(id).setAttribute('cy', p.y); if (rr) $(id).setAttribute('r', rr);
+    }
+    $('#flag').setAttribute('transform', `translate(${flag.x} ${flag.y})`);
+    $('#radv').textContent = r; $('#accv').textContent = acc;
+    const who = $('#who').value, was = done(who);
+    $('#state').className = `state ${was || ok ? 'in' : 'out'}`;
+    $('#state').innerHTML = was ? `<strong>Clocked in at ${was.at}</strong>${was.d} m from the flag.`
+      : ok ? `<strong>You are at the site</strong>${d} m from the flag. You can clock in.`
+      : `<strong>Not at the site yet</strong>${d} m from the flag. Tap the map to walk closer.`;
+    $('#go').disabled = !!was || !ok;
+    $('#onsite').textContent = inLog.length; $('#total').textContent = TOTAL;
+  }
+  function list(fresh) {
+    $('#list').innerHTML = [...inLog].reverse().map((x) => `<li class="${x.n === fresh ? 'new' : ''}">${x.n}<span>${x.at} · ${x.d} m</span></li>`).join('')
+      + names.filter((n) => !done(n)).map((n) => `<li>${n}<span>not in yet</span></li>`).join('');
+  }
+  $('#who').innerHTML = names.map((n) => `<option>${n}</option>`).join('');
+  $('#who').addEventListener('change', paint);
+  $('#acc').addEventListener('input', paint);
+  $('#rad').addEventListener('input', paint);
+  $('#go').addEventListener('click', () => {
+    const now = new Date();
+    inLog.push({ n: $('#who').value, at: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`, d: dist() });
+    list($('#who').value); paint();
+  });
+
+  const move = (x, y) => {
+    const p = tab === 'setflag' ? flag : me;
+    p.x = Math.max(10, Math.min(350, x)); p.y = Math.max(36, Math.min(290, y)); paint();
+  };
+  $('#map').addEventListener('pointerdown', (e) => {
+    const b = $('#map').getBoundingClientRect();
+    move(((e.clientX - b.left) / b.width) * 360, ((e.clientY - b.top) / b.height) * 300);
+  });
+  $('#map').addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const p = tab === 'setflag' ? flag : me;
+    move(p.x + step[0], p.y + step[1]);
+  });
+  document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+    tab = b.dataset.tab;
+    document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    for (const id of ['clock', 'setflag', 'dash']) $(`#${id}`).hidden = id !== tab;
+    $('#mapwrap').hidden = tab === 'dash';
+    $('#screen').textContent = b.textContent;
+    paint();
+  }));
+  list(); paint();
+</script>
+</body>
+</html>

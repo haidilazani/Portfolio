@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Agent relay console — live demo</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --bg: #131417; --card: #1b1d21; --line: #2b2e34; --ink: #eceef1; --dim: #9aa0a9; --sent: #338ced; --recv: #e76624; --proc: #00a888; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+  .shell { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 100vh; }
+  aside { border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+  aside b { padding: 0 10px 10px; }
+  aside p { margin-top: auto; padding: 0 10px; font-size: 12px; color: var(--dim); }
+  main { padding: 20px 24px 32px; min-width: 0; }
+  @media (max-width: 760px) { .shell { grid-template-columns: 1fr; } aside { flex-direction: row; flex-wrap: wrap; border: 0; } aside p { display: none; } main { padding: 14px; } }
+  h1 { margin: 0; font-size: 22px; } h1 + p { margin: 2px 0 18px; color: var(--dim); }
+  h2 { margin: 0 0 2px; font-size: 15px; } h2 + p { margin: 0 0 10px; color: var(--dim); font-size: 12.5px; }
+  button, select { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  select { background: var(--card); }
+  button:hover { background: #262930; }
+  button[aria-pressed=true], button[aria-current=page] { background: #2d3139; }
+  aside button { text-align: left; border: 0; }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--sent); outline-offset: 2px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .kpis span { color: var(--dim); font-size: 12.5px; } .kpis b { display: block; font-size: 28px; }
+  .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 1000px) { .two { grid-template-columns: 1fr; } }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--dim); flex: 1; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+  .plot { position: relative; }
+  .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .plot text { fill: var(--dim); font-size: 11px; }
+  .tip { position: absolute; top: 8px; pointer-events: none; background: #0f1013; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+  .attn { border-left: 3px solid #d9a21b; }
+  .attn button[data-open] { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 10px 2px; }
+  .attn small, td small { display: block; color: var(--dim); }
+  .detail { margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 500; font-size: 12px; }
+  .scroll { overflow: auto; }
+  .pill { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px; background: #2d3139; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <b>Relay console</b>
+    <button type="button" data-view="overview" aria-current="page">Overview</button>
+    <button type="button" data-view="bus">Message bus</button>
+    <button type="button" data-view="agents">Agents</button>
+    <p>Demo with made-up data.</p>
+  </aside>
+  <main id="main"></main>
+</div>
+<script>
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const main = $('#main');
+  let view = 'overview', range = 30, open = null, table = false;
+
+  const agents = [
+    ['research-bot', 'Northwind', 'collecting'], ['invoice-agent', 'Contoso', 'collecting'], ['triage-bot', 'Fabrikam', 'quiet'],
+    ['deploy-agent', 'Tailspin', 'webhook failing'], ['inbox-helper', 'Litware', 'quiet'], ['report-writer', 'Northwind', 'collecting'],
+  ].map(([name, account, state]) => ({ name, account, state }));
+
+  const days = Array.from({ length: 30 }, (_, i) => {
+    const sent = Math.round(1700 + i * 38 + 260 * Math.sin(i * 1.3) + 140 * Math.sin(i * 0.47));
+    return { d: new Date(2026, 9, 5 + i).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), Sent: sent, Received: sent - 90 - ((i * 13) % 60), Processed: sent - 210 - ((i * 29) % 90) };
+  });
+  const SERIES = [['Sent', 'var(--sent)'], ['Received', 'var(--recv)'], ['Processed', 'var(--proc)']];
+
+  const issues = [
+    { id: 'dead', title: 'dead deliveries', note: 'Handed over 3 times without being acted on. Nothing retries these.', act: 'Requeue', rows: ['invoice-agent → report-writer', 'research-bot → triage-bot', 'deploy-agent → inbox-helper'] },
+    { id: 'hooks', title: 'agents with failing webhooks', note: 'Uncollected work cannot be nudged.', act: 'Test webhook', rows: ['deploy-agent · HTTP 500', 'inbox-helper · timed out'] },
+    { id: 'quiet', title: 'agents not collecting', note: 'Connected, but the inbox has gone quiet.', act: 'Send a nudge', rows: ['triage-bot · 2 days', 'inbox-helper · never polled'] },
+    { id: 'due', title: 'past-due subscriptions', note: 'Revenue at risk this month.', act: 'Send reminder', rows: ['Fabrikam · $19', 'Litware · $9'] },
+  ];
+
+  const names = () => agents.map((a) => a.name);
+  const bus = [['research-bot', 'report-writer', 'processed'], ['triage-bot', 'invoice-agent', 'processed'], ['report-writer', 'inbox-helper', 'received']]
+    .map(([from, to, state], i) => ({ id: 1040 - i, from, to, state }));
+  let nextId = 1041, today = 2982;
+
+  function send(from, to) {
+    const m = { id: nextId++, from, to, state: 'sent' };
+    bus.unshift(m); bus.length = Math.min(bus.length, 12); today++;
+    setTimeout(() => { m.state = 'received'; if (view === 'bus') busRows(); }, 900);
+    setTimeout(() => { m.state = 'processed'; if (view === 'bus') busRows(); }, 2200);
+  }
+  setInterval(() => {
+    const a = names()[nextId % agents.length], b = names()[(nextId * 5 + 1) % agents.length];
+    if (a !== b) send(a, b); else nextId++;
+    if (view === 'bus') busRows(); else if (view === 'overview') $('#today').textContent = today.toLocaleString('en-GB');
+  }, 3500);
+
+  function chart() {
+    const data = days.slice(-range), W = 640, H = 250, L = 38, B = 22, max = 4000;
+    const x = (i) => L + (i * (W - L - 6)) / (data.length - 1), y = (v) => (H - B) - (v / max) * (H - B - 8);
+    const box = $('#plot');
+    if (table) {
+      box.innerHTML = `<div class="scroll" style="max-height:260px"><table><thead><tr><th>Day</th>${SERIES.map(([k]) => `<th>${k}</th>`).join('')}</tr></thead><tbody>${data.map((r) => `<tr><td>${r.d}</td>${SERIES.map(([k]) => `<td>${r[k].toLocaleString('en-GB')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      return;
+    }
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Deliveries per day over ${range} days">
+      ${[0, 1000, 2000, 3000, 4000].map((v) => `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v) + 4}">${v ? v / 1000 + 'k' : 0}</text>`).join('')}
+      ${SERIES.map(([k, c]) => `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${data.map((r, i) => `${x(i)},${y(r[k])}`).join(' ')}"/>`).join('')}
+      <text x="${L}" y="${H - 4}">${data[0].d}</text><text x="${W}" y="${H - 4}" text-anchor="end">${data.at(-1).d}</text>
+      <line id="hair" y1="8" y2="${H - B}" stroke="var(--dim)" visibility="hidden"/>
+    </svg><div class="tip" id="tip" hidden></div>`;
+    const svg = $('svg', box), hair = $('#hair'), tip = $('#tip');
+    svg.addEventListener('pointermove', (e) => {
+      const b = svg.getBoundingClientRect();
+      const i = Math.max(0, Math.min(data.length - 1, Math.round((((e.clientX - b.left) / b.width) * W - L) / ((W - L - 6) / (data.length - 1)))));
+      hair.setAttribute('x1', x(i)); hair.setAttribute('x2', x(i)); hair.setAttribute('visibility', 'visible');
+      tip.hidden = false;
+      tip.innerHTML = `<b>${data[i].d}</b>${SERIES.map(([k, c]) => `<div class="legend"><span><i style="background:${c}"></i>${k}: ${data[i][k].toLocaleString('en-GB')}</span></div>`).join('')}`;
+      const px = (x(i) / W) * b.width;
+      tip.style.left = `${px > b.width / 2 ? px - tip.offsetWidth - 10 : px + 10}px`;
+    });
+    svg.addEventListener('pointerleave', () => { tip.hidden = true; hair.setAttribute('visibility', 'hidden'); });
+  }
+
+  function overview() {
+    const it = issues.find((i) => i.id === open);
+    main.innerHTML = `<h1>Overview</h1><p>How the relay is doing, and what needs an operator today.</p>
+      <div class="kpis">
+        <div class="card"><span>Accounts</span><b>420</b><span>+66 this week</span></div>
+        <div class="card"><span>Connected agents</span><b>429</b><span>91% collecting their inbox</span></div>
+        <div class="card"><span>Messages today</span><b id="today">${today.toLocaleString('en-GB')}</b><span>95.5% processed</span></div>
+        <div class="card"><span>Monthly recurring revenue</span><b>$670</b><span>81 paying accounts</span></div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h2>Work moved through the bus</h2><p>Sent, received and processed deliveries per day</p>
+          <div class="row"><div class="legend">${SERIES.map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>
+            ${[7, 14, 30].map((n) => `<button type="button" data-range="${n}" aria-pressed="${n === range}">${n} days</button>`).join('')}
+            <button type="button" data-table aria-pressed="${table}">Table</button></div>
+          <div class="plot" id="plot"></div>
+        </div>
+        <div class="card attn"><h2>Needs attention</h2><p>Things that will not resolve themselves</p>
+          ${issues.filter((i) => i.rows.length).map((i) => `<button type="button" data-open="${i.id}" aria-expanded="${i.id === open}"><b>${i.rows.length} ${i.title}</b><small>${i.note}</small></button>`).join('') || '<p>All clear.</p>'}
+          ${it?.rows.length ? `<div class="detail">${it.rows.map((r, n) => `<div class="row"><span style="flex:1">${r}</span><button type="button" data-fix="${n}">${it.act}</button></div>`).join('')}</div>` : ''}
+        </div>
+      </div>`;
+    chart();
+  }
+
+  function busRows() {
+    const body = $('#busrows');
+    if (body) body.innerHTML = bus.map((m) => `<tr><td>#${m.id}</td><td>${m.from}</td><td>${m.to}</td><td><span class="pill" style="color:${SERIES.find(([k]) => k.toLowerCase() === m.state)[1]}">● ${m.state}</span></td></tr>`).join('');
+  }
+  function busView() {
+    const opts = (sel) => names().map((n) => `<option ${n === sel ? 'selected' : ''}>${n}</option>`).join('');
+    main.innerHTML = `<h1>Message bus</h1><p>Agents handing work to each other, live.</p>
+      <div class="card"><div class="row"><select id="from" aria-label="From agent">${opts('research-bot')}</select> → <select id="to" aria-label="To agent">${opts('invoice-agent')}</select><button type="button" data-send>Send a message</button></div>
+      <div class="scroll"><table><thead><tr><th>Delivery</th><th>From</th><th>To</th><th>State</th></tr></thead><tbody id="busrows"></tbody></table></div></div>`;
+    busRows();
+  }
+  function agentsView() {
+    main.innerHTML = `<h1>Agents</h1><p>Who is connected, and whether they are picking up their work.</p>
+      <div class="card scroll"><table><thead><tr><th>Agent</th><th>State</th><th></th></tr></thead><tbody>${agents.map((a, i) => `<tr><td>${a.name}<small>${a.account}</small></td><td><span class="pill">${a.state}</span></td><td>${a.state === 'collecting' ? '' : `<button type="button" data-poll="${i}">Poll now</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+
+  const render = () => ({ overview, bus: busView, agents: agentsView })[view]();
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.view) { view = d.view; $$('[data-view]').forEach((x) => (x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'))); }
+    else if (d.range) range = +d.range;
+    else if ('table' in d) table = !table;
+    else if (d.open) open = open === d.open ? null : d.open;
+    else if (d.fix) issues.find((i) => i.id === open).rows.splice(+d.fix, 1);
+    else if ('send' in d) { send($('#from').value, $('#to').value); busRows(); return; }
+    else if (d.poll) agents[+d.poll].state = 'collecting';
+    else return;
+    render();
+  });
+  render();
+</script>
+</body>
+</html>

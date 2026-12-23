@@ -1,0 +1,18 @@
+{
+  "name": "Hang Height",
+  "client": "Ostrander & Wye",
+  "concept": "A painting gallery as one long white wall at true relative scale, with a Wall / In a room toggle that tests each work against a sofa and a 175 cm figure.",
+  "palette": ["#EFECE6", "#2B2723", "#8A8378", "#6B1F26"],
+  "fonts": ["Instrument Sans", "DM Mono"],
+  "tags": ["museum", "minimal", "painting", "horizontal-wall", "drafting", "scale"],
+  "techniques": [
+    "Registered @property --u (px per cm) transitioned to rescale the whole wall",
+    "Anchor-plate rAF loop that keeps the centred work still while the scale changes",
+    "Inline SVG paintings drawn in cm viewBoxes with a tiled SVG grain data-URI",
+    "Sticky zero-width stand with cqw units for the figure and sofa",
+    "Honest readout computed from real hang heights (clears, tight, does not clear)",
+    "Wheel-to-horizontal mapping that never traps the page, keyboard walking of the wall",
+    "Native dialog plate sheet drawn at 1 px to 1 cm",
+    "Reduced-motion path with no tween and no scroll mapping"
+  ]
+}

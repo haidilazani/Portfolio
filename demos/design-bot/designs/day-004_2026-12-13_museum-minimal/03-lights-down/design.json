@@ -1,0 +1,19 @@
+{
+  "name": "Lights Down",
+  "client": "Noor Photographic Archive",
+  "concept": "A dark gallery with one print per screen at 28% exposure. Your cursor is a handheld lamp, and a click pins the light where you leave it.",
+  "palette": ["#141210", "#e8e2d4", "#a3a29e", "#d9a441"],
+  "fonts": ["Bodoni Moda", "Geist"],
+  "tags": ["museum", "dark", "photography", "interactive", "editorial", "full-bleed"],
+  "techniques": [
+    "Two stacked layers drawn from one inline SVG via <use>, lit layer masked by a radial-gradient",
+    "Registered @property --r so the lamp radius eases while position is written directly in rAF",
+    "Click or tap locks the light; state kept per print with aria-pressed and a live region",
+    "Ten hand-drawn SVG street scenes with shared gradients, patterns, vignette and a single tiled grain",
+    "Touch drag lamp, keyboard lamp (arrows, [ and ]), Alt+wheel size, and a Light: Full fallback",
+    "Scroll-snap plates with IntersectionObserver driving the tick counter and caption fade",
+    "Native dialog index with hover thumbnails from the same SVG scenes",
+    "Print Shop text lit by the same mask using a cloned, inert, aria-hidden bright copy",
+    "Container-query units size each print so labels never cause layout shift"
+  ]
+}

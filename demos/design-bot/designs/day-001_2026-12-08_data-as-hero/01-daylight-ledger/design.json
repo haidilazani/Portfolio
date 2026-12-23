@@ -1,0 +1,19 @@
+{
+  "name": "Daylight Ledger",
+  "client": "Commonwatt Energy Co-op, Wyrrall Valley",
+  "concept": "A co-op's power ledger where scroll length is the day: five horizon bands, one hairline time cursor, and a headline rewritten every minute.",
+  "palette": ["#F6F3EA", "#1B1C1A", "#D4920F", "#4E6A80", "#5E7A2E", "#B5532F", "#2F3133"],
+  "fonts": ["Archivo", "Martian Mono"],
+  "tags": ["data as hero", "horizon charts", "scroll as time", "meter book", "energy co-op", "editorial"],
+  "techniques": [
+    "Seeded per-minute data model (monotone-cubic checkpoints plus mulberry32 value noise)",
+    "SVG horizon charts on a shared 2.5 MW band scale with mirrored, hatched export",
+    "Piecewise scroll-to-minute mapping with chapters sized 22vh per hour",
+    "Fixed hairline time cursor, sticky reading bar and hour ruler with no layout reads per frame",
+    "Live sentence with tense (metered, live, forecast) and a vertical subject-phrase roll",
+    "Two-way minimap scrubber built on a native range input",
+    "CSS scroll-driven animations (view timelines) for band draw-in and the fold diagram, with @supports fallbacks",
+    "Forecast shown as SVG hatch masks clipped at NOW, updated every 10 s",
+    "Accessible fallbacks: no-JS reading, semantic ledger table, hourly details table, polite live region"
+  ]
+}

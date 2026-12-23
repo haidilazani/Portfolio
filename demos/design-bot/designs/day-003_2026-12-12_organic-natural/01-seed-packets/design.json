@@ -1,0 +1,18 @@
+{
+  "name": "Seed Packets",
+  "client": "Hollin Lane Seed Library",
+  "concept": "A seed library as a card-catalogue drawer: choose a kraft packet, its flaps unfold, and an ink plant draws itself as you scroll.",
+  "palette": ["#F3EBDA", "#B98A57", "#1D1A16", "#C23B22"],
+  "fonts": ["Literata", "Karla"],
+  "tags": ["organic", "kraft paper", "line drawing", "scrollytelling", "community"],
+  "techniques": [
+    "CSS 3D envelope unfold with perspective, preserve-3d and backface-visibility",
+    "Scroll-linked SVG stroke drawing via a --p custom property and pathLength=1",
+    "Procedural botanical line drawings generated per plant archetype",
+    "Inline SVG feTurbulence paper grain and kraft fibre texture",
+    "Grid-rows collapse and filter fades without rebuilding the grid",
+    "Modal dialog menu tray with native focus trap and Escape",
+    "History API state for opening and closing the planting sheet",
+    "Reduced-motion fallback that shows every stage fully drawn"
+  ]
+}

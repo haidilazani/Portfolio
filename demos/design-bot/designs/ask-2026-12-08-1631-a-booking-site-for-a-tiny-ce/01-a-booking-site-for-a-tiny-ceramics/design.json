@@ -1,0 +1,18 @@
+{
+  "name": "Fogo, lit by the kiln",
+  "client": "Barro & Fogo",
+  "concept": "A ceramics booking site whose giant serif masthead fills with heat from the live temperature of whichever Lisbon kiln is firing.",
+  "palette": ["#F3EBDD", "#241A14", "#B5532F", "#3E5C6B", "#E0782B", "#1E1511"],
+  "fonts": ["Fraunces", "Instrument Sans"],
+  "tags": ["ceramics", "booking", "editorial", "live data", "warm", "serif"],
+  "techniques": [
+    "background-clip:text heat fill driven by an @property-registered --heat number",
+    "Seeded deterministic kiln schedule model in Lisbon time, with fortnightly firing parity",
+    "Live sentence with tense, rewritten only when its text changes",
+    "Preview scrubber and automatic sample-firing fallback so the live element is never dead",
+    "Booking rows generated from the same kiln schedule, with inline grid-rows accordion and client-side hold reference",
+    "SVG programme curves drawn from one data source for strip and kiln section",
+    "Hand-drawn SVG pots and map with feTurbulence edge displacement",
+    "Fixed static feTurbulence paper grain"
+  ]
+}

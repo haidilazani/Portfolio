@@ -1,0 +1,17 @@
+{
+  "name": "Mycelium Plates",
+  "client": "Underbough Field Mycology",
+  "concept": "A field guide you read sideways: twelve foxed plates on umber, and a mycelium network that grows from where you linger and becomes your booking list.",
+  "palette": ["#1E1612", "#EADFC6", "#C9902F", "#7E5114"],
+  "fonts": ["Newsreader", "Work Sans", "Homemade Apple"],
+  "tags": ["organic", "field-guide", "horizontal-folio", "botanical", "umber", "interactive"],
+  "techniques": [
+    "Horizontal scroll-snap folio rail (proximity) with a lerped wheel-to-horizontal hook that releases at both ends",
+    "Pointer-rest hyphae grown in rAF inside an SVG clipped to the scroller, with forks, anchor pull and node pruning",
+    "Visited plates joined by stroke-dashoffset connector hyphae, stored in sessionStorage and posted as a hidden Your walk field",
+    "Twelve hand-built inline SVG species plates with feTurbulence displacement ink filter and pattern hatching",
+    "Inline feTurbulence paper grain and hand-placed radial-gradient foxing via CSS custom properties",
+    "Stroke-dasharray drawn hero section with generated gills, calm under prefers-reduced-motion",
+    "Full-height Index sheet with focus trap, inert page, Esc to close"
+  ]
+}

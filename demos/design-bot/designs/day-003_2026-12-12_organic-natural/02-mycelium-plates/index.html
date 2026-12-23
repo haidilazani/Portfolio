@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underbough | Field Mycology, walks and a regional guide</title>
+<meta name="description" content="Guided foraging walks through the beech hangers and wet oak woods of the Underbough valley, and a plate-by-plate guide to the fungi we meet there.">
+<meta name="theme-color" content="#1E1612">
+<script>document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+
+<!-- Shared drawing defs: filter, washes, hatching, ground. Not rendered. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="gPale" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1E7CF"/><stop offset="1" stop-color="#D3C39C"/></linearGradient>
+    <linearGradient id="gBrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98350"/><stop offset="1" stop-color="#7A4A24"/></linearGradient>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBA83F"/><stop offset="1" stop-color="#C5701C"/></linearGradient>
+    <linearGradient id="gOrangeStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0BC5E"/><stop offset="1" stop-color="#C98430"/></linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CC4531"/><stop offset="1" stop-color="#8E2418"/></linearGradient>
+    <linearGradient id="gGrey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4A78E"/><stop offset="1" stop-color="#6E634F"/></linearGradient>
+    <linearGradient id="gGrey2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A8D75"/><stop offset="1" stop-color="#5F5543"/></linearGradient>
+    <linearGradient id="gDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E554B"/><stop offset="1" stop-color="#26211D"/></linearGradient>
+    <linearGradient id="gLilac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BBA3CB"/><stop offset="1" stop-color="#7D6694"/></linearGradient>
+    <linearGradient id="gLilacStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D8CAE0"/><stop offset="1" stop-color="#B09CC0"/></linearGradient>
+    <linearGradient id="gInk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6EEDA"/><stop offset="1" stop-color="#D6C8A8"/></linearGradient>
+    <linearGradient id="gElf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DC4632"/><stop offset="1" stop-color="#9A2218"/></linearGradient>
+    <linearGradient id="gBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D6CA"/><stop offset="1" stop-color="#C8AE9E"/></linearGradient>
+    <linearGradient id="gJelly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A47048"/><stop offset="1" stop-color="#5C3A24"/></linearGradient>
+    <linearGradient id="gHoney" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCAA52"/><stop offset="1" stop-color="#A9722A"/></linearGradient>
+    <linearGradient id="gOlive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#808B4A"/><stop offset="1" stop-color="#4A5428"/></linearGradient>
+    <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFA47C"/><stop offset="1" stop-color="#7B6445"/></linearGradient>
+    <linearGradient id="gHero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C59C"/><stop offset="1" stop-color="#A27C4E"/></linearGradient>
+    <linearGradient id="gBark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A5340"/><stop offset="1" stop-color="#3F2F22"/></linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#241A12" stroke-width=".7" opacity=".45"/></pattern>
+    <pattern id="scales" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q7 0 14 6 M-7 12 Q0 6 7 12 M7 12 Q14 6 21 12" fill="none" stroke="#241A12" stroke-width=".7" opacity=".5"/></pattern>
+    <pattern id="honey" width="10" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 L5 0 L10 3 L10 9 L5 12 L0 9Z" fill="none" stroke="#241A12" stroke-width=".6" opacity=".45"/></pattern>
+    <pattern id="netpat" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M6 0 L12 6 L6 12 L0 6Z" fill="none" stroke="#241A12" stroke-width=".6" opacity=".5"/></pattern>
+    <symbol id="ground" viewBox="0 0 420 70">
+      <path d="M24 10 C96 4 150 14 214 8 S346 6 398 12" fill="none" stroke="#241A12" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M52 24 l-9 12 M84 26 l-8 12 M118 22 l-9 12 M150 28 l-8 12 M262 26 l-9 12 M294 22 l-8 12 M330 28 l-9 12 M362 24 l-8 12 M236 28 l-6 8 M184 28 l-6 8" fill="none" stroke="#241A12" stroke-width=".9" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <path id="ray12" d="M0 0 C20 -14 64 -16 118 2 C64 8 24 14 0 0Z"/>
+    <g id="horn5">
+      <path fill="url(#gDark)" d="M118 196 C122 280 168 330 176 440 L226 440 C236 330 284 280 288 196 C250 214 156 214 118 196Z"/>
+      <path fill="#15110E" d="M118 196 C130 172 170 164 204 164 C242 164 280 172 288 196 C250 214 156 214 118 196Z"/>
+      <path fill="none" d="M118 196 q10-14 20-4 t20-2 t20-2 t20-2 t20-2 t20-2 t20-4 t20-2"/>
+    </g>
+  </defs>
+</svg>
+
+<a class="skip" href="#folio">Skip to the folio</a>
+
+<header class="bar" data-component="nav:index-bar">
+  <a class="wordmark" href="#top" aria-label="Underbough, back to the top">Underbough</a>
+  <button class="index-btn" id="index-btn" type="button" aria-expanded="false" aria-controls="index">
+    <span class="index-glyph" aria-hidden="true"></span>
+    <span class="lbl">Index</span>
+  </button>
+</header>
+
+<div class="sheet" id="index" role="dialog" aria-modal="true" aria-label="Index" hidden>
+  <div class="sheet-inner">
+    <nav class="sheet-main" aria-label="Sections">
+      <ul>
+        <li><a href="#folio" data-close>Plates</a></li>
+        <li><a href="#walks" data-close>Walks</a></li>
+        <li><a href="#enquire" data-close>Enquire</a></li>
+        <li><a href="#colophon" data-close>Colophon</a></li>
+      </ul>
+    </nav>
+    <nav class="sheet-plates" aria-label="The twelve plates">
+      <p class="label">The twelve plates</p>
+      <ol>
+        <li><a href="#plate-01" data-plate-link="01"><span>01</span><i>Boletus edulis</i></a></li>
+        <li><a href="#plate-02" data-plate-link="02"><span>02</span><i>Cantharellus cibarius</i></a></li>
+        <li><a href="#plate-03" data-plate-link="03"><span>03</span><i>Amanita muscaria</i></a></li>
+        <li><a href="#plate-04" data-plate-link="04"><span>04</span><i>Grifola frondosa</i></a></li>
+        <li><a href="#plate-05" data-plate-link="05"><span>05</span><i>Craterellus cornucopioides</i></a></li>
+        <li><a href="#plate-06" data-plate-link="06"><span>06</span><i>Lepista nuda</i></a></li>
+        <li><a href="#plate-07" data-plate-link="07"><span>07</span><i>Coprinus comatus</i></a></li>
+        <li><a href="#plate-08" data-plate-link="08"><span>08</span><i>Sarcoscypha austriaca</i></a></li>
+        <li><a href="#plate-09" data-plate-link="09"><span>09</span><i>Auricularia auricula-judae</i></a></li>
+        <li><a href="#plate-10" data-plate-link="10"><span>10</span><i>Armillaria mellea</i></a></li>
+        <li><a href="#plate-11" data-plate-link="11"><span>11</span><i>Phallus impudicus</i></a></li>
+        <li><a href="#plate-12" data-plate-link="12"><span>12</span><i>Geastrum triplex</i></a></li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- Frontispiece -->
+  <section class="hero" data-component="hero:frontispiece" aria-labelledby="title">
+    <div class="hero-text">
+      <p class="label">Field Mycology &middot; Walks &amp; a regional guide</p>
+      <h1 class="display" id="title">Underbough</h1>
+      <p class="hero-line">A field guide you read sideways.</p>
+      <p class="hero-sub">Guided foraging walks through the beech hangers and wet oak woods of the Underbough valley, and a plate-by-plate guide to the fungi we meet there.</p>
+      <p class="hand hero-note">go slowly, look under things.</p>
+      <a class="hint" href="#folio">
+        <span class="hint-pointer">Turn the page <span aria-hidden="true">&rarr;</span></span>
+        <span class="hint-touch">Swipe to turn <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+
+    <figure class="hero-plate paper">
+      <svg class="hero-art" viewBox="0 0 520 600" role="img" aria-label="Ink and wash drawing of a mushroom cut in half, showing the cap, the many fine gills beneath it, the stem, and a round grey spore print beside it.">
+        <g class="ink">
+          <path class="dr wash" style="--d:.1s" pathLength="1" fill="url(#gPale)" d="M232 300 C228 370 224 440 216 540 C240 548 280 548 304 540 C296 440 292 370 288 300Z"/>
+          <path class="dr wash" style="--d:.3s" pathLength="1" fill="url(#gHero)" d="M60 262 C60 126 180 60 260 60 C340 60 460 126 460 262 C420 288 330 296 290 300 L230 300 C190 296 100 288 60 262Z"/>
+          <path class="dr" style="--d:.6s" pathLength="1" stroke-width=".8" d="M96 250 C100 150 190 90 260 90 C330 90 420 150 424 250"/>
+          <path class="dr" style="--d:.9s" pathLength="1" stroke-width=".8" d="M246 322 C244 400 240 470 236 530 M260 322 L260 536 M274 322 C276 400 280 470 284 530"/>
+          <path class="gill-fallback" fill="url(#hatch)" stroke="none" d="M70 268 C110 292 200 300 230 302 L290 302 C320 300 410 292 450 268 C410 300 330 314 290 318 L230 318 C190 314 110 300 70 268Z"/>
+          <g id="gills" stroke-width=".9"></g>
+          <use href="#ground" x="150" y="526" width="220" height="40"/>
+        </g>
+        <g transform="translate(418 482)" aria-hidden="true">
+          <circle r="36" fill="none" stroke="#8C8A86" stroke-width="52" stroke-dasharray="1.1 4.4" opacity=".75"/>
+          <circle r="64" fill="none" stroke="#8C8A86" stroke-width="1"/>
+        </g>
+      </svg>
+      <figcaption class="hero-cap">Frontispiece. A cap cut through, with its gills and stem, and its spore print beside it.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Method strip -->
+  <section class="intro" id="intro" data-component="section:method-strip" aria-label="About the walks and the guide">
+    <div class="paper intro-sheet">
+      <article class="intro-col reveal">
+        <h2>How a walk runs.</h2>
+        <p>Three hours, eight people, one leader. We walk perhaps two miles. We stop forty times. We pick very little.</p>
+      </article>
+      <article class="intro-col reveal">
+        <h2>What the guide is.</h2>
+        <p>Twelve plates of species we find most often in this valley. Each shows habit, gills or pores, spore print, season and the look-alikes that cause trouble.</p>
+      </article>
+      <article class="intro-col reveal">
+        <h2>What we keep back.</h2>
+        <p>Grid references. A patch that is named in public is a patch that is gone by October.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Folio rail -->
+  <section class="folio" id="folio" tabindex="-1" data-component="gallery:folio-rail" aria-labelledby="folio-title">
+    <h2 class="sr" id="folio-title">The folio: twelve plates</h2>
+    <div class="folio-head">
+      <p class="safety">Illustrative plates, not for field identification. Never eat a fungus on a guide's word, ours included.</p>
+      <div class="rail-ctl">
+        <button class="rail-btn" id="rail-prev" type="button" aria-label="Previous plate"><span aria-hidden="true">&larr;</span></button>
+        <p class="rail-status" id="rail-status">Plate 01 of 12</p>
+        <button class="rail-btn" id="rail-next" type="button" aria-label="Next plate"><span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+
+    <div class="rail" id="rail" role="region" aria-label="Folio of twelve plates, scrolls sideways">
+      <div class="track" id="track">
+
+        <!-- 01 -->
+        <article class="plate paper" id="plate-01" data-plate="01" tabindex="0" aria-labelledby="p01-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 01 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a penny bun bolete: a brown domed cap, a pale swollen stem with a net pattern, and a young button beside it.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gPale)" d="M168 440 C152 388 158 318 178 262 L244 262 C264 318 270 388 254 440 C226 446 196 446 168 440Z"/>
+                    <path fill="url(#netpat)" stroke="none" d="M178 262 L244 262 C256 296 262 330 262 350 L160 350 C160 330 166 296 178 262Z"/>
+                    <path stroke-width=".9" d="M186 270 C176 300 172 330 176 350 M204 266 C198 300 196 330 198 352 M224 266 C230 300 232 330 228 352 M240 270 C250 300 252 330 248 350"/>
+                    <path fill="#E4D49A" d="M92 266 C150 284 270 284 330 266 C326 290 270 300 210 300 C150 300 96 290 92 266Z"/>
+                    <path fill="url(#gBrown)" d="M92 266 C88 170 150 110 212 110 C276 110 336 170 330 266 C270 250 150 250 92 266Z"/>
+                    <path fill="url(#hatch)" stroke="none" d="M280 130 C320 160 332 220 330 266 C310 258 290 252 270 250 C290 210 290 170 280 130Z"/>
+                    <path stroke-width=".9" d="M140 156 C160 134 190 124 210 124"/>
+                    <path fill="url(#gPale)" d="M58 440 C54 414 58 396 70 388 L96 388 C106 396 108 414 104 440Z"/>
+                    <path fill="url(#gBrown)" d="M46 392 C44 358 64 340 84 340 C106 340 122 358 118 392 C100 386 64 386 46 392Z"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:56px" aria-hidden="true"></span>3 cm, drawn at half size</figcaption>
+              <p class="margin-note" style="--tilt:-3deg;--ny:3%;--nr:0"><span>pores, not gills. check the stem net.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">01</p>
+              <h3 class="latin" id="p01-name"><i>Boletus edulis</i></h3>
+              <p class="common">Penny bun</p>
+              <p class="lede">Cap the colour of a bread crust. Pores white, then olive.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Beech and oak, on acid soil</dd></div>
+                <div><dt>Season</dt><dd>Aug to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#6B5B2E" aria-hidden="true"></span>Olive-brown</dd></div>
+                <div><dt>Look-alike</dt><dd>Bitter bolete, with pink pores and a dark net</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 02 -->
+        <article class="plate paper" id="plate-02" data-plate="02" tabindex="0" aria-labelledby="p02-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 02 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a golden chanterelle: a funnel-shaped wavy orange cap on a tapering stem with forked ridges, and a smaller one beside it.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gOrangeStem)" d="M176 440 C186 400 190 340 186 270 L246 270 C242 340 238 400 246 440 C226 446 196 446 176 440Z"/>
+                    <path stroke-width=".9" d="M196 280 C198 320 200 360 204 400 M214 280 C214 330 214 370 216 410 M232 280 C230 320 228 360 230 396 M204 290 C208 310 210 320 214 330"/>
+                    <path fill="url(#gOrange)" d="M92 236 C112 190 170 170 212 172 C254 170 314 192 332 238 C316 260 296 250 276 262 C254 272 238 256 214 266 C192 256 172 272 150 262 C130 252 108 260 92 236Z"/>
+                    <path fill="#B8661A" opacity=".45" stroke="none" d="M150 214 C170 200 250 200 276 214 C250 232 170 232 150 214Z"/>
+                    <path fill="url(#hatch)" stroke="none" d="M280 196 C310 206 326 224 332 238 C316 260 296 250 276 262 C288 240 288 216 280 196Z"/>
+                    <path fill="url(#gOrangeStem)" d="M92 440 C96 410 98 380 96 352 L128 352 C126 380 128 410 134 440Z"/>
+                    <path fill="url(#gOrange)" d="M60 356 C70 332 100 322 112 324 C128 322 156 334 164 358 C150 366 138 360 128 366 C118 362 108 368 96 364 C84 368 70 366 60 356Z"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:60px" aria-hidden="true"></span>3 cm, drawn at half size</figcaption>
+              <p class="margin-note note-l" style="--tilt:2deg;--ny:2%;--nx:0;--nr:auto"><span>ridges, not gills. they fork.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">02</p>
+              <h3 class="latin" id="p02-name"><i>Cantharellus cibarius</i></h3>
+              <p class="common">Chanterelle</p>
+              <p class="lede">Golden and funnel-shaped, with blunt ridges that fork down the stem. It smells faintly of apricot.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Beech and oak leaf litter, in moss</dd></div>
+                <div><dt>Season</dt><dd>Jul to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#EBDDBE" aria-hidden="true"></span>Pale cream</dd></div>
+                <div><dt>Look-alike</dt><dd>False chanterelle, which has thin, true gills</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 03 -->
+        <article class="plate paper" id="plate-03" data-plate="03" tabindex="0" aria-labelledby="p03-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 03 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a fly agaric: a red domed cap scattered with white warts, white gills, a ring on a white stem and a bulbous base.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gPale)" d="M184 438 C178 400 176 360 180 300 L240 300 C244 360 242 400 236 438 C220 444 200 444 184 438Z"/>
+                    <path fill="url(#gPale)" d="M170 436 C168 420 186 412 210 412 C234 412 252 420 250 436 C236 446 184 446 170 436Z"/>
+                    <path fill="#F4ECD8" d="M178 328 C190 350 230 350 242 328 C242 346 236 364 210 368 C184 364 178 346 178 328Z"/>
+                    <path stroke-width=".8" d="M190 342 C192 352 194 358 198 362 M210 346 L210 366 M230 342 C228 352 226 358 222 362"/>
+                    <path fill="#EFE4CB" d="M92 292 C106 296 170 304 210 304 C250 304 314 296 328 292 C300 306 120 306 92 292Z"/>
+                    <path stroke-width=".7" d="M112 296 L192 304 M138 298 L198 306 M164 300 L204 306 M308 296 L228 304 M282 298 L222 306 M256 300 L216 306"/>
+                    <path fill="url(#gRed)" d="M80 288 C78 176 148 112 210 112 C272 112 342 176 340 288 C300 304 120 304 80 288Z"/>
+                    <path fill="url(#hatch)" stroke="none" d="M290 140 C330 176 342 232 340 288 C320 296 300 300 280 302 C300 240 302 190 290 140Z"/>
+                    <g fill="#F6EEDC" stroke-width=".9">
+                      <circle cx="170" cy="160" r="9"/><circle cx="214" cy="140" r="8"/><circle cx="252" cy="168" r="10"/><circle cx="130" cy="214" r="10"/><circle cx="186" cy="204" r="8"/><circle cx="240" cy="220" r="9"/><circle cx="296" cy="226" r="9"/><circle cx="154" cy="262" r="8"/><circle cx="212" cy="256" r="10"/><circle cx="270" cy="268" r="8"/><circle cx="108" cy="262" r="6"/><circle cx="318" cy="268" r="6"/><circle cx="226" cy="184" r="5"/>
+                    </g>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:64px" aria-hidden="true"></span>5 cm, drawn at one third size</figcaption>
+              <p class="margin-note" style="--tilt:3deg;--ny:4%;--nr:0"><span>looks like a story. is a poison.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">03</p>
+              <h3 class="latin" id="p03-name"><i>Amanita muscaria</i></h3>
+              <p class="common">Fly agaric</p>
+              <p class="lede">The white warts wash off in rain. The ring stays.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Birch</dd></div>
+                <div><dt>Season</dt><dd>Sep to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#F6F1E6" aria-hidden="true"></span>White</dd></div>
+                <div><dt>Look-alike</dt><dd>Red russulas, which have no ring and no bulb</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 04 -->
+        <article class="plate paper" id="plate-04" data-plate="04" tabindex="0" aria-labelledby="p04-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 04 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a hen of the woods: a large clump of overlapping grey-brown fans rising from one thick base.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gGrey)" d="M210 440 C150 436 96 392 86 330 C82 296 110 282 140 292 C130 330 160 380 210 400Z"/>
+                    <path fill="url(#gGrey)" d="M210 440 C268 436 326 396 336 332 C340 298 312 284 282 294 C292 330 262 382 210 400Z"/>
+                    <path fill="url(#gGrey2)" d="M206 410 C150 392 112 330 124 262 C130 232 170 224 196 246 C186 290 210 330 226 366Z"/>
+                    <path fill="url(#gGrey2)" d="M214 410 C270 392 308 330 296 262 C290 232 250 224 224 246 C234 290 210 330 194 366Z"/>
+                    <path fill="url(#gGrey)" d="M196 388 C150 338 150 254 180 208 C206 178 250 192 256 228 C262 274 240 332 216 392Z"/>
+                    <path fill="url(#hatch)" stroke="none" d="M224 214 C250 220 262 250 256 288 C250 322 236 354 216 392 C226 340 232 270 224 214Z"/>
+                    <path stroke-width=".9" d="M110 300 C120 330 150 372 200 396 M104 320 C116 352 148 392 198 414 M128 266 C132 300 160 340 190 366 M300 268 C296 302 270 342 240 366 M334 322 C322 354 290 394 244 410 M168 226 C166 262 180 312 204 352 M232 214 C246 250 244 300 224 350"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:72px" aria-hidden="true"></span>10 cm, drawn at one sixth size</figcaption>
+              <p class="margin-note note-l" style="--tilt:-2deg;--ny:3%;--nx:0;--nr:auto"><span>one base, many fans. look low.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">04</p>
+              <h3 class="latin" id="p04-name"><i>Grifola frondosa</i></h3>
+              <p class="common">Hen of the woods</p>
+              <p class="lede">Grows in layered fans from one thick base. The pores are tiny and white.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>The foot of old oaks</dd></div>
+                <div><dt>Season</dt><dd>Sep to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#F6F1E6" aria-hidden="true"></span>White</dd></div>
+                <div><dt>Look-alike</dt><dd>Giant polypore, which blackens when bruised</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 05 -->
+        <article class="plate paper" id="plate-05" data-plate="05" tabindex="0" aria-labelledby="p05-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 05 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of three horn of plenty fungi: dark, hollow, trumpet-shaped fruiting bodies with frilled rims.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <use href="#horn5" transform="translate(190 150) scale(.62)"/>
+                    <use href="#horn5" transform="translate(-24 210) scale(.46)"/>
+                    <use href="#horn5" transform="translate(8 -12)"/>
+                    <path fill="url(#hatch)" stroke="none" d="M250 250 C270 280 284 330 292 400 L236 440 C240 360 260 310 250 250Z" opacity=".7"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:56px" aria-hidden="true"></span>3 cm, drawn at half size</figcaption>
+              <p class="margin-note" style="--tilt:2deg;--ny:2%;--nr:0"><span>hollow all the way down.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">05</p>
+              <h3 class="latin" id="p05-name"><i>Craterellus cornucopioides</i></h3>
+              <p class="common">Horn of plenty</p>
+              <p class="lede">A dark, hollow trumpet that is easy to miss against the leaves. The outside is smooth, with no true gills.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Beech leaf litter, in groups</dd></div>
+                <div><dt>Season</dt><dd>Aug to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#EBCFC0" aria-hidden="true"></span>White to pale salmon</dd></div>
+                <div><dt>Look-alike</dt><dd>Other dark funnel fungi</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 06 -->
+        <article class="plate paper" id="plate-06" data-plate="06" tabindex="0" aria-labelledby="p06-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 06 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a wood blewit: a lilac convex cap, lilac gills, and a thick pale lilac stem with a swollen base, with a young one beside it.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gLilacStem)" d="M184 262 C178 330 176 392 160 440 L262 440 C248 392 246 330 240 262Z"/>
+                    <path stroke-width=".8" d="M196 276 C192 330 190 380 186 420 M214 270 L214 430 M230 276 C232 330 234 380 238 420"/>
+                    <path fill="#9C86B0" d="M100 252 C150 276 270 276 322 252 L318 262 C270 284 150 284 104 262Z"/>
+                    <path stroke-width=".7" d="M112 262 L186 270 M138 268 L192 274 M164 272 L200 276 M310 262 L236 270 M284 268 L230 274 M258 272 L222 276"/>
+                    <path fill="url(#gLilac)" d="M92 252 C96 184 150 150 210 150 C272 150 326 184 330 252 C298 266 124 266 92 252Z"/>
+                    <path fill="url(#hatch)" stroke="none" d="M286 168 C316 190 328 220 330 252 C316 258 300 262 284 264 C296 232 296 200 286 168Z"/>
+                    <path fill="url(#gLilacStem)" d="M338 440 C338 416 340 398 344 380 L368 380 C372 398 374 416 376 440Z"/>
+                    <path fill="url(#gLilac)" d="M322 384 C324 352 346 340 358 340 C372 340 392 352 394 384 C376 392 340 392 322 384Z"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:60px" aria-hidden="true"></span>4 cm, drawn at half size</figcaption>
+              <p class="margin-note note-l" style="--tilt:-4deg;--ny:2%;--nx:0;--nr:auto"><span>don't confuse with Cortinarius. rusty print = no.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">06</p>
+              <h3 class="latin" id="p06-name"><i>Lepista nuda</i></h3>
+              <p class="common">Wood blewit</p>
+              <p class="lede">Lilac gills, a faint smell of orange peel.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Leaf litter</dd></div>
+                <div><dt>Season</dt><dd>Oct to Dec</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#D9B8B0" aria-hidden="true"></span>Pale pink</dd></div>
+                <div><dt>Look-alike</dt><dd>Cortinarius species, which leave a rusty print</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 07 -->
+        <article class="plate paper" id="plate-07" data-plate="07" tabindex="0" aria-labelledby="p07-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 07 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a shaggy ink cap: a tall white shaggy cylinder with a brown tip, and a second one beside it whose cap has flared and is dripping black ink.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gInk)" d="M200 330 L196 440 L226 440 L222 330Z"/>
+                    <path fill="url(#gInk)" d="M168 330 C160 250 164 170 186 136 C196 122 224 122 234 136 C256 170 260 250 252 330 C232 342 188 342 168 330Z"/>
+                    <path fill="url(#scales)" stroke="none" d="M168 330 C160 250 164 170 186 136 C196 122 224 122 234 136 C256 170 260 250 252 330 C232 342 188 342 168 330Z"/>
+                    <path fill="#9A7A56" opacity=".85" stroke="none" d="M186 136 C196 122 224 122 234 136 C238 150 240 160 240 170 C220 176 200 176 180 170 C182 160 184 150 186 136Z"/>
+                    <path d="M198 338 C206 348 218 348 226 338"/>
+                    <path fill="url(#gInk)" d="M308 440 L310 372 L328 372 L330 440Z"/>
+                    <path fill="url(#gInk)" d="M280 380 C280 350 304 336 318 336 C332 336 356 350 356 380 C344 392 294 392 280 380Z"/>
+                    <path fill="#1A1410" d="M282 382 C288 394 294 390 298 402 C302 394 308 398 312 390 C316 402 322 396 326 404 C330 394 338 396 342 388 C346 394 352 390 355 382 C344 394 294 394 282 382Z"/>
+                    <path stroke="#1A1410" stroke-width="2" d="M300 396 L300 414 M326 398 L326 428 M344 392 L344 412"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:64px" aria-hidden="true"></span>6 cm, drawn at one third size</figcaption>
+              <p class="margin-note note-l" style="--tilt:2deg;--ny:2%;--nx:0;--nr:auto"><span>it melts to ink within hours.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">07</p>
+              <h3 class="latin" id="p07-name"><i>Coprinus comatus</i></h3>
+              <p class="common">Shaggy ink cap</p>
+              <p class="lede">A tall white cylinder with shaggy scales. Within hours the cap melts to black ink.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Grass verges and disturbed ground</dd></div>
+                <div><dt>Season</dt><dd>Jun to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#1D1A18" aria-hidden="true"></span>Black</dd></div>
+                <div><dt>Look-alike</dt><dd>Magpie ink cap, which is black and white</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 08 -->
+        <article class="plate paper" id="plate-08" data-plate="08" tabindex="0" aria-labelledby="p08-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 08 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of scarlet elf cups: three bright red cups, pale and downy on the outside, sitting on a fallen twig.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="none" stroke="#5B4330" stroke-width="10" d="M30 450 C120 430 250 420 396 380"/>
+                    <path fill="none" stroke="#7A5A40" stroke-width="5" d="M30 449 C120 429 250 419 396 379"/>
+                    <path stroke-width=".8" d="M70 442 l4 -9 M140 432 l3 -9 M206 426 l4 -9 M270 418 l3 -9 M340 398 l4 -9"/>
+                    <path fill="#E7D8C4" d="M200 424 C204 396 206 372 208 356 L224 356 C226 372 228 396 232 420Z"/>
+                    <path fill="url(#gBowl)" d="M142 304 C144 346 176 366 216 366 C256 366 288 346 290 304Z"/>
+                    <path fill="url(#hatch)" stroke="none" opacity=".6" d="M242 316 C270 322 286 316 290 304 C288 346 262 364 232 366 C248 350 250 330 242 316Z"/>
+                    <path fill="url(#gElf)" d="M142 304 C146 282 180 270 216 270 C252 270 286 282 290 304 C260 324 172 324 142 304Z"/>
+                    <path fill="#E7D8C4" d="M130 420 L128 438 L146 436 L144 420Z"/>
+                    <path fill="url(#gBowl)" d="M96 384 C98 408 116 420 138 420 C160 420 176 408 178 384Z"/>
+                    <path fill="url(#gElf)" d="M96 384 C100 370 118 364 138 364 C158 364 176 370 178 384 C164 394 110 394 96 384Z"/>
+                    <path fill="#E7D8C4" d="M318 374 L316 394 L334 391 L332 374Z"/>
+                    <path fill="url(#gBowl)" d="M284 336 C286 360 306 374 326 374 C346 374 366 360 368 336Z"/>
+                    <path fill="url(#gElf)" d="M284 336 C288 322 308 314 326 314 C344 314 364 322 368 336 C352 348 300 348 284 336Z"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:56px" aria-hidden="true"></span>3 cm, drawn at nat. size</figcaption>
+              <p class="margin-note" style="--tilt:-3deg;--ny:3%;--nr:0"><span>red inside, pale outside. look low.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">08</p>
+              <h3 class="latin" id="p08-name"><i>Sarcoscypha austriaca</i></h3>
+              <p class="common">Scarlet elf cup</p>
+              <p class="lede">A bright red cup on fallen sticks, pale and downy on the outside. It comes up in the cold months.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Fallen hazel and willow, in damp woods</dd></div>
+                <div><dt>Season</dt><dd>Dec to Mar</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#F6F1E6" aria-hidden="true"></span>White</dd></div>
+                <div><dt>Look-alike</dt><dd>Orange peel fungus, which sits on bare soil</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 09 -->
+        <article class="plate paper" id="plate-09" data-plate="09" tabindex="0" aria-labelledby="p09-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 09 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of jelly ear fungus: three rubbery, ear-shaped brown lobes growing from an upright elder branch.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gBark)" d="M178 442 L204 96 L238 100 L224 442Z"/>
+                    <path stroke="#B9A58C" stroke-width=".8" d="M196 420 L210 120 M212 424 L224 126 M186 300 l6 -3 M206 220 l6 -3 M200 360 l7 -3 M214 170 l6 -3"/>
+                    <path fill="url(#gJelly)" d="M222 300 C262 250 322 250 338 300 C350 340 320 384 280 392 C250 396 232 372 222 340Z"/>
+                    <path stroke-width=".9" d="M250 304 C280 292 308 302 316 332 C300 352 270 358 256 342 M244 330 C262 322 284 322 294 334"/>
+                    <path fill="url(#hatch)" stroke="none" d="M300 270 C330 276 346 304 338 330 C334 352 316 374 296 384 C314 350 320 306 300 270Z"/>
+                    <path fill="url(#gJelly)" d="M190 220 C150 180 100 196 92 240 C86 280 114 318 150 322 C176 324 192 300 196 270Z"/>
+                    <path stroke-width=".9" d="M164 226 C136 220 114 238 118 266 C132 288 160 292 174 274 M170 250 C152 248 140 256 140 268"/>
+                    <path fill="url(#gJelly)" d="M222 170 C250 140 292 148 298 180 C302 206 280 228 252 226 C236 224 226 204 222 186Z"/>
+                    <path stroke-width=".9" d="M246 172 C264 166 282 176 282 194 C272 206 254 206 248 196"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:56px" aria-hidden="true"></span>4 cm, drawn at half size</figcaption>
+              <p class="margin-note note-l" style="--tilt:3deg;--ny:3%;--nx:0;--nr:auto"><span>ear-shaped, rubbery, always on elder.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">09</p>
+              <h3 class="latin" id="p09-name"><i>Auricularia auricula-judae</i></h3>
+              <p class="common">Jelly ear</p>
+              <p class="lede">Rubbery brown lobes shaped like an ear, on living and dead elder. They dry hard and swell again after rain.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Elder, living or dead</dd></div>
+                <div><dt>Season</dt><dd>All year, best after rain</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#F6F1E6" aria-hidden="true"></span>White</dd></div>
+                <div><dt>Look-alike</dt><dd>Tripe fungus, which is zoned and hairy</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 10 -->
+        <article class="plate paper" id="plate-10" data-plate="10" tabindex="0" aria-labelledby="p10-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 10 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of honey fungus: a tight cluster of honey-coloured caps on slender ringed stems, rising from a bark-covered stump, with black cords like bootlaces running into the ground.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gPale)" d="M200 412 C198 372 196 332 194 290 L208 290 C210 332 214 372 218 412Z"/>
+                    <path fill="url(#gHoney)" d="M158 292 C156 252 184 236 202 236 C226 236 252 252 250 292 C230 300 178 300 158 292Z"/>
+                    <path d="M200 338 C204 342 212 342 216 338"/>
+                    <path fill="url(#gPale)" d="M150 412 C146 372 132 342 120 310 L134 304 C146 334 160 368 166 412Z"/>
+                    <path fill="url(#gHoney)" d="M86 312 C84 278 112 264 130 264 C152 264 170 282 164 308 C146 316 108 318 86 312Z"/>
+                    <path fill="url(#gPale)" d="M270 412 C276 372 290 342 302 310 L288 304 C276 334 262 368 256 412Z"/>
+                    <path fill="url(#gHoney)" d="M258 308 C252 282 270 264 292 264 C314 264 340 278 336 312 C316 318 278 316 258 308Z"/>
+                    <path fill="url(#hatch)" stroke="none" d="M300 272 C322 276 334 292 336 312 C324 316 310 318 298 318 C308 300 308 286 300 272Z"/>
+                    <path fill="url(#gPale)" d="M80 412 L82 380 L92 380 L94 412Z"/>
+                    <path fill="url(#gHoney)" d="M68 382 C68 364 80 358 88 358 C98 358 108 366 106 382 C96 386 78 386 68 382Z"/>
+                    <path fill="url(#gPale)" d="M334 412 L336 380 L346 380 L348 412Z"/>
+                    <path fill="url(#gHoney)" d="M322 382 C322 364 334 358 342 358 C352 358 362 366 360 382 C350 386 332 386 322 382Z"/>
+                    <path fill="url(#gBark)" d="M52 440 C50 420 76 408 110 410 L318 408 C352 410 370 424 368 440Z"/>
+                    <path stroke="#B9A58C" stroke-width=".8" d="M90 424 l10 -8 M140 430 l8 -10 M196 428 l8 -10 M250 430 l8 -10 M300 428 l8 -10"/>
+                    <path stroke="#1A1410" stroke-width="1.2" d="M96 440 C86 458 66 466 44 474 M120 440 C112 462 94 476 78 492 M312 440 C320 460 340 470 366 478 M338 440 C344 460 362 476 378 492"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:56px" aria-hidden="true"></span>3 cm, drawn at half size</figcaption>
+              <p class="margin-note" style="--tilt:-2deg;--ny:2%;--nr:0"><span>ring on the stem. black bootlaces below.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">10</p>
+              <h3 class="latin" id="p10-name"><i>Armillaria mellea</i></h3>
+              <p class="common">Honey fungus</p>
+              <p class="lede">Honey-coloured caps in tight clusters from stumps and roots. Black cords like bootlaces run under the bark.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Stumps and living roots</dd></div>
+                <div><dt>Season</dt><dd>Sep to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#F2EAD6" aria-hidden="true"></span>White to cream</dd></div>
+                <div><dt>Look-alike</dt><dd>Sulphur tuft, which has no ring</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 11 -->
+        <article class="plate paper" id="plate-11" data-plate="11" tabindex="0" aria-labelledby="p11-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 11 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a stinkhorn: a tall white honeycombed stalk rising from a torn white cup, topped with an olive-green slimy cap, and an unopened egg beside it.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <path fill="url(#gPale)" d="M192 440 C190 380 192 300 198 210 L224 210 C230 300 232 380 230 440Z"/>
+                    <path fill="url(#honey)" stroke="none" d="M192 440 C190 380 192 300 198 210 L224 210 C230 300 232 380 230 440Z"/>
+                    <path fill="url(#gOlive)" d="M178 214 C174 160 190 128 210 126 C232 128 248 160 244 214 C228 222 194 222 178 214Z"/>
+                    <path stroke="#2E3516" stroke-width="1.6" d="M190 170 C196 182 188 192 192 204 M230 166 C236 178 228 190 232 204 M212 150 C216 164 210 176 214 190"/>
+                    <ellipse cx="211" cy="132" rx="8" ry="4" fill="#EFE4CB"/>
+                    <path fill="#F3EBDA" d="M166 440 C160 420 170 404 190 398 L232 398 C252 404 262 420 256 440 C230 448 192 448 166 440Z"/>
+                    <path stroke-width=".9" d="M170 412 l8 -12 l8 10 l8 -14 l8 12 l8 -12 l10 12 l8 -10 l8 12"/>
+                    <path fill="#F3EBDA" d="M300 412 C300 386 318 372 332 372 C348 372 366 388 364 414 C362 434 346 442 332 442 C316 442 300 432 300 412Z"/>
+                    <path stroke-width=".9" d="M312 396 C322 388 340 388 352 398"/>
+                    <path fill="url(#hatch)" stroke="none" opacity=".7" d="M344 380 C360 392 366 414 360 432 C352 440 344 442 336 442 C348 424 352 400 344 380Z"/>
+                    <path stroke-width=".7" d="M166 440 C140 446 116 450 92 462 M256 440 C276 446 296 450 318 460"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:64px" aria-hidden="true"></span>8 cm, drawn at one third size</figcaption>
+              <p class="margin-note note-l" style="--tilt:3deg;--ny:3%;--nx:0;--nr:auto"><span>you will smell it first.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">11</p>
+              <h3 class="latin" id="p11-name"><i>Phallus impudicus</i></h3>
+              <p class="common">Stinkhorn</p>
+              <p class="lede">A white spongy stalk rising from a buried egg, topped with olive slime. You will smell it before you see it.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Leaf litter and rotten wood</dd></div>
+                <div><dt>Season</dt><dd>Jun to Nov</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#6B7440" aria-hidden="true"></span>Olive-green, in the slime</dd></div>
+                <div><dt>Look-alike</dt><dd>Dog stinkhorn, which is smaller and slimmer</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- 12 -->
+        <article class="plate paper" id="plate-12" data-plate="12" tabindex="0" aria-labelledby="p12-name">
+          <header class="plate-head"><span>Underbough folio</span><span>Plate 12 / 12</span></header>
+          <div class="plate-body">
+            <figure class="fig">
+              <div class="fig-art">
+                <svg viewBox="0 0 420 520" role="img" aria-label="Ink and wash drawing of a collared earthstar: the outer skin split into pointed rays that lift a round brown spore sac with a small mouth, and a closed one beside it.">
+                  <g class="ink">
+                    <use href="#ground" x="0" y="432" width="420" height="70"/>
+                    <g transform="translate(210 384) scale(1 .5)" fill="url(#gStar)" stroke-width="1.6">
+                      <use href="#ray12" transform="rotate(0)"/>
+                      <use href="#ray12" transform="rotate(40) scale(.92)"/>
+                      <use href="#ray12" transform="rotate(80)"/>
+                      <use href="#ray12" transform="rotate(120) scale(.9)"/>
+                      <use href="#ray12" transform="rotate(160)"/>
+                      <use href="#ray12" transform="rotate(200) scale(.94)"/>
+                      <use href="#ray12" transform="rotate(240)"/>
+                      <use href="#ray12" transform="rotate(280) scale(.9)"/>
+                      <use href="#ray12" transform="rotate(320)"/>
+                    </g>
+                    <path fill="none" stroke-width=".8" d="M130 378 C160 372 186 372 200 378 M222 378 C246 372 270 372 292 378"/>
+                    <ellipse cx="210" cy="350" rx="42" ry="40" fill="url(#gStar)"/>
+                    <path fill="url(#hatch)" stroke="none" d="M236 322 C250 334 254 360 242 380 C232 388 222 390 212 390 C232 372 240 346 236 322Z"/>
+                    <path fill="#4A3826" d="M200 316 C204 306 216 306 220 316Z"/>
+                    <ellipse cx="82" cy="412" rx="26" ry="28" fill="url(#gPale)"/>
+                    <path stroke-width=".9" d="M62 404 C72 396 86 398 96 404 M70 420 C80 428 92 426 100 418"/>
+                  </g>
+                  <circle class="anchor" data-anchor cx="210" cy="486" r="7"/>
+                </svg>
+              </div>
+              <figcaption><span class="scalebar" style="--len:60px" aria-hidden="true"></span>4 cm, drawn at nat. size</figcaption>
+              <p class="margin-note" style="--tilt:-3deg;--ny:3%;--nr:0"><span>tap the sac. a puff of spores.</span><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M52 4 C34 6 16 14 8 32 M8 32 L9 20 M8 32 L19 27"/></svg></p>
+            </figure>
+            <div class="plate-text">
+              <p class="plate-no" aria-hidden="true">12</p>
+              <h3 class="latin" id="p12-name"><i>Geastrum triplex</i></h3>
+              <p class="common">Collared earthstar</p>
+              <p class="lede">The outer skin splits into rays that lift a round spore sac clear of the soil. Tap it and a puff of spores escapes.</p>
+              <dl class="facts">
+                <div><dt>Habitat</dt><dd>Beech leaf litter</dd></div>
+                <div><dt>Season</dt><dd>Aug to Dec</dd></div>
+                <div><dt>Spore print</dt><dd><span class="swatch" style="--sw:#6B4A30" aria-hidden="true"></span>Brown</dd></div>
+                <div><dt>Look-alike</dt><dd>Sessile earthstar, which has no collar</dd></div>
+              </dl>
+            </div>
+          </div>
+          <footer class="plate-foot"><span>Eating: check with an expert.</span><span>Illustrative, not for field identification.</span></footer>
+        </article>
+
+        <!-- Colophon plate -->
+        <article class="plate plate--end" id="plate-end" tabindex="0" aria-labelledby="end-title">
+          <div class="end-inner">
+            <p class="label">End of the folio</p>
+            <h3 id="end-title" class="end-title">Twelve plates, drawn for the walkers of one valley.</h3>
+            <p>These plates are illustrative and not for identification in the field. Never eat a fungus on a guide's word, ours included.</p>
+            <p class="end-walk" id="end-walk">Rest your cursor on a plate (or tap and hold) and the threads begin.</p>
+            <a class="end-link" href="#walks">See the walks</a>
+          </div>
+        </article>
+
+        <svg class="net" id="net" aria-hidden="true" focusable="false"><g id="net-conn"></g><g id="net-hyp"></g></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Walks -->
+  <section class="walks" id="walks" data-component="section:walks-table" aria-labelledby="walks-title">
+    <div class="walks-inner">
+      <h2 class="section-title" id="walks-title">Walks, autumn and winter</h2>
+      <table class="walk-table">
+        <caption class="sr">Upcoming walks. Each row links to the enquiry form.</caption>
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Walk</th><th scope="col">Meeting point</th><th scope="col">Length</th><th scope="col">Places left</th><th scope="col">Price</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-date" data-label="Date">Sat 10 Oct</td>
+            <td class="c-walk" data-label="Walk"><a class="walk-link" href="#enquire" data-walk="Sat 10 Oct, Beech hanger">Beech hanger</a></td>
+            <td class="c-meet" data-label="Meeting point">Hollow Lane gate</td>
+            <td class="c-len" data-label="Length">3 h</td>
+            <td class="c-left" data-label="Places left">3</td>
+            <td class="c-price" data-label="Price">&pound;38</td>
+          </tr>
+          <tr>
+            <td class="c-date" data-label="Date">Sat 24 Oct</td>
+            <td class="c-walk" data-label="Walk"><a class="walk-link" href="#enquire" data-walk="Sat 24 Oct, Wet oak and fen edge">Wet oak and fen edge</a></td>
+            <td class="c-meet" data-label="Meeting point">Mill Bridge car park</td>
+            <td class="c-len" data-label="Length">3 h</td>
+            <td class="c-left" data-label="Places left">6</td>
+            <td class="c-price" data-label="Price">&pound;38</td>
+          </tr>
+          <tr>
+            <td class="c-date" data-label="Date">Sun 8 Nov</td>
+            <td class="c-walk" data-label="Walk"><a class="walk-link" href="#enquire" data-walk="Sun 8 Nov, Winter fungi and lichens">Winter fungi and lichens</a></td>
+            <td class="c-meet" data-label="Meeting point">Church stile</td>
+            <td class="c-len" data-label="Length">2.5 h</td>
+            <td class="c-left" data-label="Places left">2</td>
+            <td class="c-price" data-label="Price">&pound;32</td>
+          </tr>
+          <tr>
+            <td class="c-date" data-label="Date">Sat 5 Dec</td>
+            <td class="c-walk" data-label="Walk"><a class="walk-link" href="#enquire" data-walk="Sat 5 Dec, Wood blewit and velvet shank">Wood blewit and velvet shank</a></td>
+            <td class="c-meet" data-label="Meeting point">Hollow Lane gate</td>
+            <td class="c-len" data-label="Length">2.5 h</td>
+            <td class="c-left" data-label="Places left">8</td>
+            <td class="c-price" data-label="Price">&pound;32</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Enquiry and Your walk -->
+  <section class="enquire" id="enquire" data-component="form:enquiry-your-walk" aria-labelledby="enq-title">
+    <div class="enquire-inner">
+      <div class="enquire-head">
+        <h2 class="section-title" id="enq-title">Ask for a place on a walk</h2>
+        <p class="enquire-sub">We reply within two days. Eight people at most. Sturdy boots, a basket, a small knife if you have one.</p>
+      </div>
+
+      <aside class="your-walk" aria-labelledby="yw-title">
+        <h3 id="yw-title">Your walk so far</h3>
+        <svg class="mini-net" id="mini-net" viewBox="0 0 360 150" aria-hidden="true" focusable="false"></svg>
+        <p class="yw-sentence" id="walk-sentence" aria-live="polite">Rest your cursor on a plate (or tap and hold) and the threads begin.</p>
+        <ol class="yw-list" id="walk-list" aria-label="Plates visited"></ol>
+        <button class="btn-quiet" id="walk-clear" type="button">Clear my walk</button>
+      </aside>
+
+      <form class="enq-form paper" id="enquiry-form" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-size">Group size</label>
+          <select id="f-size" name="group_size">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-walk">Preferred walk</label>
+          <select id="f-walk" name="preferred_walk">
+            <option>Any walk with places</option>
+            <option>Sat 10 Oct, Beech hanger</option>
+            <option>Sat 24 Oct, Wet oak and fen edge</option>
+            <option>Sun 8 Nov, Winter fungi and lichens</option>
+            <option>Sat 5 Dec, Wood blewit and velvet shank</option>
+          </select>
+        </div>
+        <input type="hidden" name="your_walk" id="walk-field" value="">
+        <div class="form-foot">
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="form-ok" id="form-ok" role="status" hidden></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon" id="colophon" data-component="footer:book-colophon">
+  <div class="colophon-inner">
+    <p class="colophon-mark">Underbough</p>
+    <p class="colophon-safety">Never eat a fungus on our word. Take it to someone who can hold it.</p>
+    <div class="colophon-cols">
+      <p><strong>Underbough Field Mycology</strong><br>Hollow Lane<br>Underbough Valley<br><a href="mailto:walks@underbough.example">walks@underbough.example</a></p>
+      <p><strong>Set in</strong><br>Newsreader, Work Sans and Homemade Apple. Drawn in ink and wash, as vectors, for this guide.</p>
+      <p><strong>A note on the plates</strong><br>Illustrative, not for identification in the field. Species are real and the drawings are not to be trusted over a person who knows.</p>
+    </div>
+    <p class="colophon-end">Underbough Field Mycology. Walks run in all weathers.</p>
+  </div>
+</footer>
+
+<div class="folio-bar" id="folio-bar" aria-hidden="true">
+  <span class="bar-no" id="bar-no">Plate 01 / 12</span>
+  <span class="bar-line"><span class="bar-fill" id="bar-fill"></span></span>
+  <span class="bar-rest" id="bar-rest">0 rested on</span>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Accession Register",
+  "client": "Halden Natural History Collection",
+  "concept": "A cream two-column ledger of 36 specimens where typing an accession number strikes down the register and develops a hand-drawn plate beside it.",
+  "palette": ["#F3EEE0", "#EAE4D2", "#16191C", "#B23A1E"],
+  "fonts": ["Source Serif 4", "Martian Mono"],
+  "tags": ["museum", "ledger", "catalogue", "typewriter", "scientific plates", "light"],
+  "techniques": [
+    "Typed accession jump with digit-only substring matching and auto-dotted formatting",
+    "Custom typewriter caret positioned by a hidden mirror span, with native-caret fallback",
+    "Procedural SVG specimen plates (ten generators) with hatch patterns and feTurbulence wobble",
+    "Two stacked plate layers crossfaded on opacity for zero layout shift",
+    "Sticky plate pane with container-query sized 4:5 stage",
+    "Roving tabindex table, deep links via history.replaceState, no-JS :target fallback",
+    "Collapsing table columns via custom properties on a fixed-layout table",
+    "Inline SVG feTurbulence paper grain"
+  ]
+}

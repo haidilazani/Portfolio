@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASCII Florist — bloom a bouquet in text</title>
+<meta name="description" content="Describe a bouquet, or drag flowers into a vase, and watch it bloom in colour ASCII.">
+<meta name="theme-color" content="#08070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffd479'/%3E%3Cg fill='%23ff8fb0'%3E%3Ccircle cx='16' cy='7' r='5'/%3E%3Ccircle cx='16' cy='25' r='5'/%3E%3Ccircle cx='7' cy='16' r='5'/%3E%3Ccircle cx='25' cy='16' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="masthead">
+    <div class="brand">
+      <h1>Ascii <em>Florist</em></h1>
+      <p>Describe a bouquet, or build one by hand. It blooms in text.</p>
+    </div>
+
+    <form id="promptForm" class="prompt" autocomplete="off">
+      <label for="promptInput" class="sr-only">Describe your bouquet</label>
+      <span class="prompt-mark" aria-hidden="true">&gt;</span>
+      <input id="promptInput" type="text" spellcheck="false" maxlength="240" placeholder="a lush bouquet of red roses and white lilies">
+      <button type="button" id="surpriseBtn" class="icon-btn" title="Surprise me" aria-label="Surprise me"></button>
+      <button type="submit" class="btn primary" id="bloomBtn">Bloom</button>
+    </form>
+
+    <div class="chips" id="chips" aria-label="Example wishes"></div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="panel shelf" id="shelf" aria-label="Flower shelf">
+      <div class="panel-head">
+        <h2>Flower shelf</h2>
+        <p class="sub">Drag a flower into the vase, or tap to add.</p>
+      </div>
+      <div class="filters" id="filters" role="tablist"></div>
+      <div class="cards" id="cards"></div>
+    </aside>
+
+    <section class="center">
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage" tabindex="0">
+          <canvas id="glow" class="glow" aria-hidden="true"></canvas>
+          <canvas id="ascii" class="ascii" role="img" aria-label="An ASCII flower bouquet"></canvas>
+          <div class="ring" id="ring" hidden></div>
+          <div class="tip" id="tip" hidden></div>
+          <div class="stage-hint" id="stageHint">Drop flowers here</div>
+          <div class="danger-hint" id="dangerHint">Release to remove</div>
+          <div class="sel-bar" id="selBar" hidden>
+            <button type="button" data-act="bigger" title="Bigger" aria-label="Bigger">+</button>
+            <button type="button" data-act="smaller" title="Smaller" aria-label="Smaller">&minus;</button>
+            <button type="button" data-act="front" title="Bring to front" aria-label="Bring to front"></button>
+            <button type="button" data-act="remove" title="Remove" aria-label="Remove"></button>
+          </div>
+        </div>
+      </div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel controls" id="controls" aria-label="Controls">
+
+      <section class="block" id="inspector">
+        <h3>Selected flower</h3>
+        <div id="inspectorBody" class="inspector-empty">Click a flower in the bouquet to recolour, resize or remove it. Drag to move it. Drag it off the canvas to remove.</div>
+      </section>
+
+      <section class="block">
+        <h3>Vase</h3>
+        <div class="shape-row" id="shapeRow"></div>
+        <div class="swatch-row" id="matRow"></div>
+      </section>
+
+      <section class="block">
+        <h3>Letters</h3>
+        <div class="seg" id="glyphRow"></div>
+      </section>
+
+      <section class="block">
+        <h3>Atmosphere</h3>
+        <label class="slider"><span>Detail</span><input type="range" id="detail" min="70" max="230" step="2"><output id="detailOut"></output></label>
+        <label class="slider"><span>Wind</span><input type="range" id="wind" min="0" max="2" step="0.05"><output id="windOut"></output></label>
+        <label class="slider"><span>Shimmer</span><input type="range" id="shimmer" min="0" max="1" step="0.05"><output id="shimmerOut"></output></label>
+        <label class="slider"><span>Bloom speed</span><input type="range" id="speed" min="0.3" max="2.5" step="0.05"><output id="speedOut"></output></label>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="glowToggle"><span>Glow</span></label>
+          <label class="toggle"><input type="checkbox" id="sparkToggle"><span>Sparkles</span></label>
+        </div>
+      </section>
+
+      <section class="block">
+        <h3>Bouquet</h3>
+        <div id="bouquetList" class="bouquet-list"></div>
+      </section>
+
+      <section class="block actions">
+        <div class="btn-row">
+          <button type="button" class="btn" id="undoBtn">Undo</button>
+          <button type="button" class="btn" id="redoBtn">Redo</button>
+          <button type="button" class="btn" id="replayBtn">Replay bloom</button>
+          <button type="button" class="btn" id="clearBtn">Clear</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary soft" id="pngBtn">Save PNG</button>
+          <button type="button" class="btn primary soft" id="copyBtn">Copy text</button>
+          <button type="button" class="btn primary soft" id="shareBtn">Share link</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div id="ghost" class="ghost" aria-hidden="true"><canvas width="140" height="160"></canvas></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/flowers.js"></script>
+<script src="js/vase.js"></script>
+<script src="js/ascii.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

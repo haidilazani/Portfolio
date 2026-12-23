@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilth &amp; Tuesday Farm Share | Build Tuesday's box</title>
+<meta name="description" content="A 14-acre regenerative vegetable farm on a river floodplain. Drag vegetables into the box and Mags, the farmer, writes back in pen.">
+<meta name="theme-color" content="#F2EAD7">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Gaegu:wght@400;700&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to the table</a>
+
+<!-- Shared SVG: vegetable art symbols and the hand-wobble filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2"/>
+    </filter>
+
+    <symbol id="art-beet" viewBox="0 0 100 100">
+      <path d="M47 40 40 14l6-1 8 26zM53 38l2-28 6 1-3 28zM58 42l12-22 5 3-11 22z" fill="#173D22"/>
+      <path d="M45 40 38 13l6-1 8 27zM51 38l2-28 6 1-3 28zM56 40l12-22 5 3-11 22z" fill="#4E9A5B"/>
+      <path d="M54 42c22-2 30 20 20 38-8 12-30 13-40 1-10-14-4-37 20-39z" fill="#5A0F31"/>
+      <path d="M52 40c22-2 30 20 20 38-8 12-30 13-40 1-10-14-4-37 20-39z" fill="#A3235C"/>
+      <path d="M51 90l1 9 3-9z" fill="#5A0F31"/>
+      <path d="M40 54c4-6 10-9 16-9" stroke="#D9578F" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="art-chard" viewBox="0 0 100 100">
+      <g transform="translate(2 2)" fill="#1B3F24">
+        <path d="M50 92C26 76 14 44 24 16c16 10 28 38 26 76z"/>
+        <path d="M50 92C46 60 56 28 72 8c10 28 4 62-22 84z"/>
+        <path d="M50 92C34 84 8 66 6 42c20-2 38 18 44 50z"/>
+      </g>
+      <path d="M50 90C26 74 14 42 24 14c16 10 28 38 26 76z" fill="#7DBB6F"/>
+      <path d="M50 90C46 58 56 26 72 6c10 28 4 62-22 84z" fill="#9CCB7E"/>
+      <path d="M50 90C34 82 8 64 6 40c20-2 38 18 44 50z" fill="#6AAA66"/>
+      <path d="M49 88C40 66 32 40 24 18" stroke="#C2185B" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M50 88C52 62 58 34 72 10" stroke="#F29A1F" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M48 88C32 76 20 58 8 42" stroke="#F5D13A" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M50 86v12" stroke="#C2185B" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="art-delicata" viewBox="0 0 100 100">
+      <g transform="rotate(-20 50 50)">
+        <rect x="10" y="37" width="82" height="32" rx="16" fill="#8A4A0E"/>
+        <rect x="8" y="34" width="82" height="32" rx="16" fill="#F3DFA6"/>
+        <path d="M24 37v26M36 35v30M48 35v30M60 35v30M72 37v26" stroke="#3F7D4B" stroke-width="4" stroke-linecap="round"/>
+        <path d="M88 44c7-3 9 2 6 7" stroke="#6F4A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <symbol id="art-kale" viewBox="0 0 100 100">
+      <path transform="translate(2 2)" d="M50 6 58 14 54 20 64 26 58 32 68 40 60 46 70 56 60 62 66 72 56 78 56 94 50 96 44 94 44 78 34 72 40 62 30 56 40 46 32 40 42 32 36 26 46 20 42 14Z" fill="#12301A"/>
+      <path d="M50 6 58 14 54 20 64 26 58 32 68 40 60 46 70 56 60 62 66 72 56 78 56 94 50 96 44 94 44 78 34 72 40 62 30 56 40 46 32 40 42 32 36 26 46 20 42 14Z" fill="#9BC98A"/>
+      <path d="M50 12v82M50 40l-10 -8M50 40l10-8M50 58l-12-8M50 58l12-8" stroke="#2C5A36" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="art-leek" viewBox="0 0 100 100">
+      <g fill="#8C7A55">
+        <rect x="25" y="10" width="14" height="82" rx="6" transform="rotate(-8 32 50)"/>
+        <rect x="47" y="8" width="14" height="84" rx="6"/>
+        <rect x="69" y="10" width="14" height="82" rx="6" transform="rotate(8 76 50)"/>
+      </g>
+      <g transform="translate(-2 -2)">
+        <rect x="25" y="10" width="14" height="82" rx="6" fill="#FBF7EC" transform="rotate(-8 32 50)"/>
+        <rect x="47" y="8" width="14" height="84" rx="6" fill="#FBF7EC"/>
+        <rect x="69" y="10" width="14" height="82" rx="6" fill="#FBF7EC" transform="rotate(8 76 50)"/>
+        <path d="M25 40V16a6 6 0 0 1 14 0v24z" fill="#4E9A5B" transform="rotate(-8 32 50)"/>
+        <path d="M47 38V14a6 6 0 0 1 14 0v24z" fill="#3F7D4B"/>
+        <path d="M69 40V16a6 6 0 0 1 14 0v24z" fill="#4E9A5B" transform="rotate(8 76 50)"/>
+        <path d="M30 94l-2 5M34 94l1 5M52 94l-2 5M56 94l1 5M74 94l-1 5M78 94l2 5" stroke="#8C7A55" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <symbol id="art-carrot" viewBox="0 0 100 100">
+      <g fill="#7A2E0A">
+        <path d="M24 34h20L36 96z"/>
+        <path d="M44 30h22L58 94z"/>
+        <path d="M66 36h18L76 92z"/>
+      </g>
+      <g transform="translate(-2 -2)">
+        <path d="M24 34h20L36 96z" fill="#E0701F"/>
+        <path d="M44 30h22L58 94z" fill="#EE8730"/>
+        <path d="M66 36h18L76 92z" fill="#D9641E"/>
+        <path d="M34 34l-5-22M34 34l2-24M34 34l8-20M55 30l-6-22M55 30l2-24M55 30l10-18M75 36l-5-20M75 36l3-22M75 36l11-16" stroke="#2C5A36" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M30 48h8M52 46h8M72 50h6M32 64h5M54 62h5" stroke="#9E4510" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <symbol id="art-radish" viewBox="0 0 100 100">
+      <g transform="translate(2 2)" fill="#5E0E22">
+        <circle cx="33" cy="58" r="20"/>
+        <circle cx="68" cy="54" r="18"/>
+      </g>
+      <path d="M33 78l-2 18 6-18zM68 72l-1 20 5-20z" fill="#FBF7EC"/>
+      <circle cx="33" cy="56" r="20" fill="#C2304F"/>
+      <circle cx="68" cy="52" r="18" fill="#D44764"/>
+      <path d="M33 38C25 22 19 20 12 17c8 13 15 19 21 21zM33 38c2-14 8-22 16-26-1 14-7 22-16 26zM68 36c-4-12-3-20 2-26 5 10 4 20-2 26z" fill="#3F7D4B"/>
+      <path d="M22 50c2-6 7-9 12-9M58 46c2-5 6-8 11-8" stroke="#F2A3B2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="art-garlic" viewBox="0 0 100 100">
+      <path transform="translate(2 2)" d="M50 34c-4-10 4-18 0-26 6 8 4 16 0 26zM50 34C74 40 86 62 76 80 68 92 32 92 24 80 14 62 26 40 50 34z" fill="#8F7F52"/>
+      <path d="M50 34c-4-10 4-18 0-26 6 8 4 16 0 26z" fill="#E8DDBE"/>
+      <path d="M50 34C74 40 86 62 76 80 68 92 32 92 24 80 14 62 26 40 50 34z" fill="#F7F0DC"/>
+      <path d="M50 36C40 50 40 74 46 88M50 36C60 50 60 74 54 88M50 36C32 48 30 70 38 84M50 36C68 48 70 70 62 84" stroke="#C4B68D" stroke-width="1.8" fill="none"/>
+      <path d="M44 92l-3 6M50 92v7M56 92l3 6" stroke="#8F7F52" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="art-potato" viewBox="0 0 100 100">
+      <g fill="#4A3624">
+        <path d="M14 46C8 30 28 22 42 28c14 6 14 24 4 34-12 10-28 4-32-16z"/>
+        <path d="M52 62c-6-14 8-24 22-20 14 4 20 20 10 32-10 10-26 4-32-12z"/>
+        <path d="M24 84c-6-10 2-20 14-20 12 0 18 10 12 20-6 8-20 8-26 0z"/>
+      </g>
+      <g transform="translate(-2 -2)">
+        <path d="M14 46C8 30 28 22 42 28c14 6 14 24 4 34-12 10-28 4-32-16z" fill="#DDBC7E"/>
+        <path d="M52 62c-6-14 8-24 22-20 14 4 20 20 10 32-10 10-26 4-32-12z" fill="#D2AE6C"/>
+        <path d="M24 84c-6-10 2-20 14-20 12 0 18 10 12 20-6 8-20 8-26 0z" fill="#E4C689"/>
+        <circle cx="26" cy="40" r="2" fill="#7A5A3A"/><circle cx="38" cy="50" r="1.8" fill="#7A5A3A"/>
+        <circle cx="66" cy="56" r="2" fill="#7A5A3A"/><circle cx="76" cy="66" r="1.8" fill="#7A5A3A"/>
+        <circle cx="34" cy="76" r="1.8" fill="#7A5A3A"/><circle cx="44" cy="82" r="1.6" fill="#7A5A3A"/>
+      </g>
+    </symbol>
+
+    <symbol id="art-sage" viewBox="0 0 100 100">
+      <g transform="translate(2 2)" fill="#2E4A3C">
+        <ellipse cx="32" cy="64" rx="10" ry="19" transform="rotate(-38 32 64)"/>
+        <ellipse cx="68" cy="54" rx="10" ry="19" transform="rotate(38 68 54)"/>
+        <ellipse cx="50" cy="22" rx="9" ry="17"/>
+        <path d="M50 96C50 62 52 42 50 14" stroke="#2E4A3C" stroke-width="3" fill="none"/>
+      </g>
+      <path d="M50 94C50 60 52 40 50 12" stroke="#3F6B55" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="32" cy="62" rx="10" ry="19" transform="rotate(-38 32 62)" fill="#7E9C86"/>
+      <ellipse cx="68" cy="52" rx="10" ry="19" transform="rotate(38 68 52)" fill="#8FAE96"/>
+      <ellipse cx="50" cy="20" rx="9" ry="17" fill="#7E9C86"/>
+      <path d="M26 76 38 50M74 66 62 40M50 34v-14" stroke="#4F7360" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" data-component="nav:torn-strip" id="siteNav">
+  <div class="wrap">
+    <div class="nav__strip paper" data-tear="nav-strip">
+      <a class="wordmark" href="#top" aria-label="Tilth and Tuesday, back to the top">Tilth &amp; Tuesday</a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#table">The box</a>
+        <a href="#map">The map</a>
+        <a href="#week">The week</a>
+        <a href="#join">Sign up</a>
+      </nav>
+      <a class="btn nav__pill" href="#join">Join the list</a>
+      <button class="menubtn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="tapemark" id="tapemark" aria-hidden="false">
+  <a class="tapemark__word" href="#top">Tilth &amp; Tuesday</a>
+  <button class="tapemark__menu" type="button" id="menuBtn2" aria-expanded="false" aria-controls="menu">Menu</button>
+</div>
+
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <div class="menu__scrim" data-close></div>
+  <div class="menu__sheet paper" data-tear="menu-sheet" role="dialog" aria-modal="true" aria-label="Site menu">
+    <button class="menu__close" type="button" data-close>Close</button>
+    <nav aria-label="Menu">
+      <ul class="menu__list">
+        <li><a href="#table">The box</a></li>
+        <li><a href="#map">The map</a></li>
+        <li><a href="#week">The week</a></li>
+        <li><a href="#join">Sign up</a></li>
+      </ul>
+    </nav>
+    <p class="menu__foot">Pickup Tuesday, 3-7 pm, at the barn.</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ===== Tabletop: hero, vegetables, sticky box ===== -->
+  <section class="tabletop wrap" id="table" data-component="hero:tabletop-sheet" aria-labelledby="h1">
+    <div class="tabletop__left">
+
+      <div class="stage">
+        <span class="scrap scrap--beet paper" data-tear="scrap-beet" aria-hidden="true"></span>
+        <span class="scrap scrap--squash paper" data-tear="scrap-squash" aria-hidden="true"></span>
+
+        <div class="sheet paper" data-tear="hero-sheet">
+          <span class="tape tape--a" aria-hidden="true"></span>
+          <p class="eyebrow">Tilth &amp; Tuesday Farm Share &middot; 14 acres, one river</p>
+          <h1 id="h1">Build Tuesday's box.</h1>
+        </div>
+
+        <div class="intro paper" data-tear="hero-intro">
+          <span class="tape tape--b" aria-hidden="true"></span>
+          <p class="intro__sub">Every week we cut about thirty things from the ground. Drag what you would eat into the box. Mags writes back.</p>
+          <ul class="facts">
+            <li>Pickup Tuesday, 3-7 pm, at the barn</li>
+            <li>From $28 a week</li>
+            <li>No contract, skip any week</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table" id="tableTop">
+        <p class="hint"><span class="hint__tape">Drag by the tape, or press +.</span></p>
+        <ul class="table__grid" id="grid" aria-label="Ten vegetables from this week's harvest">
+
+          <li class="cell" style="--i:0;--tx:-6px;--ty:14px;--rot:-3.5deg;--w:100%">
+            <article class="piece" data-veg="beet" data-bed="4">
+              <div class="piece__body paper" data-tear="beet" style="--face:var(--blush)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-beet"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Beets</span><span class="piece__bed">Bed 4</span></p>
+                  <button class="piece__add" type="button" aria-label="Add beets to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:1;--tx:8px;--ty:-10px;--rot:2.6deg;--w:96%">
+            <article class="piece" data-veg="chard" data-bed="2">
+              <div class="piece__body paper" data-tear="chard" style="--face:var(--chard)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-chard"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Rainbow chard</span><span class="piece__bed">Bed 2</span></p>
+                  <button class="piece__add" type="button" aria-label="Add rainbow chard to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:2;--tx:-4px;--ty:22px;--rot:-1.4deg;--w:104%">
+            <article class="piece" data-veg="delicata" data-bed="7">
+              <div class="piece__body paper" data-tear="delicata" style="--face:var(--squash)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-delicata"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Delicata squash</span><span class="piece__bed">Bed 7</span></p>
+                  <button class="piece__add" type="button" aria-label="Add delicata squash to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:3;--tx:10px;--ty:-4px;--rot:3.8deg;--w:94%">
+            <article class="piece" data-veg="kale" data-bed="3">
+              <div class="piece__body paper" data-tear="kale" style="--face:var(--chard-deep)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-kale"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Lacinato kale</span><span class="piece__bed">Bed 3</span></p>
+                  <button class="piece__add" type="button" aria-label="Add lacinato kale to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:4;--tx:-8px;--ty:16px;--rot:-2.4deg;--w:100%">
+            <article class="piece" data-veg="leek" data-bed="5">
+              <div class="piece__body paper" data-tear="leek" style="--face:var(--sage)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-leek"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Leeks</span><span class="piece__bed">Bed 5</span></p>
+                  <button class="piece__add" type="button" aria-label="Add leeks to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:5;--tx:6px;--ty:-18px;--rot:1.8deg;--w:98%">
+            <article class="piece" data-veg="carrot" data-bed="6">
+              <div class="piece__body paper" data-tear="carrot" style="--face:var(--butter)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-carrot"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Carrots</span><span class="piece__bed">Bed 6</span></p>
+                  <button class="piece__add" type="button" aria-label="Add carrots to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:6;--tx:-10px;--ty:8px;--rot:3.2deg;--w:92%">
+            <article class="piece" data-veg="radish" data-bed="1">
+              <div class="piece__body paper" data-tear="radish" style="--face:var(--blush-2)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-radish"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Radishes</span><span class="piece__bed">Bed 1</span></p>
+                  <button class="piece__add" type="button" aria-label="Add radishes to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:7;--tx:4px;--ty:20px;--rot:-3.1deg;--w:102%">
+            <article class="piece" data-veg="garlic" data-bed="shed">
+              <div class="piece__body paper" data-tear="garlic" style="--face:#E4D9BE">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-garlic"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Garlic</span><span class="piece__bed">Cured shed</span></p>
+                  <button class="piece__add" type="button" aria-label="Add garlic to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:8;--tx:-6px;--ty:-8px;--rot:1.2deg;--w:100%">
+            <article class="piece" data-veg="potato" data-bed="8">
+              <div class="piece__body paper" data-tear="potato" style="--face:var(--bark)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-potato"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Yukon potatoes</span><span class="piece__bed">Bed 8</span></p>
+                  <button class="piece__add" type="button" aria-label="Add Yukon potatoes to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="cell" style="--i:9;--tx:8px;--ty:12px;--rot:-2deg;--w:96%">
+            <article class="piece" data-veg="sage" data-bed="9">
+              <div class="piece__body paper" data-tear="sage" style="--face:var(--rule)">
+                <span class="piece__grip" aria-hidden="true"></span>
+                <svg class="piece__art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-sage"/></svg>
+                <div class="piece__foot">
+                  <p class="piece__tape"><span class="piece__name">Sage</span><span class="piece__bed">Bed 9</span></p>
+                  <button class="piece__add" type="button" aria-label="Add sage to the box"><span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== Box and note (sticky at desktop, bottom tray on small screens) ===== -->
+    <aside class="desk" id="desk" data-component="scene:box-and-note" data-tear="desk-tray" data-tear-edge="top" aria-label="Your box and the farmer's note">
+      <div class="desk__bar" id="deskBar">
+        <p class="desk__barlabel">Your box &middot; <span data-count>6</span> of 8</p>
+        <button class="desk__toggle" id="deskToggle" type="button" aria-expanded="false" aria-controls="deskBody">Open</button>
+      </div>
+
+      <div class="desk__body" id="deskBody">
+        <div class="boxwrap" id="boxwrap">
+          <svg class="box__svg" viewBox="0 0 400 240" role="img" aria-label="A kraft box seen from above, with eight compartments">
+            <g class="box__flap box__flap--top"><path d="M20 28 36 4H364L380 28z" fill="#B8955F"/><path d="M36 4H364" stroke="#8E6D43" stroke-width="2"/></g>
+            <g class="box__flap box__flap--bot"><path d="M20 212 36 236H364L380 212z" fill="#B8955F"/><path d="M36 236H364" stroke="#8E6D43" stroke-width="2"/></g>
+            <rect x="20" y="28" width="360" height="184" fill="#C9A97A"/>
+            <rect x="27" y="35" width="346" height="170" fill="#A8845A"/>
+            <g class="box__slotbg" filter="url(#wobble)">
+              <rect x="32" y="40" width="78" height="76"/><rect x="118" y="40" width="78" height="76"/><rect x="204" y="40" width="78" height="76"/><rect x="290" y="40" width="78" height="76"/>
+              <rect x="32" y="124" width="78" height="76"/><rect x="118" y="124" width="78" height="76"/><rect x="204" y="124" width="78" height="76"/><rect x="290" y="124" width="78" height="76"/>
+            </g>
+          </svg>
+          <ul class="box__slots" id="slots">
+            <li class="slot" style="--c:0;--r:0"><span class="boxitem paper" style="--face:var(--blush)"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-beet"/></svg></span></li>
+            <li class="slot" style="--c:1;--r:0"><span class="boxitem paper" style="--face:var(--chard)"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-chard"/></svg></span></li>
+            <li class="slot" style="--c:2;--r:0"><span class="boxitem paper" style="--face:var(--butter)"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-carrot"/></svg></span></li>
+            <li class="slot" style="--c:3;--r:0"><span class="boxitem paper" style="--face:var(--squash)"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-delicata"/></svg></span></li>
+            <li class="slot" style="--c:0;--r:1"><span class="boxitem paper" style="--face:var(--rule)"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-sage"/></svg></span></li>
+            <li class="slot" style="--c:1;--r:1"><span class="boxitem paper" style="--face:var(--chard-deep)"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#art-kale"/></svg></span></li>
+            <li class="slot" style="--c:2;--r:1"></li>
+            <li class="slot" style="--c:3;--r:1"></li>
+          </ul>
+        </div>
+
+        <div class="count">
+          <p class="count__text"><span data-count>6</span> of 8 in the box</p>
+          <button class="textbtn" type="button" id="clearBtn">Clear the box</button>
+        </div>
+
+        <section class="note" aria-label="Note from Mags">
+          <div class="note__scroll">
+            <div class="note__sheet paper" data-tear="note-sheet">
+              <span class="tape tape--c" aria-hidden="true"></span>
+              <div class="note__lines" id="note" aria-live="polite" aria-relevant="additions text">
+                <p class="note__line" data-key="open">Hi. Here's your week:</p>
+                <p class="note__line" data-key="v-beet">Beets from bed 4. Roast them whole, skins on. The skins slip off after.</p>
+                <p class="note__line" data-key="v-chard">Chard, bed 2. The stems are the best part. Cook them first, leaves last.</p>
+                <p class="note__line" data-key="v-carrot">Carrots, bed 6. Leave an inch of top on and they keep for weeks.</p>
+                <p class="note__line" data-key="v-delicata">Delicata, bed 7. Do not peel it. The skin goes soft in the oven.</p>
+                <p class="note__line" data-key="v-sage">Sage, bed 9. Fry a few leaves in butter and go from there.</p>
+                <p class="note__line" data-key="v-kale">Kale, bed 3. Frost sweetened it. Strip the ribs and rub it with salt.</p>
+                <p class="note__line" data-key="c-beetchard">Beets and chard are cousins. Cook the greens in the pan you roasted the beets in.</p>
+                <p class="note__line" data-key="c-beetcarrot">Shave the beets and carrots raw with lemon. Do not overthink it.</p>
+                <p class="note__line" data-key="c-delicatasage">Delicata and sage: brown butter, twenty minutes, dinner.</p>
+                <p class="note__line" data-key="close-good">Good box. Nothing in it will fight with anything else.</p>
+              </div>
+            </div>
+            <p class="note__weight" id="weight">About 7.8 lb in the box.</p>
+          </div>
+        </section>
+        <p class="visually-hidden" id="status" role="status"></p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ===== The map ===== -->
+  <section class="mapzone wrap" id="map" data-component="section:farm-map" aria-labelledby="mapH">
+    <div class="mapzone__sheet paper" data-tear="map-sheet">
+      <span class="tape tape--d" aria-hidden="true"></span>
+      <svg class="map" id="farmmap" viewBox="0 0 800 540" role="img" aria-label="Hand-drawn map of the farm: nine numbered beds, a cured shed, a barn, a hoop house and the river along the bottom edge.">
+        <defs></defs>
+        <g class="map__lines" filter="url(#wobble)" fill="none" stroke="#3B2A20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- barn -->
+          <path d="M42 34 148 32 150 92 40 94z"/>
+          <path d="M40 34 94 8 150 32"/>
+          <path d="M82 94V66h24v28"/>
+          <!-- hoop house -->
+          <path d="M610 94c4-52 36-70 74-70s70 20 76 70z"/>
+          <path d="M646 94c0-34 14-62 38-70M684 94V26M722 94c0-34-14-62-38-70"/>
+          <!-- river -->
+          <path d="M0 452c60-18 110 18 190 4s120-20 200-2 140 22 220 4 130-18 190-4"/>
+          <path d="M0 520c70-16 120 14 200 2s110-18 190-2 150 20 220 4 120-14 190-2"/>
+          <path d="M60 476l16 6M150 482l16 6M260 470l16 6M380 480l16 6M500 474l16 6M620 482l16 6M730 474l16 6M200 500l14 5M440 504l14 5M580 500l14 5" stroke-width="1.6"/>
+          <!-- compass -->
+          <circle cx="394" cy="60" r="26"/>
+          <path d="M394 24v72M358 60h72" stroke-width="1.6"/>
+          <path d="M394 30l7 30-7 6-7-6z" fill="#3B2A20"/>
+        </g>
+
+        <!-- beds -->
+        <g class="bed" data-bed="1" data-state="off" style="--i:0"><path class="bed__fill" d="M42 130 162 126 164 240 40 238z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M42 130 162 126 164 240 40 238z"/></g>
+        <g class="bed" data-bed="2" data-state="on" style="--i:1;--fill:#3F7D4B"><path class="bed__fill" d="M192 128 312 130 310 242 190 238z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M192 128 312 130 310 242 190 238z"/></g>
+        <g class="bed" data-bed="3" data-state="on" style="--i:2;--fill:#2C5A36"><path class="bed__fill" d="M342 126 462 128 464 240 340 242z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M342 126 462 128 464 240 340 242z"/></g>
+        <g class="bed" data-bed="4" data-state="on" style="--i:3;--fill:#8E1B4E"><path class="bed__fill" d="M492 130 612 126 610 238 494 242z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M492 130 612 126 610 238 494 242z"/></g>
+        <g class="bed" data-bed="5" data-state="off" style="--i:4"><path class="bed__fill" d="M642 128 762 132 760 240 644 238z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M642 128 762 132 760 240 644 238z"/></g>
+
+        <g class="bed" data-bed="6" data-state="on" style="--i:5;--fill:#C9561C"><path class="bed__fill" d="M40 296 164 292 162 404 42 400z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M40 296 164 292 162 404 42 400z"/></g>
+        <g class="bed" data-bed="7" data-state="on" style="--i:6;--fill:#D9801F"><path class="bed__fill" d="M190 294 310 298 312 402 192 404z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M190 294 310 298 312 402 192 404z"/></g>
+        <g class="bed" data-bed="8" data-state="off" style="--i:7"><path class="bed__fill" d="M340 298 464 294 462 404 342 402z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M340 298 464 294 462 404 342 402z"/></g>
+        <g class="bed" data-bed="9" data-state="on" style="--i:8;--fill:#7E9C86"><path class="bed__fill" d="M494 296 610 300 612 404 492 402z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M494 296 610 300 612 404 492 402z"/></g>
+        <g class="bed" data-bed="shed" data-state="off" style="--i:9"><path class="bed__fill" d="M648 318 758 316 760 404 646 402z"/><path class="bed__hatch"/><path class="bed__shape" pathLength="1" d="M648 318 758 316 760 404 646 402z"/><path class="bed__roof" d="M640 320 704 290 768 318" fill="none" stroke="#3B2A20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+        <g class="map__labels" font-family="Gaegu, cursive" font-weight="700" font-size="32" fill="#3B2A20">
+          <text x="96" y="64" text-anchor="middle">Barn</text>
+          <text x="684" y="76" text-anchor="middle" font-size="28">Hoop house</text>
+          <text x="400" y="516" text-anchor="middle" font-size="34">River</text>
+          <text x="96" y="272" text-anchor="middle">1</text>
+          <text x="250" y="272" text-anchor="middle">2</text>
+          <text x="400" y="272" text-anchor="middle">3</text>
+          <text x="550" y="272" text-anchor="middle">4</text>
+          <text x="700" y="272" text-anchor="middle">5</text>
+          <text x="102" y="436" text-anchor="middle">6</text>
+          <text x="250" y="436" text-anchor="middle">7</text>
+          <text x="400" y="436" text-anchor="middle">8</text>
+          <text x="550" y="436" text-anchor="middle">9</text>
+          <text x="704" y="436" text-anchor="middle" font-size="28">Cured shed</text>
+          <text x="394" y="108" text-anchor="middle" font-size="26">N</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mapzone__text">
+      <h2>Where your box grew.</h2>
+      <p>Ten beds, 14 acres, and a river that floods us every few winters and leaves silt that grows the best carrots we have. When you pack the box, the beds light up. Walk out and see them on Tuesday.</p>
+      <p class="mapcaption" id="mapCaption" aria-live="polite"><span class="mapcaption__tape">Beds 2, 3, 4, 6, 7 and 9 today.</span></p>
+    </div>
+  </section>
+
+  <!-- ===== The week ===== -->
+  <section class="week wrap" id="week" data-component="timeline:pencil-week" aria-labelledby="weekH">
+    <div class="receipt paper" data-tear="receipt">
+      <span class="tape tape--e" aria-hidden="true"></span>
+      <h2 id="weekH">How a week goes.</h2>
+      <div class="stops">
+        <span class="week__line" aria-hidden="true"></span>
+        <ol class="stops__list">
+          <li><span class="stops__day">Sat</span><div><h3>Saturday</h3><p>We dig, cut and bunch. Everything is picked within 72 hours of your pickup.</p></div></li>
+          <li><span class="stops__day">Mon</span><div><h3>Monday</h3><p>We text you what made it. If the frost took the kale, we say so.</p></div></li>
+          <li><span class="stops__day">Tue</span><div><h3>Tuesday</h3><p>3-7 pm at the barn. Bring a bag or take the box. The box goes back to us.</p></div></li>
+          <li><span class="stops__day">Next Tue</span><div><h3>Next Tuesday</h3><p>Skip a week or change size. One text, no form.</p></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="bigword paper" data-tear="bigword" aria-hidden="true"><span>Tuesday</span></div>
+  </section>
+
+  <!-- ===== Plans and the form ===== -->
+  <section class="plans wrap" id="plans" aria-labelledby="plansH">
+    <div class="plans__slips" data-component="pricing:order-slips">
+      <h2 id="plansH">Two sizes. Same dirt.</h2>
+
+      <article class="slip slip--small paper" data-tear="slip-small">
+        <span class="tape tape--f" aria-hidden="true"></span>
+        <h3>Small share</h3>
+        <p class="slip__price"><span>$28</span> a week</p>
+        <p>Feeds two. About 8 lb, 6-8 kinds of vegetable.</p>
+        <a class="link" href="#join" data-size="small">Choose small</a>
+      </article>
+
+      <article class="slip slip--full paper" data-tear="slip-full">
+        <span class="tape tape--g" aria-hidden="true"></span>
+        <h3>Full share</h3>
+        <p class="slip__price"><span>$44</span> a week</p>
+        <p>Feeds four. About 14 lb, 8-10 kinds of vegetable.</p>
+        <a class="link" href="#join" data-size="full">Choose full</a>
+      </article>
+
+      <article class="slip slip--fort paper" data-tear="slip-fort">
+        <h3>Fortnight</h3>
+        <p class="slip__price"><span>$31</span> or <span>$48</span>, every other Tuesday</p>
+        <p>Same boxes, half the commitment.</p>
+      </article>
+
+      <p class="plans__line">Pay by the month. Skip any week with 48 hours' notice. Workshare spots: 6, trade four hours a week for a free box.</p>
+    </div>
+
+    <div class="join paper" id="join" data-component="form:first-week" data-tear="join-sheet">
+      <span class="tape tape--h" aria-hidden="true"></span>
+      <h2>Save your first week.</h2>
+      <p class="join__body">We cap shares at 120 so every box gets packed by hand. Tell us what you built and Mags will pack close to it.</p>
+      <p class="join__box" id="formBox">Your box so far: Beets, Rainbow chard, Carrots, Delicata squash, Sage, Lacinato kale.</p>
+
+      <form id="joinForm" action="mailto:hello@tilthandtuesday.example" method="post" enctype="text/plain" novalidate>
+        <input type="hidden" name="box" id="boxField" value="">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="field__err" id="e-name" hidden>Add your name so Mags knows who to write to.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="field__err" id="e-email" hidden>Add an email address that looks like name@example.com.</p>
+        </div>
+        <fieldset class="field sizes">
+          <legend>Size</legend>
+          <label class="size"><input type="radio" name="size" value="small" checked><span>Small</span></label>
+          <label class="size"><input type="radio" name="size" value="full"><span>Full</span></label>
+        </fieldset>
+        <button class="btn btn--wide" type="submit">Save this box as my first week</button>
+      </form>
+      <p class="join__thanks" id="thanks" role="status" hidden>Got it. Mags will write to you by Friday.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-component="footer:kraft-soil">
+  <div class="foot__kraft" data-tear="foot-kraft" data-tear-edge="top" aria-hidden="true"></div>
+  <div class="foot__soil">
+    <div class="wrap foot__grid">
+      <p class="foot__address">Wickett Bend Road, 4 miles past the bridge.<br>Pickup Tuesday 3-7 pm.<br>Questions: <a href="mailto:hello@tilthandtuesday.example">hello@tilthandtuesday.example</a></p>
+      <p class="foot__thanks">Grown without sprays. Fed with compost and cover crops. Cut by hand.</p>
+      <p class="foot__small">Every torn edge on this page is different. We checked.</p>
+    </div>
+    <p class="foot__word" aria-hidden="true">Tilth &amp; Tuesday</p>
+    <p class="foot__legal wrap">&copy; 2026 Tilth &amp; Tuesday Farm Share. An invented farm for a design exercise.</p>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>

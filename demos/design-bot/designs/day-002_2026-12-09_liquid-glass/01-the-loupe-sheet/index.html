@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halden &amp; Orre Opticians. Ground by hand. Read it closer.</title>
+  <meta name="description" content="Two lens grinders, one bench in Hallowby, Norfolk. A specimen sheet of five frames, with the small print hidden under a loupe you can drag.">
+  <meta name="theme-color" content="#EFE8DA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shared SVG filter: tortoiseshell, the one rich texture on the sheet. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="tortoise" filterUnits="userSpaceOnUse" x="0" y="-16" width="480" height="256" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="3" seed="11" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  0 0 0 0 1" result="gray"/>
+      <feComponentTransfer in="gray" result="tint">
+        <feFuncR type="discrete" tableValues=".165 .56 .71 .85 .56 .71 .165"/>
+        <feFuncG type="discrete" tableValues=".086 .294 .396 .584 .294 .396 .086"/>
+        <feFuncB type="discrete" tableValues=".031 .063 .114 .247 .063 .114 .031"/>
+      </feComponentTransfer>
+      <feComposite in="tint" in2="SourceAlpha" operator="in"/>
+    </filter>
+  </svg>
+
+  <header class="nav" data-component="nav:rule-index">
+    <div class="wrap nav-bar">
+      <a class="wordmark" href="#main">Halden &amp; Orre</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#frames">Frames</a>
+        <a href="#lenses">Lenses</a>
+        <a href="#bench">The Bench</a>
+        <a href="#visit">Visit</a>
+        <button type="button" class="pill-btn" data-loupe-toggle aria-pressed="true">Loupe: on</button>
+      </nav>
+      <button type="button" class="pill-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Index</button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Index" hidden>
+    <div class="wrap menu-top">
+      <span class="wordmark">Halden &amp; Orre</span>
+      <button type="button" class="pill-btn" id="menu-close">Close</button>
+    </div>
+    <nav class="wrap menu-list" aria-label="Index">
+      <a href="#frames">Frames</a>
+      <a href="#lenses">Lenses</a>
+      <a href="#bench">The Bench</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="wrap menu-foot">
+      <button type="button" class="pill-btn" data-loupe-toggle aria-pressed="true">Loupe: on</button>
+    </div>
+  </div>
+
+  <div class="field" id="field">
+    <main id="main">
+
+      <!-- HERO: frame 00 -->
+      <section class="hero crops" data-component="hero:specimen-00" aria-labelledby="h1">
+        <div class="wrap hero-grid">
+          <h1 class="hero-title" id="h1"><span>Ground by hand.</span> <span>Read it closer.</span></h1>
+
+          <div class="hero-copy">
+            <p class="lede">Two lens grinders, one bench in Hallowby. Every pair is cut from the blank, polished and fitted by us.</p>
+            <div class="cta-row">
+              <a class="btn btn-ink" href="#visit">Book a fitting</a>
+              <a class="link-arrow" href="#frames">See the five frames <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+            <p class="hint"><span class="arr" aria-hidden="true">&#8599;</span><span>Drag the loupe over the page. There is writing too small to see.</span></p>
+          </div>
+
+          <p class="numeral hero-num" aria-hidden="true">00</p>
+
+          <figure class="plate hero-plate">
+            <div class="plate-art">
+              <svg viewBox="0 -16 480 256" width="480" height="256" role="img" aria-label="Front view of the Panto 46 frame in tortoise acetate, with measuring marks and one temple laid out below">
+                <line class="dash" x1="14" y1="100" x2="466" y2="100"/>
+                <ellipse class="glass" cx="130" cy="100" rx="76" ry="66"/>
+                <ellipse class="glass" cx="350" cy="100" rx="76" ry="66"/>
+                <g filter="url(#tortoise)" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round">
+                  <ellipse cx="130" cy="100" rx="84" ry="74"/>
+                  <ellipse cx="350" cy="100" rx="84" ry="74"/>
+                  <path d="M214 86 Q240 64 266 86" stroke-width="9"/>
+                  <path d="M46 88 L10 78" stroke-width="9"/>
+                  <path d="M434 88 L470 78" stroke-width="9"/>
+                  <rect x="60" y="209" width="360" height="12" rx="6" fill="#000" stroke="none"/>
+                </g>
+                <g class="edge">
+                  <ellipse cx="130" cy="100" rx="92" ry="82"/>
+                  <ellipse cx="130" cy="100" rx="76" ry="66"/>
+                  <ellipse cx="350" cy="100" rx="92" ry="82"/>
+                  <ellipse cx="350" cy="100" rx="76" ry="66"/>
+                  <rect x="60" y="209" width="360" height="12" rx="6"/>
+                </g>
+                <path class="shine" d="M72 82 Q86 56 118 46"/>
+                <path class="shine" d="M292 82 Q306 56 338 46"/>
+                <path class="hair" d="M38 4 H222 M38 -1 V9 M222 -1 V9"/>
+                <text class="svg-mono" x="130" y="-5" text-anchor="middle">46</text>
+                <path class="cross" d="M124 100 h12 M130 94 v12 M344 100 h12 M350 94 v12"/>
+                <text class="secret" x="240" y="216.6" text-anchor="middle">H&amp;O No. 0412</text>
+              </svg>
+              <span class="dock" data-dock aria-hidden="true"></span>
+            </div>
+            <figcaption>Plate 00. Panto 46, tortoise, CR-39</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- JUMP ROW -->
+      <section class="jump" aria-label="Snap the loupe to a frame">
+        <div class="wrap jump-in">
+          <p class="jump-label">Snap the loupe to a frame</p>
+          <div class="jump-btns">
+            <button type="button" class="jump-btn" data-jump="0" aria-label="Snap loupe to frame 01, Panto 46"><span class="n">01</span><span class="t">Panto 46</span></button>
+            <button type="button" class="jump-btn" data-jump="1" aria-label="Snap loupe to frame 02, Quay"><span class="n">02</span><span class="t">Quay</span></button>
+            <button type="button" class="jump-btn" data-jump="2" aria-label="Snap loupe to frame 03, Marlow"><span class="n">03</span><span class="t">Marlow</span></button>
+            <button type="button" class="jump-btn" data-jump="3" aria-label="Snap loupe to frame 04, Wick"><span class="n">04</span><span class="t">Wick</span></button>
+            <button type="button" class="jump-btn" data-jump="4" aria-label="Snap loupe to frame 05, Bare"><span class="n">05</span><span class="t">Bare</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRAMES -->
+      <section class="frames" id="frames" data-component="section:frame-sheet" aria-labelledby="h-frames">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="h-frames">The Collection</h2></div>
+
+          <!-- 01 Panto 46 -->
+          <article class="frame f1" data-frame="01" data-name="Panto 46" data-readout="-1.75 / 1.50, BC 4.0" data-zoom="2" aria-labelledby="f1-h">
+            <p class="f-num" aria-hidden="true">01</p>
+            <figure class="plate f-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="Front view of the Panto 46, a round tortoise acetate frame, with one temple laid out below">
+                  <ellipse class="glass" cx="130" cy="100" rx="76" ry="66"/>
+                  <ellipse class="glass" cx="350" cy="100" rx="76" ry="66"/>
+                  <g filter="url(#tortoise)" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round">
+                    <ellipse cx="130" cy="100" rx="84" ry="74"/>
+                    <ellipse cx="350" cy="100" rx="84" ry="74"/>
+                    <path d="M214 86 Q240 64 266 86" stroke-width="9"/>
+                    <path d="M46 88 L10 78" stroke-width="9"/>
+                    <path d="M434 88 L470 78" stroke-width="9"/>
+                    <rect x="60" y="209" width="360" height="12" rx="6" fill="#000" stroke="none"/>
+                  </g>
+                  <g class="edge">
+                    <ellipse cx="130" cy="100" rx="92" ry="82"/>
+                    <ellipse cx="130" cy="100" rx="76" ry="66"/>
+                    <ellipse cx="350" cy="100" rx="92" ry="82"/>
+                    <ellipse cx="350" cy="100" rx="76" ry="66"/>
+                    <rect x="60" y="209" width="360" height="12" rx="6"/>
+                  </g>
+                  <path class="shine" d="M72 82 Q86 56 118 46"/>
+                  <path class="shine" d="M292 82 Q306 56 338 46"/>
+                  <text class="secret" x="240" y="216.6" text-anchor="middle">ground Tuesday</text>
+                </svg>
+              </div>
+            </figure>
+            <div class="f-info">
+              <h3 id="f1-h"><span class="sr-only">01. </span>Panto 46</h3>
+              <p class="f-cap">A round rim, 46 mm, in tortoise acetate. Sits light, ages well.</p>
+              <dl class="spec">
+                <div><dt>Lens</dt><dd>Single vision, -1.75</dd></div>
+                <div><dt>Index</dt><dd>1.50</dd></div>
+                <div><dt>Base curve</dt><dd>4.0</dd></div>
+                <div><dt>Weight</dt><dd>21 g</dd></div>
+                <div><dt>Material</dt><dd>Cellulose acetate</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 02 Quay -->
+          <article class="frame f2" data-frame="02" data-name="Quay" data-readout="+0.75 / 1.60, BC 6.0" data-zoom="2.5" aria-labelledby="f2-h">
+            <p class="f-num" aria-hidden="true">02</p>
+            <figure class="plate f-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="Front view of the Quay, a square black acetate frame, with one temple laid out below">
+                  <rect class="glass" x="52" y="58" width="156" height="88" rx="12"/>
+                  <rect class="glass" x="272" y="58" width="156" height="88" rx="12"/>
+                  <g fill="none" stroke="#1D1D1B" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+                    <rect x="44" y="50" width="172" height="104" rx="20"/>
+                    <rect x="264" y="50" width="172" height="104" rx="20"/>
+                    <path d="M222 76 H258" stroke-width="12" stroke-linecap="butt"/>
+                    <path d="M36 74 L6 66" stroke-width="10"/>
+                    <path d="M444 74 L474 66" stroke-width="10"/>
+                    <rect x="60" y="209" width="360" height="12" rx="6" fill="#1D1D1B" stroke="none"/>
+                  </g>
+                  <path class="shine" d="M62 70 H118"/>
+                  <path class="shine" d="M282 70 H338"/>
+                  <text class="secret on-dark" x="240" y="216.6" text-anchor="middle">H&amp;O No. 0414</text>
+                </svg>
+              </div>
+            </figure>
+            <div class="f-info" style="position:relative">
+              <h3 id="f2-h"><span class="sr-only">02. </span>Quay</h3>
+              <p class="f-cap">Square and a little stubborn. Built for people who talk with their hands.</p>
+              <dl class="spec">
+                <div><dt>Lens</dt><dd>Progressive, add +1.50</dd></div>
+                <div><dt>Index</dt><dd>1.60</dd></div>
+                <div><dt>Base curve</dt><dd>6.0</dd></div>
+                <div><dt>Weight</dt><dd>28 g</dd></div>
+                <div><dt>Material</dt><dd>Cellulose acetate, black</dd></div>
+              </dl>
+              <span class="secret tally" aria-hidden="true" style="right:0;top:2px">|||| |||| |||| ||</span>
+            </div>
+          </article>
+
+          <!-- 03 Marlow -->
+          <article class="frame f3" data-frame="03" data-name="Marlow" data-readout="+2.25 / 1.60, BC 4.0" data-zoom="3" aria-labelledby="f3-h">
+            <p class="f-num" aria-hidden="true">03</p>
+            <figure class="plate f-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="Front view of the Marlow, a softened cat-eye frame in tortoise acetate, with one temple laid out below">
+                  <path class="glass" d="M46 62 C90 52 150 58 206 70 C222 76 222 100 214 118 C200 150 150 156 110 150 C70 144 50 110 46 62Z"/>
+                  <path class="glass" d="M434 62 C390 52 330 58 274 70 C258 76 258 100 266 118 C280 150 330 156 370 150 C410 144 430 110 434 62Z"/>
+                  <g filter="url(#tortoise)" fill="none" stroke="#000" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M46 62 C90 52 150 58 206 70 C222 76 222 100 214 118 C200 150 150 156 110 150 C70 144 50 110 46 62Z"/>
+                    <path d="M434 62 C390 52 330 58 274 70 C258 76 258 100 266 118 C280 150 330 156 370 150 C410 144 430 110 434 62Z"/>
+                    <path d="M214 80 Q240 68 266 80" stroke-width="8"/>
+                    <path d="M42 62 L8 54" stroke-width="8"/>
+                    <path d="M438 62 L472 54" stroke-width="8"/>
+                    <rect x="60" y="209" width="360" height="12" rx="6" fill="#000" stroke="none"/>
+                  </g>
+                  <g class="edge">
+                    <path d="M46 62 C90 52 150 58 206 70 C222 76 222 100 214 118 C200 150 150 156 110 150 C70 144 50 110 46 62Z" transform="translate(0 0)"/>
+                    <path d="M434 62 C390 52 330 58 274 70 C258 76 258 100 266 118 C280 150 330 156 370 150 C410 144 430 110 434 62Z"/>
+                    <rect x="60" y="209" width="360" height="12" rx="6"/>
+                  </g>
+                  <path class="shine" d="M84 76 Q120 70 168 80"/>
+                  <path class="shine" d="M396 76 Q360 70 312 80"/>
+                  <text class="secret" x="130" y="108" text-anchor="middle">n=1.60 &middot; +2.25</text>
+                  <text class="secret" x="240" y="216.6" text-anchor="middle">H&amp;O No. 0416</text>
+                </svg>
+              </div>
+            </figure>
+            <div class="f-info">
+              <h3 id="f3-h"><span class="sr-only">03. </span>Marlow</h3>
+              <p class="f-cap">Cat-eye, softened. The lenses do the work, so the line is calm.</p>
+              <dl class="spec">
+                <div><dt>Lens</dt><dd>Single vision, +2.25</dd></div>
+                <div><dt>Index</dt><dd>1.60</dd></div>
+                <div><dt>Base curve</dt><dd>4.0</dd></div>
+                <div><dt>Weight</dt><dd>24 g</dd></div>
+                <div><dt>Material</dt><dd>Cellulose acetate</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 04 Wick -->
+          <article class="frame f4" data-frame="04" data-name="Wick" data-readout="-3.50 / 1.67, BC 5.0" data-zoom="2" aria-labelledby="f4-h">
+            <p class="f-num" aria-hidden="true">04</p>
+            <figure class="plate f-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="Front view of the Wick, a thin metal frame with a keyhole bridge, with one temple laid out below">
+                  <path class="glass" d="M52 70 C52 54 90 50 130 50 C170 50 206 54 206 74 C206 120 176 156 128 156 C80 156 52 118 52 70Z"/>
+                  <path class="glass" d="M428 70 C428 54 390 50 350 50 C310 50 274 54 274 74 C274 120 304 156 352 156 C400 156 428 118 428 70Z"/>
+                  <g class="metal">
+                    <path d="M52 70 C52 54 90 50 130 50 C170 50 206 54 206 74 C206 120 176 156 128 156 C80 156 52 118 52 70Z"/>
+                    <path d="M428 70 C428 54 390 50 350 50 C310 50 274 54 274 74 C274 120 304 156 352 156 C400 156 428 118 428 70Z"/>
+                    <path d="M206 76 Q222 70 231 86"/>
+                    <path d="M249 86 Q258 70 274 76"/>
+                    <circle cx="240" cy="90" r="10"/>
+                    <path d="M206 62 L274 62"/>
+                    <path d="M52 74 L10 68"/>
+                    <path d="M428 74 L470 68"/>
+                    <path d="M204 118 q-14 8 -10 22" stroke-width="1.5"/>
+                    <path d="M276 118 q14 8 10 22" stroke-width="1.5"/>
+                    <rect x="60" y="211" width="360" height="9" rx="4.5"/>
+                  </g>
+                  <path class="shine" d="M74 84 Q80 64 106 60"/>
+                  <path class="shine" d="M406 84 Q400 64 374 60"/>
+                  <text class="secret" x="240" y="217.2" text-anchor="middle">H&amp;O No. 0418</text>
+                </svg>
+              </div>
+            </figure>
+            <div class="f-info">
+              <h3 id="f4-h"><span class="sr-only">04. </span>Wick</h3>
+              <p class="f-cap">Thin metal, keyhole bridge. 14 grams, and you forget it.</p>
+              <dl class="spec">
+                <div><dt>Lens</dt><dd>Photochromic, -3.50</dd></div>
+                <div><dt>Index</dt><dd>1.67</dd></div>
+                <div><dt>Base curve</dt><dd>5.0</dd></div>
+                <div><dt>Weight</dt><dd>14 g</dd></div>
+                <div><dt>Material</dt><dd>Beta titanium wire</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- 05 Bare -->
+          <article class="frame f5" data-frame="05" data-name="Bare" data-readout="+1.00 / 1.60, BC 4.5" data-zoom="2.5" aria-labelledby="f5-h">
+            <p class="f-num" aria-hidden="true">05</p>
+            <figure class="plate f-plate">
+              <div class="plate-art">
+                <svg viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="Front view of the Bare, a rimless frame where the lenses are held by screws, with one temple laid out below">
+                  <path class="glass" d="M56 62 C56 54 70 52 130 52 C190 52 204 54 204 62 L204 126 C204 150 176 154 130 154 C84 154 56 150 56 126Z"/>
+                  <path class="glass" d="M424 62 C424 54 410 52 350 52 C290 52 276 54 276 62 L276 126 C276 150 304 154 350 154 C396 154 424 150 424 126Z"/>
+                  <g class="metal" stroke-width="1.3">
+                    <path d="M56 62 C56 54 70 52 130 52 C190 52 204 54 204 62 L204 126 C204 150 176 154 130 154 C84 154 56 150 56 126Z"/>
+                    <path d="M424 62 C424 54 410 52 350 52 C290 52 276 54 276 62 L276 126 C276 150 304 154 350 154 C396 154 424 150 424 126Z"/>
+                  </g>
+                  <g class="metal">
+                    <path d="M204 66 Q240 48 276 66"/>
+                    <path d="M56 66 L14 62"/>
+                    <path d="M424 66 L466 62"/>
+                    <rect x="60" y="211" width="360" height="9" rx="4.5"/>
+                  </g>
+                  <g fill="#EFE8DA" stroke="#1D1D1B" stroke-width="1.2">
+                    <circle cx="59" cy="66" r="3.2"/>
+                    <circle cx="201" cy="66" r="3.2"/>
+                    <circle cx="279" cy="66" r="3.2"/>
+                    <circle cx="421" cy="66" r="3.2"/>
+                  </g>
+                  <path class="shine" d="M76 80 Q80 66 100 62"/>
+                  <path class="shine" d="M404 80 Q400 66 380 62"/>
+                  <text class="secret" x="240" y="217.2" text-anchor="middle">H&amp;O No. 0420</text>
+                </svg>
+              </div>
+              <span class="secret ruler" aria-hidden="true" style="right:24px;bottom:56px"></span>
+            </figure>
+            <div class="f-info">
+              <h3 id="f5-h"><span class="sr-only">05. </span>Bare</h3>
+              <p class="f-cap">Rimless. The lens is the frame.</p>
+              <dl class="spec">
+                <div><dt>Lens</dt><dd>Office filter, +1.00</dd></div>
+                <div><dt>Index</dt><dd>1.60</dd></div>
+                <div><dt>Base curve</dt><dd>4.5</dd></div>
+                <div><dt>Weight</dt><dd>11 g</dd></div>
+                <div><dt>Material</dt><dd>Titanium, drilled mount</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- LENSES -->
+      <section class="lenses" id="lenses" data-component="section:lens-table" aria-labelledby="h-lenses">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="h-lenses">Four ways to bend light.</h2></div>
+          <table class="lens-table">
+            <caption class="sr-only">The four lens types, with how each bends light and what we grind them to</caption>
+            <thead>
+              <tr>
+                <th scope="col">Lens</th>
+                <th scope="col" class="hide-md">Light path</th>
+                <th scope="col">Sphere</th>
+                <th scope="col">Index</th>
+                <th scope="col">Coating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="name">
+                  <h3>Single vision</h3>
+                  <p>One distance, ground to your prescription.</p>
+                  <span class="secret" aria-hidden="true" style="left:0;bottom:6px">sph +/-0.06 &nbsp; cyl +/-0.06</span>
+                </td>
+                <td class="hide-md">
+                  <svg class="ray" viewBox="0 0 200 90" width="200" height="90" role="img" aria-label="Parallel rays pass through a convex lens and meet at one focal point">
+                    <line class="axis" x1="0" y1="45" x2="200" y2="45"/>
+                    <path class="ray-in" d="M0 22 H72 M0 45 H72 M0 68 H72"/>
+                    <path class="lens-shape" d="M72 10 C58 28 58 62 72 80 C86 62 86 28 72 10Z"/>
+                    <path class="ray-out" d="M72 22 L150 45 M72 45 L150 45 M72 68 L150 45"/>
+                    <circle class="focus" cx="150" cy="45" r="3"/>
+                  </svg>
+                </td>
+                <td data-label="Sphere" class="spec-v">-8.00 to +6.00</td>
+                <td data-label="Index" class="spec-v">1.50 to 1.67</td>
+                <td data-label="Coating" class="spec-v">Hard coat, anti-reflective</td>
+              </tr>
+              <tr>
+                <td class="name">
+                  <h3>Progressive</h3>
+                  <p>Near, middle, far, with no line to see.</p>
+                  <span class="secret" aria-hidden="true" style="left:0;bottom:6px">add +/-0.06 &nbsp; axis +/-2 deg</span>
+                </td>
+                <td class="hide-md">
+                  <svg class="ray" viewBox="0 0 200 90" width="200" height="90" role="img" aria-label="Rays pass through a lens and meet at three focal points, for near, middle and far">
+                    <line class="axis" x1="0" y1="45" x2="200" y2="45"/>
+                    <path class="ray-in" d="M0 22 H72 M0 45 H72 M0 68 H72"/>
+                    <path class="lens-shape" d="M72 10 C58 28 58 62 72 80 C86 62 86 28 72 10Z"/>
+                    <path class="ray-out" d="M72 22 L118 30 M72 45 L146 45 M72 68 L174 60"/>
+                    <circle class="focus" cx="118" cy="30" r="3"/>
+                    <circle class="focus" cx="146" cy="45" r="3"/>
+                    <circle class="focus" cx="174" cy="60" r="3"/>
+                  </svg>
+                </td>
+                <td data-label="Sphere" class="spec-v">Add +0.75 to +3.50</td>
+                <td data-label="Index" class="spec-v">1.60, 1.67</td>
+                <td data-label="Coating" class="spec-v">Hard coat, anti-reflective</td>
+              </tr>
+              <tr>
+                <td class="name">
+                  <h3>Blue-filter office</h3>
+                  <p>Filters the blue-heavy glare of screens, without a yellow cast.</p>
+                  <span class="secret" aria-hidden="true" style="left:0;bottom:6px">PD +/-0.5 mm</span>
+                </td>
+                <td class="hide-md">
+                  <svg class="ray" viewBox="0 0 200 90" width="200" height="90" role="img" aria-label="One ray of blue-heavy light is stopped by a filter band while the other rays pass and focus">
+                    <line class="axis" x1="0" y1="45" x2="200" y2="45"/>
+                    <rect class="band" x="96" y="14" width="6" height="62"/>
+                    <path class="ray-cut" d="M0 8 H96"/>
+                    <path class="ray-in" d="M0 22 H72 M0 45 H72 M0 68 H72"/>
+                    <path class="lens-shape" d="M72 10 C58 28 58 62 72 80 C86 62 86 28 72 10Z"/>
+                    <path class="ray-out" d="M72 22 L150 45 M72 45 L150 45 M72 68 L150 45"/>
+                    <circle class="focus" cx="150" cy="45" r="3"/>
+                  </svg>
+                </td>
+                <td data-label="Sphere" class="spec-v">-4.00 to +4.00</td>
+                <td data-label="Index" class="spec-v">1.50, 1.60</td>
+                <td data-label="Coating" class="spec-v">Blue-light filter, anti-reflective</td>
+              </tr>
+              <tr>
+                <td class="name">
+                  <h3>Photochromic</h3>
+                  <p>Clear indoors, darkens within a minute outdoors.</p>
+                  <span class="secret" aria-hidden="true" style="left:0;bottom:6px">tint 12% to 78%</span>
+                </td>
+                <td class="hide-md">
+                  <svg class="ray" viewBox="0 0 200 90" width="200" height="90" role="img" aria-label="Rays pass through a lens that is clear on one side and dark on the other, then meet at a focal point">
+                    <defs>
+                      <linearGradient id="pg" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+                        <stop offset="1" stop-color="#1D1D1B" stop-opacity=".65"/>
+                      </linearGradient>
+                    </defs>
+                    <line class="axis" x1="0" y1="45" x2="200" y2="45"/>
+                    <path class="ray-in" d="M0 22 H62 M0 45 H62 M0 68 H62"/>
+                    <path class="lens-shape" style="fill:url(#pg)" d="M72 10 C44 28 44 62 72 80 C100 62 100 28 72 10Z"/>
+                    <path class="ray-out" d="M72 22 L150 45 M72 45 L150 45 M72 68 L150 45"/>
+                    <circle class="focus" cx="150" cy="45" r="3"/>
+                  </svg>
+                </td>
+                <td data-label="Sphere" class="spec-v">-6.00 to +4.00</td>
+                <td data-label="Index" class="spec-v">1.50, 1.60</td>
+                <td data-label="Coating" class="spec-v">Photochromic, hard coat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BENCH -->
+      <section class="bench" id="bench" data-component="timeline:bench-steps" aria-labelledby="h-bench">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="h-bench">Five steps, one bench.</h2></div>
+          <ol class="steps">
+            <li class="step"><span class="n">01</span><h3>Blank</h3><p>A puck of glass or resin, chosen for your prescription.</p></li>
+            <li class="step"><span class="n">02</span><h3>Generate</h3><p>The curve is cut into the blank on the generator.</p></li>
+            <li class="step"><span class="n">03</span><h3>Polish</h3><p>Fine laps bring the surface to clear.</p></li>
+            <li class="step"><span class="n">04</span><h3>Edge</h3><p>The lens is shaped to the frame and the edge bevelled.</p></li>
+            <li class="step"><span class="n">05</span><h3>Fit</h3><p>We seat the lens and adjust the frame on your face.</p></li>
+          </ol>
+
+          <div class="bench-lower">
+            <blockquote class="quote" style="margin:0">
+              <p>&ldquo;A lens is done when you stop noticing it.&rdquo;</p>
+              <footer>Iris Orre, grinder</footer>
+              <span class="secret" aria-hidden="true" style="left:0;bottom:-26px">Orre left, Halden right</span>
+            </blockquote>
+            <figure class="bench-fig">
+              <svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="A lens blank turning on the generator at twelve revolutions a minute">
+                <path class="b-spoke" d="M120 4 V236 M4 120 H236"/>
+                <g class="blank-spin">
+                  <circle class="b-fill" cx="120" cy="120" r="108"/>
+                  <circle class="b-ring" cx="120" cy="120" r="88"/>
+                  <circle class="b-ring" cx="120" cy="120" r="68"/>
+                  <circle class="b-ring" cx="120" cy="120" r="48"/>
+                  <circle class="b-ring" cx="120" cy="120" r="28"/>
+                  <path class="b-spoke" d="M120 12 V228 M12 120 H228 M44 44 L196 196 M196 44 L44 196"/>
+                  <path class="b-notch" d="M120 14 L113 34 L127 34Z"/>
+                </g>
+              </svg>
+              <figcaption>Blank on the generator, 12 rpm</figcaption>
+              <span class="secret tally" aria-hidden="true" style="right:0;top:6px">|||| |||| ||||</span>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section class="visit crops" id="visit" data-component="form:fitting-slip" aria-labelledby="h-visit">
+        <div class="wrap visit-grid">
+          <div class="visit-left">
+            <h2 id="h-visit">Come in and be measured.</h2>
+            <dl class="visit-info">
+              <div><dt>Address</dt><dd>Halden &amp; Orre Opticians<br>14 Tanner&rsquo;s Row, Hallowby, Norfolk</dd></div>
+              <div><dt>Hours</dt><dd>Tue-Sat, 10-5:30</dd></div>
+            </dl>
+            <p class="visit-note">A fitting takes about forty minutes. Bring your current glasses and your last prescription.</p>
+          </div>
+
+          <form class="slip" id="slip" novalidate>
+            <div class="fld">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="err" id="f-name-err" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+              <p class="err" id="f-email-err" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="f-lens">Lens type</label>
+              <select id="f-lens" name="lens">
+                <option>Single vision</option>
+                <option>Progressive</option>
+                <option>Blue-filter office</option>
+                <option>Photochromic</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div><button type="submit" class="btn btn-amber">Book a fitting</button></div>
+          </form>
+          <div class="form-done" id="slip-done" role="status" aria-live="polite" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot" data-component="footer:ruled-strip">
+      <div class="wrap foot-in">
+        <p class="foot-copy">&copy; 2026 Halden &amp; Orre Opticians. Ground by hand in Hallowby, Norfolk.</p>
+        <div class="foot-act">
+          <button type="button" class="pill-btn" data-loupe-toggle aria-pressed="true">Loupe: on</button>
+          <a href="#main">Back to top</a>
+        </div>
+      </div>
+      <span class="secret" aria-hidden="true" style="left:calc(var(--margin) + 38%);top:-12px">mind the step</span>
+    </footer>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <script src="js/site.js" defer></script>
+  <script src="js/loupe.js" defer></script>
+</body>
+</html>

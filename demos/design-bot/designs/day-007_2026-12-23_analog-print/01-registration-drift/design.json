@@ -1,0 +1,20 @@
+{
+  "name": "Registration Drift",
+  "client": "Tallow & Tint Print Co-op",
+  "concept": "A risograph co-op site built as one poster sheet: three spot inks drift out of register as you scroll, then snap crisp when you book.",
+  "palette": ["#F4EBD6", "#FF48B0", "#00A7A0", "#FFE600", "#1A1A2E"],
+  "fonts": ["Anton", "Work Sans", "Courier Prime"],
+  "tags": ["risograph", "print", "overprint", "poster", "workshops", "analog"],
+  "techniques": [
+    "Ink layers as real DOM duplicates with mix-blend-mode multiply",
+    "Offsets driven by custom properties written from a rAF loop",
+    "Scroll-velocity and pointer drift that decays to a 3px rest state",
+    "Overshoot snap to zero offset on booking, persisted in sessionStorage",
+    "Registered @property for hover nudge keyframes on SVG ink groups",
+    "Halftone dot and line screens from radial and repeating gradients with mask ramps",
+    "Crop marks from layered linear-gradients",
+    "feTurbulence paper grain as a fixed inert tile",
+    "Sticky job-ticket sidebar that becomes a top bar and menu sheet",
+    "Manual nudge sliders as the keyboard and touch path"
+  ]
+}

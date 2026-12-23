@@ -1,0 +1,16 @@
+{
+  "name": "Isobar Dial",
+  "client": "Isobar Weather",
+  "concept": "A pinned phone chart whose isobars rewind and tighten as a draggable glass lens slides between Hour, Day and Week.",
+  "palette": ["#0E1013", "#14161A", "#C3CEDB", "#FF8A1F"],
+  "fonts": ["Schibsted Grotesk", "Spline Sans Mono"],
+  "tags": ["dark", "weather", "canvas", "glass-lens", "scroll-bound", "data-viz"],
+  "techniques": [
+    "Draggable three-detent lens with a JS spring integrator and velocity snap",
+    "SVG feDisplacementMap lens on a duplicate aria-hidden label row, generated displacement map",
+    "Canvas marching-squares isobars from a seeded pressure field",
+    "IntersectionObserver scroll binding with a 4 s user-override window",
+    "Dash-array rotary tick scale with a rotating index pip",
+    "Reduced-motion, no-JS SVG fallback, and compact sticky stage on small screens"
+  ]
+}

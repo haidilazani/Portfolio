@@ -15,6 +15,7 @@ uniform float lens;          // 0..1 pointer influence
 uniform vec4 fade;           // x0, x1, y0, y1 in 0..1: dots dissolve outside this window
 uniform float fadeSoft;
 uniform float grain;
+uniform float grit;          // 0 = clean dots, 1 = rough and speckled like a worn press
 uniform float inset;         // plate margin (0..0.2) so parallax never shows an edge
 uniform sampler2D p0, p1, p2, p3;
 uniform vec3 ink0, ink1, ink2, ink3;
@@ -23,6 +24,11 @@ uniform vec4 offX, offY;                  // per plate, px (CSS)
 uniform float breathe;
 
 float hash(vec2 p){return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);}
+
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), f.x), f.y);
+}
 
 float window1(vec2 uv){
   float s = fadeSoft;
@@ -42,7 +48,8 @@ float dotInk(sampler2D tex, vec2 px, float ang, float cellCss, float rev, vec2 o
   vec2 uv = centre / res;
   vec2 tuv = uv * (1. - 2. * inset) + inset;
   float v = texture2D(tex, vec2(tuv.x, tuv.y)).r;
-  v *= window1(uv);
+  float w = window1(uv);
+  v *= w * mix(1., w, grit);  // a longer, softer dissolve for the gritty print
   // print-in sweep: dots grow in from lower right, a little ragged
   float sweep = (1. - uv.x) * .55 + uv.y * .25 + hash(id + seed) * .2;
   v *= clamp((rev * 1.45 - sweep) / .35, 0., 1.);
@@ -51,16 +58,21 @@ float dotInk(sampler2D tex, vec2 px, float ang, float cellCss, float rev, vec2 o
   vec2 pc = pointer * dpr - centre;
   float l = exp(-dot(pc, pc) / (2. * pow(90. * dpr, 2.)));
   v = mix(v, min(1., v * 1.55 + .06 * step(.02, v)), l * lens);
+  v *= 1. + grit * (vnoise(px / (22. * dpr) + seed) - .5) * .7;        // patchy inking
   float r = sqrt(clamp(v, 0., 1.)) * c * .66;
-  float d = length(local);
-  return smoothstep(r + .75, r - .75, d) * step(.004, v);
+  r *= 1. + grit * (hash(id + seed * 3.1) - .5) * .6;                  // uneven dots
+  float d = length(local) + grit * (vnoise(px / (1.7 * dpr) + seed) - .5) * c * .55;  // torn edges
+  float k = smoothstep(r + .75, r - .75, d) * step(.004, v);
+  float h = hash(floor(px / (1.4 * dpr)) + seed * 11.);
+  k *= 1. - grit * .8 * step(.9, h);                                  // pinholes in the ink
+  return max(k, grit * step(h, .022) * smoothstep(.02, .3, v));        // stray flecks
 }
 
 void main(){
   vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
   vec3 col = paper;
   // paper tooth
-  col *= 1. - grain * (hash(floor(px / dpr)) - .5);
+  col *= 1. - grain * (hash(floor(px / dpr)) - .5) * mix(1., window1(px / res), grit);  // gritty grain fades with the dots
   float k;
   k = dotInk(p0, px, angle.x, cell.x, reveal.x, vec2(offX.x, offY.x), 1.3);  col = mix(col, col * ink0, k * alpha.x);
   k = dotInk(p1, px, angle.y, cell.y, reveal.y, vec2(offX.y, offY.y), 7.1);  col = mix(col, col * ink1, k * alpha.y);
@@ -85,7 +97,7 @@ export class Halftone {
   /**
    * @param {HTMLCanvasElement} canvas
    * @param {{plates: {source: HTMLCanvasElement, ink: string, angle: number, cell: number, alpha?: number}[], paper: string,
-   *          fade?: number[], fadeSoft?: number, grain?: number, inset?: number, breathe?: number}} opts
+   *          fade?: number[], fadeSoft?: number, grain?: number, grit?: number, inset?: number, breathe?: number}} opts
    */
   constructor(canvas, opts) {
     this.canvas = canvas;
@@ -111,7 +123,7 @@ export class Halftone {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     this.u = {};
-    for (const n of ["res", "dpr", "time", "paper", "pointer", "lens", "fade", "fadeSoft", "grain", "inset", "angle", "cell", "reveal", "alpha", "offX", "offY", "breathe", "ink0", "ink1", "ink2", "ink3", "p0", "p1", "p2", "p3"])
+    for (const n of ["res", "dpr", "time", "paper", "pointer", "lens", "fade", "fadeSoft", "grain", "grit", "inset", "angle", "cell", "reveal", "alpha", "offX", "offY", "breathe", "ink0", "ink1", "ink2", "ink3", "p0", "p1", "p2", "p3"])
       this.u[n] = gl.getUniformLocation(prog, n);
 
     // blank plate for unused slots
@@ -174,6 +186,7 @@ export class Halftone {
     gl.uniform4fv(u.fade, opts.fade || [0, 1, 0, 1]);
     gl.uniform1f(u.fadeSoft, opts.fadeSoft ?? 0.0001);
     gl.uniform1f(u.grain, opts.grain ?? 0.04);
+    gl.uniform1f(u.grit, opts.grit ?? 0);
     gl.uniform1f(u.inset, opts.inset ?? 0);
     gl.uniform1f(u.breathe, opts.breathe ?? 0.06);
     gl.uniform4fv(u.angle, get("angle", 0).map((a) => (a * Math.PI) / 180));

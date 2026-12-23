@@ -265,7 +265,7 @@ function openLightbox(p, list) {
 function work() {
   const feat = $("#featured");
   if (feat) {
-    projects.filter((p) => p.featured).forEach((p, i) => feat.append(card(p, { lazyIndex: i })));
+    projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured).forEach((p, i) => feat.append(card(p, { lazyIndex: i })));
   }
   const grid = $("#work-grid");
   if (!grid) return;
@@ -362,7 +362,7 @@ function presses() {
   if (hero) batikPress(hero, {
     hover: hero.closest(".hero"), fallback: $(".hero__fallback"), cell: 1,
     at: (W, H, m) => (m ? { cx: W * 0.56, cy: H * 0.22, s: Math.min(W * 1.05, H * 0.5) } : { cx: W * 0.7, cy: H * 0.5, s: Math.min(H * 0.84, W * 0.52) }),
-    fade: (m) => (m ? [-1, 2, -1, 0.5] : [0.52, 2, -1, 2]),
+    fade: (m) => (m ? [-1, 2, -1, 0.5] : [0.52, 2, -1, 0.88]),
   });
   $$(".page-head__print").forEach((c, i) => batikPress(c, {
     hover: c.closest(".page-head"), fallback: $(".page-head__dots"), cell: 0.9,
@@ -371,22 +371,25 @@ function presses() {
   }));
 }
 
-/* ── footer: the moving landscape ───────────────────────────────────────── */
+/* ── footer: drifting clouds ─────────────────────────────────────────────── */
 async function footer() {
   const canvas = $("#footer-print");
   if (!canvas || !gl) return;
   const { createScene } = await import("./scene.js");
-  let ht, scene;
+  let ht, scene, size = "";
   const build = () => {
     const r = canvas.getBoundingClientRect();
+    const next = `${Math.round(r.width)}x${Math.round(r.height)}`;
+    if (next === size) return; // painting the clouds takes a moment, so only on a real size change
+    size = next;
     const k = r.width < 760 ? 0.75 : 0.6; // the scene is drawn small; the dots carry the detail
     scene = createScene(Math.max(320, Math.round(r.width * k)), Math.max(160, Math.round(r.height * k)));
     scene.draw(0);
     const opts = {
-      paper: "#f4eee2", grain: 0.03, breathe: 0.05, fade: [-1, 2, 0.04, 2], fadeSoft: 0.14,
+      paper: "#f4eee2", grain: 0.11, grit: 1, breathe: 0.03, fade: [-1, 2, 0.13, 2], fadeSoft: 0.13,
       plates: [
-        { source: scene.ink, ink: "#2e4c9c", angle: 30, cell: r.width < 760 ? 4.2 : 5 },
-        { source: scene.sun, ink: "#d9452f", angle: 60, cell: r.width < 760 ? 4.2 : 5 },
+        { source: scene.ink, ink: "#2e4c9c", angle: 45, cell: r.width < 760 ? 5 : 7 },
+        { source: scene.sun, ink: "#d9452f", angle: 15, cell: r.width < 760 ? 5 : 7 },
       ],
     };
     if (!ht) { ht = new Halftone(canvas, opts); trackPointer(canvas.parentElement, ht.state); }
@@ -405,57 +408,6 @@ async function footer() {
   });
   let rt;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 150); }).observe(canvas);
-}
-
-/* ── portrait printed in two inks ───────────────────────────────────────── */
-async function portraits() {
-  for (const fig of $$(".portrait[data-src]")) {
-    if (!gl) continue;
-    const img = new Image();
-    img.src = url(fig.dataset.src);
-    await img.decode().catch(() => {});
-    if (!img.naturalWidth) continue;
-    const canvas = document.createElement("canvas");
-    canvas.setAttribute("aria-hidden", "true");
-    fig.prepend(canvas);
-    // separate the photo into two inks by channel: the figure in indigo, the red backdrop in red
-    const S = 520, Hh = Math.round(S * 1.25);
-    const src = document.createElement("canvas"); src.width = S; src.height = Hh;
-    const sx = src.getContext("2d", { willReadFrequently: true });
-    const r0 = Math.max(S / img.naturalWidth, Hh / img.naturalHeight);
-    sx.drawImage(img, (S - img.naturalWidth * r0) / 2, (Hh - img.naturalHeight * r0) / 2, img.naturalWidth * r0, img.naturalHeight * r0);
-    const px = sx.getImageData(0, 0, S, Hh).data;
-    const mk = (fn) => {
-      const c = document.createElement("canvas"); c.width = S; c.height = Hh;
-      const x = c.getContext("2d"), out = x.createImageData(S, Hh);
-      for (let i = 0; i < px.length; i += 4) { const v = Math.round(Math.max(0, Math.min(1, fn(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255))) * 255); out.data[i] = out.data[i + 1] = out.data[i + 2] = v; out.data[i + 3] = 255; }
-      x.putImageData(out, 0, 0);
-      return c;
-    };
-    const ink = mk((r, g, b) => Math.pow(1 - Math.min(1, (r * 0.85 + g * 0.6 + b * 0.2) * 1.9), 1.15));
-    const warm = mk((r, g) => Math.max(0, r - g * 1.3) * 1.25);
-    const ht = new Halftone(canvas, {
-      paper: "#ece4d4", grain: 0.03, breathe: 0.04,
-      plates: [
-        { source: warm, ink: "#d23a2a", angle: 67, cell: 5.2, alpha: 0.85 },
-        { source: ink, ink: "#22336e", angle: 22, cell: 4.4 },
-      ],
-    });
-    trackPointer(fig, ht.state);
-    $("img", fig)?.style.setProperty("opacity", "0");
-    const start = performance.now();
-    if (reduced) ht.draw();
-    addActor(canvas, {
-      frame(time) {
-        const k = Math.min(1, (performance.now() - start) / 1800);
-        ht.state.reveal = [Math.max(0, k * 1.2 - 0.2), k, 1, 1];
-        ht.state.offX = [2, 0, 0, 0];
-        ht.state.time = time;
-        ht.draw();
-      },
-    });
-    new ResizeObserver(() => { ht.resize(); ht.draw(); }).observe(canvas);
-  }
 }
 
 /* ── contact form: opens the visitor's mail app (no server) ─────────────── */
@@ -481,5 +433,4 @@ reveals();
 contact();
 presses();
 footer();
-portraits();
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

@@ -2,6 +2,7 @@
 // the screenshots were captured with each brand swapped for an invented one (and logos,
 // signage and addresses removed or blurred), and the URL bars show placeholder domains.
 //
+// featured:  1, 2 or 3 puts a project in that slot of "Selected work" on the home page.
 // view.kind: "desktop" – a browser window you scroll inside
 //            "phone"   – a phone you scroll inside
 //            "still"   – a single image that fits the window
@@ -18,7 +19,7 @@ export const FILTERS = [
 
 export const projects = [
   {
-    id: "cycles", type: "web", featured: true,
+    id: "cycles", type: "web",
     title: "Bicycle atelier",
     sector: "Custom bicycle shop", context: "Internship", year: "2026",
     role: "Design and front-end",
@@ -27,7 +28,7 @@ export const projects = [
     view: { kind: "desktop", url: "atelier-cycles.example", pages: [{ src: S + "bicycle.webp", alt: "Full home page of the bicycle shop: hero quote over a shopfront, three ways into the shop, a directory of frame builders, a frame configurator, new arrivals, workshop services and the members' club", h: 6580 }] },
   },
   {
-    id: "relay", type: "product", featured: true,
+    id: "relay", type: "product", featured: 2,
     title: "Agent relay console",
     sector: "AI messaging platform", context: "Internship", year: "2026",
     role: "Full-stack and interface design",
@@ -36,7 +37,7 @@ export const projects = [
     view: { kind: "desktop", url: "console.relay.example", pages: [{ src: S + "relay.webp", alt: "Operator overview with counters, a deliveries chart and a needs-attention list; the message bus with its dead-letter queue; and a dark account list", h: 2379 }] },
   },
   {
-    id: "bakery", type: "web", featured: true,
+    id: "bakery", type: "web",
     title: "Bakery & patisserie",
     sector: "French-Japanese bakery café", context: "Internship", year: "2026",
     role: "Design and front-end",
@@ -45,7 +46,7 @@ export const projects = [
     view: { kind: "desktop", url: "maison-levee.example", pages: [{ src: S + "bakery.webp", alt: "Full home page of the bakery: a giant wordmark over the bungalow, freshly baked pastries, breads and cakes sections in burgundy, a filterable bake list and a visit section", h: 5682 }] },
   },
   {
-    id: "bar", type: "web",
+    id: "bar", type: "web", featured: 1,
     title: "Cocktail bar & kitchen",
     sector: "Peruvian-Spanish bar", context: "Internship", year: "2026",
     role: "Design and front-end",
@@ -54,7 +55,7 @@ export const projects = [
     view: { kind: "desktop", url: "bar-altiplano.example", pages: [{ src: S + "bar.webp", alt: "Full home page of the bar: a crowd under the headline 'Good food. Great drinks. Late nights.', a weekly programme of events, menus and private events", h: 5482 }] },
   },
   {
-    id: "cafe", type: "web",
+    id: "cafe", type: "web", featured: 3,
     title: "Japandi café",
     sector: "Specialty coffee", context: "Internship", year: "2026",
     role: "Design and front-end",
@@ -81,7 +82,7 @@ export const projects = [
     view: { kind: "desktop", url: "heritage-grill.example", pages: [{ src: S + "steakhouse.webp", alt: "Full home page of the steakhouse: 'Some journeys are worth savouring' beside an arched photo of steak, a station finder, three classic dishes and a family-story banner", h: 2314 }] },
   },
   {
-    id: "attendance", type: "product", featured: false,
+    id: "attendance", type: "product",
     title: "Site attendance",
     sector: "Construction contractor", context: "Internship", year: "2026",
     role: "Mobile and backend",

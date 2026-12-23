@@ -4,7 +4,7 @@ The personal portfolio of Aidil Azani, published at <https://haidilazani.github.
 
 **Kain** (Dec 2026): plain HTML, CSS and JavaScript, no build step. A cream-paper site printed in
 halftone: an original batik drawn in code and printed in four inks on the home hero, a moving
-kampung landscape in the footer, and every project in a mini browser you can scroll.
+gritty halftone cloudscape in the footer, and every project in a mini browser you can scroll.
 
 | Path | What |
 | --- | --- |
@@ -14,7 +14,7 @@ kampung landscape in the footer, and every project in a mini browser you can scr
 | `js/site.js` | Navigation, reveals, mini viewers, lightbox, filters, contact form, and the wiring for the prints |
 | `js/halftone.js` | The WebGL halftone press: up to four grayscale plates, each through its own dot screen and ink |
 | `js/batik.js` | The original batik composition, drawn as four separations (indigo, leaf, red, gold) |
-| `js/scene.js` | The footer's animated landscape, drawn each frame as two plates |
+| `js/scene.js` | The footer's drifting cloud banks, drawn each frame as two plates |
 | `js/projects.js` | Every project, its copy and its viewer screens. **Edit this to add or change work** |
 | `assets/shots/` | Anonymised full-page captures shown in the viewers |
 | `assets/projects/`, `assets/images/` | Earlier processed screenshots and the portrait |

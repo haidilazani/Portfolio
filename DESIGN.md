@@ -98,11 +98,11 @@ sans-serif (SF on Apple devices) for everything; mono for labels. No serif.
   side-view blooms with curling petals, paper-white rims and a dotted inner line; double-lined stems.
   Each object paints all four plates, so later ones cover earlier ones like wax resist. Used full-bleed
   on the home hero and in the corner of each inner page's header.
-- **Footer (`js/scene.js`):** a wooded mountain lit from the left, a far range, a red sun with pulsing
-  rings, a kampung on stilts, swaying coconut palms, a moving river with the sun broken in it and a
-  sampan. Drawn at 0.6x each frame (still layers cached, about 2 ms), printed in indigo and red.
-- **Portrait:** separated by channel, not luminance (it's a low-key photo on red): figure in indigo,
-  backdrop in red, slightly out of register. The crop also removes a generator watermark in the corner.
+- **Footer (`js/scene.js`):** three banks of cumulus drifting at different speeds against an indigo
+  sky with a low red glow, printed through a coarse, gritty screen (`grit` in the press: patchy ink,
+  torn dot edges, pinholes, flecks). Replaced the kampung landscape in Dec 2026 (in git at `cb14008`).
+- **Portrait:** the original photo, not halftoned (owner's call, Dec 2026). The 4:5 crop also hides a
+  generator watermark in the corner.
 - **Components:** floating glass pill nav with a sliding active pill and `:has()` dimming; split-screen
   wipe menu on phones; masked line reveals; misregistered-print text shadow on hover; hand-drawn
   squiggle underline; halftone flood on buttons; sliding-pill filters and tabs; count-up stats;

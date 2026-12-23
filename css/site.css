@@ -388,6 +388,9 @@ body::after {
 .form__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
 .form__note { font-size: 13px; color: var(--ink-2); margin: 0; max-width: 26em; }
 .form__status { font-size: 14px; margin: 0; color: var(--daun); min-height: 1.4em; }
+.form__status--error { color: var(--merah); }
+.form__status a { text-decoration: underline; text-underline-offset: 3px; }
+.form .btn:disabled { opacity: 0.55; cursor: wait; }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } .form .row { grid-template-columns: 1fr; } }
 
 /* ── call to action ───────────────────────────────────────────────────────── */

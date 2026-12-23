@@ -65,6 +65,10 @@
           </ul>
         </aside>
         <form class="form reveal" id="inquiry" data-to="haidilazani@gmail.com" style="--d:120ms" novalidate>
+          <!-- Web3Forms access key: public by design. If emptied, the form opens the visitor's mail app instead. -->
+          <input type="hidden" name="access_key" value="7133e8a3-626d-4149-8dc3-d77a080284bf">
+          <!-- spam trap: people never see it, bots tick it -->
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
           <fieldset>
             <legend>What's this about?</legend>
             <div class="choices">
@@ -87,7 +91,7 @@
           </div>
           <label><span>Message</span><textarea name="message" required placeholder="What are you making, and by when?"></textarea></label>
           <div class="form__foot">
-            <p class="form__note">Sending opens your mail app with the message filled in. Nothing is stored on this site.</p>
+            <p class="form__note">Your message comes straight to my inbox. Nothing is stored on this site.</p>
             <button class="btn" type="submit">Send inquiry <span class="arrow" aria-hidden="true">→</span></button>
           </div>
           <p class="form__status" id="form-status" role="status" aria-live="polite"></p>

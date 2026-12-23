@@ -20,6 +20,12 @@ gritty halftone cloudscape in the footer, and every project in a mini browser yo
 | `assets/projects/`, `assets/images/` | Earlier processed screenshots and the portrait |
 | `DESIGN.md` | The design record: every version so far and what was learned |
 
+## Contact form
+
+The form posts to [Web3Forms](https://web3forms.com), which emails each message to the address the
+access key was made with. The key is in the `access_key` field in `contact/index.html` (it is meant
+to be public). If the field is emptied, the form opens the visitor's mail app instead.
+
 ## Run it
 
 Any static server from the repo root, for example `python3 -m http.server 4173`, then open

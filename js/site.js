@@ -428,19 +428,51 @@ async function footer() {
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 150); }).observe(canvas);
 }
 
-/* ── contact form: opens the visitor's mail app (no server) ─────────────── */
+/* ── contact form: sent through Web3Forms; with no access key it opens the visitor's mail app ── */
 function contact() {
   const form = $("#inquiry");
   if (!form) return;
-  form.addEventListener("submit", (e) => {
+  const status = $("#form-status"), button = $("[type=submit]", form);
+  const key = () => form.elements.access_key.value.trim();
+  if (!key()) $(".form__note", form).textContent = "Sending opens your mail app with the message filled in. Nothing is stored on this site.";
+  const say = (text, failed = false) => { status.textContent = text; status.classList.toggle("form__status--error", failed); };
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (button.disabled || !form.reportValidity()) return;
     const d = new FormData(form);
     const kind = d.get("kind") || "General";
     const subject = `${kind} inquiry from ${d.get("name")}`;
     const body = [`Name: ${d.get("name")}`, `Email: ${d.get("email")}`, d.get("company") ? `Company: ${d.get("company")}` : "", `Type: ${kind}`, d.get("budget") ? `Budget: ${d.get("budget")}` : "", "", d.get("message")].filter((l) => l !== "").join("\n");
-    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    $("#form-status").textContent = "Your mail app should open with the message ready. If it doesn't, write to the address on the left.";
+    const mail = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (!key()) {
+      location.href = mail;
+      say("Your mail app should open with the message ready. If it doesn't, write to the address on the left.");
+      return;
+    }
+
+    button.disabled = true;
+    say("Sending…");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries([...d].filter(([, v]) => v !== "")), subject, from_name: d.get("name") }),
+      });
+      const out = await res.json();
+      if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
+      form.reset();
+      say(`Sent. I'll reply to ${d.get("email")} soon.`);
+    } catch (err) {
+      console.warn("Web3Forms:", err);
+      say("That didn't send. ", true); // what they typed stays in the form
+      const link = document.createElement("a");
+      link.href = mail;
+      link.textContent = "Send it from your mail app instead.";
+      status.append(link);
+    } finally {
+      button.disabled = false;
+    }
   });
 }
 

@@ -50,6 +50,7 @@ float dotInk(sampler2D tex, vec2 px, float ang, float cellCss, float rev, vec2 o
   float v = texture2D(tex, vec2(tuv.x, tuv.y)).r;
   float w = window1(uv);
   v *= w * mix(1., w, grit);  // a longer, softer dissolve for the gritty print
+  if (v < .004) return 0.;
   // print-in sweep: dots grow in from lower right, a little ragged
   float sweep = (1. - uv.x) * .55 + uv.y * .25 + hash(id + seed) * .2;
   v *= clamp((rev * 1.45 - sweep) / .35, 0., 1.);

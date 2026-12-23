@@ -376,23 +376,34 @@ async function footer() {
   const canvas = $("#footer-print");
   if (!canvas || !gl) return;
   const { createScene } = await import("./scene.js");
-  let ht, scene, size = "";
+  const foot = canvas.closest(".footer"), text = $(".footer__top", foot);
+  let ht, scene, size = "", layout;
   const build = () => {
     const r = canvas.getBoundingClientRect();
-    const next = `${Math.round(r.width)}x${Math.round(r.height)}`;
+    const textEnd = Math.round(text.getBoundingClientRect().bottom - r.top);
+    // the empty space between the blurb and the link columns, if the layout has one wide enough for a cloud
+    const from = $(".footer__brand p", foot).getBoundingClientRect().right, to = text.children[1].getBoundingClientRect().left;
+    const room = Math.round(to - from), mid = Math.round((from + to) / 2 - r.left);
+    const next = `${Math.round(r.width)}x${Math.round(r.height)}x${textEnd}x${room}`;
     if (next === size) return; // painting the clouds takes a moment, so only on a real size change
     size = next;
-    const k = r.width < 760 ? 0.75 : 0.6; // the scene is drawn small; the dots carry the detail
-    scene = createScene(Math.max(320, Math.round(r.width * k)), Math.max(160, Math.round(r.height * k)));
+    const narrow = r.width < 760;
+    const k = narrow ? 0.75 : 0.6; // the scene is drawn small; the dots carry the detail
+    scene = createScene(Math.max(320, Math.round(r.width * k)), Math.round(r.height * k), {
+      band: Math.round((r.height - textEnd - 20) * k), // the clouds sit below the text...
+      edge: Math.round((textEnd + 105) * k), soft: Math.round(70 * k),
+      gap: room > 280 ? { x: mid * k, w: room * k } : null, // ...and climb between its columns when there is room
+    });
+    layout = { narrow, fade: [-1, 2, (textEnd - 220) / r.height, 2], fadeSoft: 100 / r.height };
     scene.draw(0);
     const opts = {
-      paper: "#f4eee2", grain: 0.11, grit: 1, breathe: 0.03, fade: [-1, 2, 0.13, 2], fadeSoft: 0.13,
+      paper: "#f4eee2", grain: 0.07, grit: 1, breathe: 0.03, fade: layout.fade, fadeSoft: layout.fadeSoft,
       plates: [
-        { source: scene.ink, ink: "#2e4c9c", angle: 45, cell: r.width < 760 ? 5 : 7 },
-        { source: scene.sun, ink: "#d9452f", angle: 15, cell: r.width < 760 ? 5 : 7 },
+        { source: scene.ink, ink: "#2e4c9c", angle: 45, cell: layout.narrow ? 5 : 7 },
+        { source: scene.sun, ink: "#d9452f", angle: 15, cell: layout.narrow ? 5 : 7 },
       ],
     };
-    if (!ht) { ht = new Halftone(canvas, opts); trackPointer(canvas.parentElement, ht.state); }
+    if (!ht) { ht = new Halftone(canvas, opts); trackPointer(foot, ht.state); }
     else { ht.opts = opts; ht.upload(); ht.resize(); }
     ht.draw();
   };

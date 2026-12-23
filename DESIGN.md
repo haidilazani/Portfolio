@@ -100,7 +100,10 @@ sans-serif (SF on Apple devices) for everything; mono for labels. No serif.
   on the home hero and in the corner of each inner page's header.
 - **Footer (`js/scene.js`):** three banks of cumulus drifting at different speeds against an indigo
   sky with a low red glow, printed through a coarse, gritty screen (`grit` in the press: patchy ink,
-  torn dot edges, pinholes, flecks). Replaced the kampung landscape in Dec 2026 (in git at `cb14008`).
+  torn dot edges, pinholes, flecks). The sky is printed behind the footer text and thins into the paper
+  with a ragged edge, so there is no line between words and art. One tall cloud and the sun stand in
+  the gap between the text columns (measured from the layout, left out when there is no room). Replaced the kampung landscape in Dec
+  2026 (in git at `cb14008`).
 - **Portrait:** the original photo, not halftoned (owner's call, Dec 2026). The 4:5 crop also hides a
   generator watermark in the corner.
 - **Components:** floating glass pill nav with a sliding active pill and `:has()` dimming; split-screen
